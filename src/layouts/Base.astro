@@ -27,6 +27,18 @@ const htmlLang = { en: 'en', it: 'it', es: 'es' }[lang] ?? 'en';
 const t = (i18n as Record<string, Record<string, string>>)[lang] ?? {};
 const isPortfolio = page === 'portfolio';
 
+// Normalizza un URL Cloudinary in un'anteprima social JPEG 1200x630.
+// Gli scraper (iMessage, WhatsApp, ecc.) non renderizzano WebP: f_auto va forzato a f_jpg.
+const ogImage = (url: string) => {
+  if (!url || !url.includes('/image/upload/')) return url;
+  const [head, rest] = url.split('/image/upload/');
+  const parts = rest.split('/');
+  const vIdx = parts.findIndex((p) => /^v\d+$/.test(p));
+  const tail = vIdx >= 0 ? parts.slice(vIdx).join('/') : parts.join('/');
+  return `${head}/image/upload/c_fill,g_auto,w_1200,h_630,q_auto,f_jpg/${tail}`;
+};
+const ogImg = ogImage(image);
+
 const cats = [
   { slug: 'nature', label: t.cat_nature ?? 'Nature' },
   { slug: 'people', label: t.cat_people ?? 'People' },
@@ -58,12 +70,14 @@ const pages = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={image} />
+    <meta property="og:image" content={ogImg} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content="Lorenzo Macovei Photography" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image" content={ogImg} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -164,7 +178,7 @@ const pages = [
         -webkit-mask-size: contain; mask-size: contain;
       }
       .lm-l { aspect-ratio: 1473.39 / 278.55; -webkit-mask-image: url(/lorenzo.svg); mask-image: url(/lorenzo.svg); }
-      .lm-m { aspect-ratio: 1473.09 / 324.9; -webkit-mask-image: url(/macovei.svg); mask-image: url(/macovei.svg); }
+      .lm-m { aspect-ratio: 1919.87 / 349.4; -webkit-mask-image: url(/macovei.svg); mask-image: url(/macovei.svg); }
 
       /* header: nome+cognome sulla stessa riga */
       .top-logo { display: flex; align-items: center; gap: 0.4em; letter-spacing: 0 !important; }
