@@ -100,19 +100,20 @@ const personLd = {
   #page-home .hero-title .ht-m,
   .snap-scene .hero-title .ht-m {
     height: clamp(40px, 6.6vw, 104px);
-    aspect-ratio: 1473.09 / 324.9;
+    aspect-ratio: 1919.87 / 349.4;
     -webkit-mask-image: url(/macovei.svg); mask-image: url(/macovei.svg);
   }
   @media (max-width: 768px) {
     #page-home .hero-title,
     .snap-scene .hero-title {
       flex-direction: column;
-      gap: clamp(2px, 1vw, 8px);
+      gap: clamp(4px, 1.4vw, 10px);
     }
+    /* impilati: nome e cognome stessa larghezza (L sopra M, O sopra I) */
     #page-home .hero-title .ht-l,
     #page-home .hero-title .ht-m,
     .snap-scene .hero-title .ht-l,
-    .snap-scene .hero-title .ht-m { height: clamp(32px, 8.5vw, 52px); }
+    .snap-scene .hero-title .ht-m { width: clamp(210px, 68vw, 330px); height: auto; }
   }
 </style>
 
