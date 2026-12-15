@@ -1,0 +1,684 @@
+---
+import Base from '../../../layouts/Base.astro';
+import i18nData from '../../../data/i18n.json';
+import { articles, byGuideOrder, articlePath } from '../../../data/journal';
+
+const i18n = i18nData as Record<string, Record<string, string>>;
+
+export function getStaticPaths() {
+  return ['en', 'it', 'es'].map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const t = i18n[lang];
+const list = articles.filter((a) => a.type === 'guide' && !a.draft).sort(byGuideOrder);
+
+// Wild Sam poster treatment: an oversized destination word sits behind the
+// framed photo. Short, iconic place name per guide (falls back to meta).
+const posterWord: Record<string, string> = {
+  'guaviare': 'Guaviare',
+  'choco': 'Chocó',
+  'raja-ampat': 'Raja Ampat',
+  'w-trek': 'Patagonia',
+};
+const posterOf = (a: { id: string; meta: string }) =>
+  posterWord[a.id] ?? (a.meta.split('·')[0] ?? '').trim();
+const hookOf = (a: { meta: string }) => (a.meta.split('·')[0] ?? '').trim();
+
+// Stylized map positions (percent of the canvas), arranged roughly by geography.
+const pinPos: Record<string, { x: number; y: number }> = {
+  'w-trek': { x: 30, y: 82 },     // Patagonia, Chile
+  'choco': { x: 26, y: 49 },      // Chocó, Colombia
+  'guaviare': { x: 33, y: 54 },   // Guaviare, Colombia
+  'raja-ampat': { x: 83, y: 60 }, // Raja Ampat, Indonesia
+};
+const pinOf = (id: string) => pinPos[id] ?? { x: 50, y: 50 };
+
+// Immagine hero (placeholder: cover W-Trek Patagonia). Sostituibile.
+const heroImg =
+  'https://res.cloudinary.com/dligvuje7/image/upload/c_fill,w_2400,q_auto,f_auto/v1780872218/IMG_6343_ff4jyl.jpg';
+
+// Contenuti della presentazione, per lingua. Borderless Guides è un brand a sé.
+type L = 'en' | 'it' | 'es';
+const C = {
+  en: {
+    eyebrow: 'Field Guides',
+    tagline: 'How to actually travel it yourself, for what it really costs.',
+    scroll: 'Scroll',
+    ethosEyebrow: 'What this is',
+    ethosHead: 'Not travel content. Field guides.',
+    ethosBody:
+      "No ‘10 best’ filler, no fairy tales. Just the real route, the real numbers, and the honest warnings, written by someone who actually walked it, camera in hand.",
+    guidesHead: 'The Guides',
+    backToPhoto: 'Photography by Lorenzo Macovei',
+  },
+  it: {
+    eyebrow: 'Guide sul campo',
+    tagline: 'Come viaggiarlo davvero, in autonomia, a quanto costa davvero.',
+    scroll: 'Scorri',
+    ethosEyebrow: 'Cos’è',
+    ethosHead: 'Non travel content. Guide sul campo.',
+    ethosBody:
+      "Niente classifiche riempitive, niente favole. Solo il percorso reale, i costi reali e gli avvertimenti onesti, scritti da chi c’è stato davvero, macchina fotografica in mano.",
+    guidesHead: 'Le guide',
+    backToPhoto: 'Fotografia di Lorenzo Macovei',
+  },
+  es: {
+    eyebrow: 'Guías de campo',
+    tagline: 'Cómo viajarlo de verdad, por tu cuenta, por lo que cuesta de verdad.',
+    scroll: 'Baja',
+    ethosEyebrow: 'Qué es esto',
+    ethosHead: 'No es travel content. Son guías de campo.',
+    ethosBody:
+      "Sin relleno de ‘10 mejores’, sin cuentos. Solo la ruta real, los números reales y las advertencias honestas, escritas por alguien que lo recorrió de verdad, cámara en mano.",
+    guidesHead: 'Las guías',
+    backToPhoto: 'Fotografía de Lorenzo Macovei',
+  },
+} as const;
+const c = C[(lang as L)] ?? C.en;
+---
+<Base lang={lang} page="guides" navBrand="Borderless Guides" title={`Borderless Guides — Lorenzo Macovei`} description={c.tagline}>
+  <main class="bgx">
+    <!-- HEADER CONTROLS (fixed; MENU left · brand centre · [map] right) -->
+    <button id="bgx-menubtn" class="bgx-hbtn" type="button" aria-label="Open menu" aria-expanded="false">
+      <span class="bgx-menubtn-bars"><i></i><i></i></span>
+      <span class="bgx-menubtn-tx">Menu</span>
+    </button>
+
+    <!-- The wordmark is a fixed element that scrubs from the hero down into the
+         header centre as you scroll (and back up). .bgx-anchor (below, invisible)
+         just measures where the big name rests, so it stays responsive. -->
+    <a id="bgx-brand" href={`/${lang}/guides`} aria-label="Borderless Guides">
+      <span class="bgx-brand-mark" aria-hidden="true"></span>
+    </a>
+
+    <!-- MENU overlay (sits below the persistent header): big section links on a
+         dark panel left, a preview photo right that swaps on hover. Wild Sam style. -->
+    <div id="bgx-menu" aria-hidden="true">
+      <div class="bgx-menu-grid">
+        <div class="bgx-menu-left">
+          <button id="bgx-menu-close" type="button">Close <span aria-hidden="true">✕</span></button>
+          <nav class="bgx-menu-list" aria-label="Main menu">
+            <a class="bgx-menu-item" href={`/${lang}/`}
+               data-img="https://res.cloudinary.com/dligvuje7/image/upload/v1780878455/BE98473E-9543-483E-ABF5-6E8DD9C4EA1D_ttmvum.jpg">
+              <span class="bgx-menu-lbl">{t.nav_home ?? 'Home'}</span>
+            </a>
+            <a class="bgx-menu-item" href={`/${lang}/portfolio`}
+               data-img="https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1787080141/DSCF7689_2_v8quwj.jpg">
+              <span class="bgx-menu-lbl">{t.nav_portfolio ?? 'Portfolio'}</span>
+            </a>
+            <a class="bgx-menu-item" href={`/${lang}/journal/stories`}
+               data-img="/notes-hero.webp">
+              <span class="bgx-menu-lbl">{t.nav_journal ?? 'Notes'}</span>
+            </a>
+            <a class="bgx-menu-item" href={`/${lang}/guides`}
+               data-img="https://res.cloudinary.com/dligvuje7/image/upload/c_fill,w_2400,q_auto,f_auto/v1780872218/IMG_6343_ff4jyl.jpg">
+              <span class="bgx-menu-lbl">Borderless Guides</span>
+            </a>
+            <a class="bgx-menu-item" href={`/${lang}/about`}
+               data-img="https://res.cloudinary.com/dligvuje7/image/upload/v1780878455/BE98473E-9543-483E-ABF5-6E8DD9C4EA1D_ttmvum.jpg">
+              <span class="bgx-menu-lbl">{t.nav_about ?? 'About'}</span>
+            </a>
+          </nav>
+          <div class="bgx-menu-foot">
+            <div class="bgx-menu-col">
+              <span class="bgx-menu-h">Social</span>
+              <a class="bgx-menu-flink" href="https://www.instagram.com/lorenzomacovei.photo/" target="_blank" rel="noopener">Instagram</a>
+            </div>
+            <div class="bgx-menu-col">
+              <span class="bgx-menu-h">Language</span>
+              <div class="bgx-menu-lang">
+                <a href={`/en/guides`} class={lang === 'en' ? 'on' : ''}>EN</a>
+                <a href={`/it/guides`} class={lang === 'it' ? 'on' : ''}>IT</a>
+                <a href={`/es/guides`} class={lang === 'es' ? 'on' : ''}>ES</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bgx-menu-preview" aria-hidden="true">
+          <img id="bgx-menu-img" alt="" src="https://res.cloudinary.com/dligvuje7/image/upload/c_fill,w_2400,q_auto,f_auto/v1780872218/IMG_6343_ff4jyl.jpg" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 1 · HERO (full-bleed photo, image parallaxes) -->
+    <section class="bgx-hero">
+      <div class="bgx-hero-media pfx">
+        <img class="pfx-img" src={heroImg} alt="Borderless Guides" />
+      </div>
+      <div class="bgx-hero-scrim"></div>
+      <div class="bgx-hero-lockup">
+        <span class="bgx-anchor" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <!-- 2 · ETHOS -->
+    <section class="bgx-ethos">
+      <div class="bgx-eyebrow accent">{c.ethosEyebrow}</div>
+      <h2 class="bgx-ethos-head">{c.ethosHead}</h2>
+      <p class="bgx-ethos-body">{c.ethosBody}</p>
+    </section>
+
+    <!-- 3 · THE GUIDES (section header flanked by rules + big parallax cards) -->
+    <section class="bgx-guides">
+      <div class="bgx-rulehead">
+        <span class="bgx-rule"></span>
+        <h2 class="bgx-rulehead-t">{c.guidesHead}</h2>
+        <span class="bgx-rule"></span>
+      </div>
+
+      <div class="bgx-cards">
+        {list.map((a) => (
+          <a class="bgx-card" href={articlePath(a, lang as L)}>
+            <div class="bgx-poster">
+              <span class="bgx-poster-word" aria-hidden="true">{posterOf(a)}</span>
+              <div class="bgx-card-media">
+                <img src={a.cover} alt={t[a.titleKey]} loading="lazy" />
+              </div>
+              <span class="bgx-poster-hook" aria-hidden="true">{hookOf(a)}</span>
+            </div>
+            <div class="bgx-card-body">
+              <div class="blog-meta">{a.meta}</div>
+              <h3 class="bgx-card-title">{t[a.titleKey]}</h3>
+              <p class="bgx-card-desc">{t[a.descKey]}</p>
+              <span class="bgx-card-read">{t.article_read ?? 'Read'} <span class="blog-arrow">→</span></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- 4 · ONE-WAY LINK UP TO PHOTOGRAPHY -->
+    <section class="bgx-foot">
+      <a class="bgx-foot-link" href={`/${lang}/`}>{c.backToPhoto} <span class="blog-arrow">→</span></a>
+    </section>
+  </main>
+</Base>
+
+<style>
+  /* Warm "field guide" theme, scoped to Guides. Portfolio stays dark. */
+  .bgx {
+    --gbg: #f6f1e6;          /* warm cream paper */
+    --gink: #1d1a15;         /* warm near-black */
+    --gmuted: #5f584c;       /* warm muted ink */
+    --gline: rgba(29,26,21,0.16);
+    background: var(--gbg); color: var(--gink);
+  }
+  .bgx-eyebrow { font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gmuted); }
+  .bgx-eyebrow.accent { color: var(--accent); }
+  .bgx-eyebrow.light { color: rgba(232,228,220,0.9); }
+
+  /* Parallax frame: image larger than its clipped frame, drifts on scroll.
+     On cards .pfx-img is a wrapper div (drift) holding an <img> (hover zoom),
+     so the two transforms never fight. On the hero .pfx-img is the <img>. */
+  .pfx { position: relative; overflow: hidden; }
+  .pfx-img { position: absolute; top: -22.5%; left: 0; width: 100%; height: 145%; object-fit: cover; will-change: transform; }
+  .pfx-img > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* 1 · HERO — full-bleed photo. The wordmark lives in #bgx-brand (fixed, below). */
+  .bgx {
+    --ent-delay: 0.35s; --ent-dur: 2.4s;   /* wordmark entrance (tunable via ?tune) */
+    --img-delay: 1.2s;  --img-dur: 1.3s;   /* photo reveal */
+  }
+  .bgx-hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: var(--accent); }
+  .bgx-hero-media { position: absolute; inset: 0; }
+
+  /* the photo opens from the centre out to full-bleed */
+  @keyframes bgxImgOpen {
+    from { clip-path: inset(50% 50% 50% 50%); }
+    to   { clip-path: inset(0% 0% 0% 0%); }
+  }
+  .bgx-hero-media { animation: bgxImgOpen var(--img-dur) cubic-bezier(0.76, 0, 0.24, 1) var(--img-delay) both; }
+
+  @keyframes bgxFadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .bgx-hero-scrim { animation: bgxFadeIn 1.1s ease 1.5s both; }
+  .bgx-hero-scrim { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,10,10,0.5) 0%, rgba(10,10,10,0.12) 20%, rgba(10,10,10,0) 42%, rgba(10,10,10,0) 58%, rgba(10,10,10,0.64) 100%); }
+
+  /* invisible box that measures where the big wordmark rests (keeps it responsive) */
+  .bgx-hero-lockup {
+    position: absolute; z-index: 1; left: 0; right: 0; top: clamp(104px, 16vh, 190px);
+    display: flex; justify-content: center; padding: 0 5vw;
+  }
+  .bgx-anchor { display: block; width: min(88vw, 1180px); aspect-ratio: 4204 / 464; }
+
+  /* the morphing wordmark — JS scrubs its position/scale from hero to header */
+  #bgx-brand {
+    position: fixed; top: 0; left: 0; z-index: 430; display: block;
+    visibility: hidden;                       /* until JS measures + positions it */
+    transform-origin: center center; will-change: transform;
+  }
+  .bgx-brand-mark {
+    display: block; width: 100%; height: 100%;
+    background: #f4f0e8;                       /* JS fades this toward dark as it docks */
+    -webkit-mask: url(/borderless-guides.svg) center / contain no-repeat;
+            mask: url(/borderless-guides.svg) center / contain no-repeat;
+    transform-origin: center center;
+  }
+  /* entrance: appears centred + medium, then grows while rising */
+  @keyframes bgxNameIntro {
+    0%   { opacity: 0; transform: translateY(40vh) scale(0.52); }
+    22%  { opacity: 1; transform: translateY(40vh) scale(0.52); }
+    55%  { opacity: 1; transform: translateY(40vh) scale(0.52); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .bgx-brand-mark { animation: bgxNameIntro var(--ent-dur) ease var(--ent-delay) both; }
+
+  /* MENU button (left of header). Height synced to the nav in JS so it sits
+     vertically centred as the bar's padding changes. */
+  #bgx-menubtn {
+    position: fixed; top: 0; left: clamp(20px, 5vw, 40px); height: 66px; z-index: 431;
+    display: flex; align-items: center; gap: 11px; background: none; border: 0; cursor: pointer;
+    font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: #f6f1e6; padding: 0; transition: color 0.3s, opacity 0.2s;
+  }
+  #bgx-menubtn:hover { opacity: 0.72; }
+  .bgx-menubtn-bars { position: relative; display: inline-block; width: 22px; height: 11px; }
+  .bgx-menubtn-bars i { position: absolute; left: 0; display: block; height: 1.6px; background: currentColor; transition: transform 0.3s ease, width 0.3s ease, top 0.3s ease; }
+  .bgx-menubtn-bars i:first-child { top: 2px; width: 22px; }
+  .bgx-menubtn-bars i:last-child { top: 8px; width: 14px; }
+  body.bgx-navshown #bgx-menubtn { color: #1d1a15; }
+
+  /* when the menu is open the header turns solid dark and MENU morphs into an ✕ */
+  body.bgx-menu-open #bgx-menubtn { color: #f6f1e6 !important; }
+  body.bgx-menu-open .bgx-menubtn-bars i:first-child { top: 5px; width: 22px; transform: rotate(45deg); }
+  body.bgx-menu-open .bgx-menubtn-bars i:last-child  { top: 5px; width: 22px; transform: rotate(-45deg); }
+
+  /* MENU overlay — sits BELOW the persistent header (left panel padded by --navh) */
+  #bgx-menu {
+    position: fixed; inset: 0; z-index: 1000; background: #141210; color: #f6f1e6;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+  }
+  body.bgx-menu-open #bgx-menu { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.45s ease; }
+  body.bgx-menu-open { overflow: hidden; }
+  body.bgx-menu-open #top-nav { z-index: 1001; background: #141210 !important; backdrop-filter: none !important; border-bottom: 1px solid rgba(246,241,230,0.16) !important; }
+  body.bgx-menu-open #bgx-menubtn, body.bgx-menu-open #bgx-brand { z-index: 1002; }
+
+  .bgx-menu-grid { height: 100%; display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
+  .bgx-menu-left {
+    display: flex; flex-direction: column; position: relative; min-height: 0;
+    padding: calc(var(--navh, 76px) + clamp(8px, 2vh, 26px)) clamp(26px, 5vw, 78px) clamp(24px, 4vh, 46px);
+  }
+  #bgx-menu-close {
+    align-self: flex-start; background: none; border: 0; cursor: pointer; padding: 0;
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.16em;
+    text-transform: uppercase; color: rgba(246,241,230,0.6);
+  }
+  #bgx-menu-close:hover { color: #fbf9f4; }
+
+  .bgx-menu-list { display: flex; flex-direction: column; justify-content: center; flex: 1; min-height: 0; margin: clamp(10px, 3vh, 30px) 0; }
+  .bgx-menu-item {
+    display: flex; align-items: center; text-decoration: none; color: rgba(246,241,230,0.5);
+    padding: clamp(10px, 2.1vh, 26px) 0; border-top: 1px solid rgba(246,241,230,0.16);
+    opacity: 0; transform: translateY(14px); transition: color 0.25s, transform 0.25s;
+  }
+  .bgx-menu-item:last-child { border-bottom: 1px solid rgba(246,241,230,0.16); }
+  .bgx-menu-no { display: none; }
+  .bgx-menu-item:hover, .bgx-menu-item.is-active { color: #fbf9f4; }
+  body.bgx-menu-open .bgx-menu-item { opacity: 1; transform: none; transition: color 0.25s, opacity 0.5s ease, transform 0.5s cubic-bezier(0.22,1,0.36,1); }
+  body.bgx-menu-open .bgx-menu-item:nth-child(1) { transition-delay: 0.08s, 0.08s; }
+  body.bgx-menu-open .bgx-menu-item:nth-child(2) { transition-delay: 0.14s, 0.14s; }
+  body.bgx-menu-open .bgx-menu-item:nth-child(3) { transition-delay: 0.20s, 0.20s; }
+  body.bgx-menu-open .bgx-menu-item:nth-child(4) { transition-delay: 0.26s, 0.26s; }
+  body.bgx-menu-open .bgx-menu-item:nth-child(5) { transition-delay: 0.32s, 0.32s; }
+  .bgx-menu-lbl { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(30px, 4vw, 64px); line-height: 1.0; letter-spacing: 0.005em; }
+
+  .bgx-menu-foot { display: flex; gap: clamp(30px, 6vw, 90px); }
+  .bgx-menu-col { display: flex; flex-direction: column; gap: 10px; }
+  .bgx-menu-h { font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
+  .bgx-menu-flink { font-family: var(--display); font-size: 15px; text-transform: uppercase; letter-spacing: 0.04em; color: rgba(246,241,230,0.85); text-decoration: none; }
+  .bgx-menu-flink:hover { color: #fff; }
+  .bgx-menu-lang { display: flex; gap: 14px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; }
+  .bgx-menu-lang a { color: rgba(246,241,230,0.5); text-decoration: none; }
+  .bgx-menu-lang a.on, .bgx-menu-lang a:hover { color: #fbf9f4; }
+
+  .bgx-menu-preview { position: relative; overflow: hidden; background: #0e0c0a; }
+  #bgx-menu-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.92; transition: opacity 0.35s ease, transform 6s ease; transform: scale(1.04); }
+
+  @media (max-width: 860px) {
+    .bgx-menu-grid { grid-template-columns: 1fr; }
+    .bgx-menu-preview { display: none; }
+    .bgx-menu-lbl { font-size: clamp(30px, 8vw, 48px); }
+  }
+
+  /* 2 · ETHOS */
+  .bgx-ethos { max-width: 900px; margin: 0 auto; padding: clamp(84px, 14vh, 160px) clamp(24px, 6vw, 64px); text-align: center; }
+  .bgx-ethos .bgx-eyebrow { display: inline-block; margin-bottom: 22px; }
+  .bgx-ethos-head { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(30px, 5.2vw, 68px); line-height: 1.0; letter-spacing: 0.01em; color: var(--gink); margin: 0 0 28px; }
+  .bgx-ethos-body { font-family: var(--serif); font-style: italic; font-size: clamp(17px, 1.7vw, 23px); line-height: 1.6; color: var(--gmuted); margin: 0; }
+
+  /* 3 · THE GUIDES */
+  .bgx-guides { max-width: 1200px; margin: 0 auto; padding: clamp(40px, 6vh, 70px) clamp(24px, 6vw, 64px) clamp(70px, 11vh, 130px); }
+  .bgx-rulehead { display: flex; align-items: center; gap: clamp(16px, 3vw, 40px); margin-bottom: clamp(44px, 7vh, 80px); }
+  .bgx-rule { flex: 1; height: 1px; background: var(--gline); }
+  .bgx-rulehead-t { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(30px, 6vw, 86px); line-height: 1; letter-spacing: 0.01em; color: var(--gink); margin: 0; white-space: nowrap; }
+
+  .bgx-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); gap: clamp(34px, 3.4vw, 60px) clamp(22px, 2vw, 38px); align-items: start; }
+  .bgx-card { display: block; text-decoration: none; color: inherit; }
+
+  /* Wild Sam layered poster: terracotta frame block, an oversized destination
+     word set behind the framed photo (its top peeks out above the image), and a
+     handwritten accent in the colour band below. Scales to its own width so it
+     works in 1–4 columns. */
+  .bgx-poster {
+    position: relative; overflow: hidden; background: var(--accent); container-type: inline-size;
+    padding: clamp(18px, 5cqi, 44px) clamp(18px, 6cqi, 60px) clamp(34px, 9cqi, 72px);
+  }
+  .bgx-poster-word {
+    display: block; position: relative; z-index: 0; text-align: center;
+    font-family: var(--display); font-weight: 700; text-transform: uppercase;
+    font-size: clamp(34px, 20cqi, 150px); line-height: 0.82; letter-spacing: 0.005em;
+    color: #fbf9f4; margin: 0; white-space: nowrap;
+  }
+  .bgx-card-media {
+    position: relative; z-index: 1; overflow: hidden;
+    margin: clamp(-30px, -5cqi, -18px) auto 0; /* pull the photo up to overlap the word */
+    width: 100%; height: clamp(200px, 60cqi, 380px);
+  }
+  .bgx-poster-hook {
+    position: absolute; z-index: 2; left: clamp(18px, 6cqi, 60px); bottom: clamp(12px, 3cqi, 26px);
+    font-family: 'Caveat', cursive; font-weight: 600; font-size: clamp(20px, 8cqi, 44px);
+    color: #fbf9f4; line-height: 1; transform: rotate(-3deg);
+  }
+  /* Static framed photo (no scroll parallax here — it fights the poster word).
+     Keep only a gentle hover zoom. */
+  .bgx-card-media > img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1); }
+  .bgx-card:hover .bgx-card-media > img { transform: scale(1.05); }
+  .bgx-card-body { padding: 18px 2px 0; }
+  .bgx-card-title { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(20px, 2.2vw, 30px); line-height: 1.05; letter-spacing: 0.01em; color: var(--gink); margin: 9px 0 10px; }
+  .bgx-card-desc { font-family: var(--body); font-size: 13.5px; line-height: 1.7; color: var(--gmuted); margin: 0 0 14px; }
+  .bgx-card-read { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-weight: 600; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+  .bgx-card .blog-arrow { transition: transform 0.25s; }
+  .bgx-card:hover .blog-arrow { transform: translateX(5px); }
+
+  /* 4 · FOOTER LINK */
+  .bgx-foot { text-align: center; padding: clamp(56px, 9vh, 100px) 24px clamp(84px, 13vh, 140px); border-top: 1px solid var(--gline); }
+  .bgx-foot-link { font-family: var(--display); font-size: clamp(16px, 2vw, 22px); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gink); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: color 0.2s; }
+  .bgx-foot-link:hover { color: var(--accent); }
+  .bgx-foot-link .blog-arrow { transition: transform 0.25s; }
+  .bgx-foot-link:hover .blog-arrow { transform: translateX(5px); }
+
+  @media (max-width: 760px) {
+    .bgx-rulehead-t { font-size: clamp(26px, 9vw, 52px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pfx-img { transform: none !important; }
+    .bgx-hero-media, .bgx-hero-scrim { animation: none !important; clip-path: none !important; opacity: 1 !important; }
+    .bgx-brand-mark { animation: none !important; opacity: 1 !important; transform: none !important; }
+  }
+</style>
+
+<style is:global>
+  /* Guides header — Wild Sam style: transparent over the hero photo, then it
+     gains the cream background once you scroll past the image. Always visible. */
+
+  /* the header is rebuilt for Guides: MENU button (left) + morphing brand (centre).
+     Hide the Base nav's own brand, links, hamburger and language switcher. */
+  #top-nav .top-nav-left,
+  #top-nav .top-nav-links,
+  #top-nav #hamburger,
+  #top-nav #lang-switcher { display: none !important; }
+
+  /* OVER THE HERO: transparent bar */
+  #top-nav, #top-nav.scrolled {
+    transform: none !important; opacity: 1 !important; pointer-events: auto !important;
+    background: transparent !important; backdrop-filter: none !important;
+    border-bottom: 1px solid rgba(246,241,230,0.22) !important;
+  }
+
+  /* PAST THE HERO: solid cream header */
+  body.bgx-navshown #top-nav, body.bgx-navshown #top-nav.scrolled {
+    background: rgba(246,241,230,0.97) !important; backdrop-filter: blur(14px) !important;
+    border-bottom: 1px solid rgba(29,26,21,0.12) !important;
+  }
+
+  /* live tuning panel (JS-created, so it must be global; shown only with ?tune) */
+  #bgx-tune {
+    position: fixed; left: 14px; bottom: 14px; z-index: 900; width: 260px;
+    background: rgba(20,18,14,0.92); color: #f6f1e6; border: 1px solid rgba(246,241,230,0.2);
+    border-radius: 10px; padding: 14px 14px 12px; font-family: monospace;
+    backdrop-filter: blur(8px); box-shadow: 0 14px 40px rgba(0,0,0,0.4);
+  }
+  #bgx-tune h4 { margin: 0 0 10px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+  #bgx-tune label { font-size: 10px; letter-spacing: 0.04em; margin: 9px 0 2px; color: rgba(246,241,230,0.8); display: flex; justify-content: space-between; }
+  #bgx-tune label b { color: #fff; font-weight: 600; }
+  #bgx-tune input[type=range] { width: 100%; accent-color: var(--accent); margin: 0; }
+  #bgx-tune .bgx-tune-row { display: flex; gap: 6px; margin-top: 12px; }
+  #bgx-tune button {
+    flex: 1; font-family: inherit; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 7px 4px; border-radius: 6px; cursor: pointer; border: 1px solid rgba(246,241,230,0.25);
+    background: transparent; color: #f6f1e6;
+  }
+  #bgx-tune button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+</style>
+
+<script is:inline>
+  (function () {
+    var root   = document.querySelector('.bgx');
+    var brand  = document.getElementById('bgx-brand');
+    var mark   = brand ? brand.querySelector('.bgx-brand-mark') : null;
+    var anchor = document.querySelector('.bgx-anchor');
+    var nav    = document.getElementById('top-nav');
+    var hbtns  = Array.prototype.slice.call(document.querySelectorAll('.bgx-hbtn'));
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // keep the header buttons (MENU / MAP) the same height as the nav, so they
+    // sit vertically centred in the bar as its padding changes on scroll.
+    function alignHeader() {
+      if (!nav) return;
+      var h = nav.getBoundingClientRect().height;
+      if (root) root.style.setProperty('--navh', h + 'px');
+      for (var i = 0; i < hbtns.length; i++) hbtns[i].style.height = h + 'px';
+    }
+
+    /* ---- tunable settings (saved in this browser; adjustable live via ?tune) ---- */
+    var DEF = {
+      entDelay: 0.35, entDur: 2.4,   // wordmark entrance (s)
+      imgDelay: 1.2,  imgDur: 1.3,   // photo reveal (s)
+      dockStart: 0.0, dockEnd: 0.8,  // scroll (x viewport-height) over which it docks
+      dockSize: 20,                  // docked wordmark height (px)
+      colorStart: 0.55               // progress at which it starts turning dark
+    };
+    var CFG = Object.assign({}, DEF);
+    try { var saved = JSON.parse(localStorage.getItem('bgxCfg') || '{}'); Object.assign(CFG, saved); } catch (e) {}
+
+    function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function smooth(t) { return t * t * (3 - 2 * t); }
+    function mix(c1, c2, t) {
+      return 'rgb(' + Math.round(lerp(c1[0], c2[0], t)) + ',' + Math.round(lerp(c1[1], c2[1], t)) + ',' + Math.round(lerp(c1[2], c2[2], t)) + ')';
+    }
+    var CREAM = [244, 240, 232], DARK = [29, 26, 21];
+
+    function applyVars() {
+      if (!root) return;
+      root.style.setProperty('--ent-delay', CFG.entDelay + 's');
+      root.style.setProperty('--ent-dur', CFG.entDur + 's');
+      root.style.setProperty('--img-delay', CFG.imgDelay + 's');
+      root.style.setProperty('--img-dur', CFG.imgDur + 's');
+    }
+
+    /* ---- measure where the big wordmark rests (document-absolute) ---- */
+    var big = { w: 0, h: 0, cx: 0, cyDoc: 0 };
+    function measure() {
+      if (!anchor || !brand) return;
+      var r = anchor.getBoundingClientRect();
+      big.w = r.width; big.h = r.height;
+      big.cx = r.left + r.width / 2;
+      big.cyDoc = r.top + window.scrollY + r.height / 2;
+      brand.style.width = big.w + 'px';
+      brand.style.height = big.h + 'px';
+    }
+
+    /* ---- scroll-scrubbed dock: hero -> header centre (and back) ---- */
+    function dock() {
+      if (!brand || !big.h || brand._forced) return;
+      var vh = window.innerHeight, s = window.scrollY;
+      var span = Math.max(0.001, CFG.dockEnd - CFG.dockStart);
+      var p = clamp((s / vh - CFG.dockStart) / span, 0, 1);
+      var e = smooth(p);
+      var navR = nav ? nav.getBoundingClientRect() : { top: 0, height: 66 };
+      var smallCy = navR.top + navR.height / 2;
+      var smallCx = window.innerWidth / 2;
+      var cy = lerp(big.cyDoc, smallCy, e);     // pinned at hero rest -> morphs into header
+      var cx = lerp(big.cx, smallCx, e);
+      var scale = lerp(1, CFG.dockSize / big.h, e);
+      brand.style.transform = 'translate(' + (cx - big.w / 2) + 'px,' + (cy - big.h / 2) + 'px) scale(' + scale + ')';
+      if (mark) {
+        var cp = clamp((p - CFG.colorStart) / Math.max(0.001, 1 - CFG.colorStart), 0, 1);
+        mark.style.backgroundColor = mix(CREAM, DARK, cp);
+      }
+      brand.style.visibility = 'visible';
+    }
+
+    // When the menu opens, pin the wordmark to its small header slot (cream),
+    // regardless of scroll, so the brand stays visible in the dark header.
+    window.bgxForceDock = function (on) {
+      if (!brand || !big.h) return;
+      if (on) {
+        var navR = nav ? nav.getBoundingClientRect() : { top: 0, height: 66 };
+        var cy = navR.top + navR.height / 2, cx = window.innerWidth / 2;
+        var scale = CFG.dockSize / big.h;
+        brand.style.transform = 'translate(' + (cx - big.w / 2) + 'px,' + (cy - big.h / 2) + 'px) scale(' + scale + ')';
+        if (mark) mark.style.backgroundColor = mix(CREAM, DARK, 0);
+        brand.style.visibility = 'visible';
+        brand._forced = true;
+      } else {
+        brand._forced = false;
+        frame();
+      }
+    };
+
+    function navToggle() {
+      if (window.scrollY > window.innerHeight * 0.85) document.body.classList.add('bgx-navshown');
+      else document.body.classList.remove('bgx-navshown');
+    }
+
+    /* ---- parallax on framed images ---- */
+    var frames = [];
+    function collect() { frames = Array.prototype.slice.call(document.querySelectorAll('.pfx')); }
+    function parallax() {
+      if (reduce) return;
+      var vh = window.innerHeight;
+      for (var i = 0; i < frames.length; i++) {
+        var f = frames[i], img = f.querySelector('.pfx-img');
+        if (!img) continue;
+        var r = f.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) continue;
+        var progress = (vh - r.top) / (vh + r.height);
+        img.style.transform = 'translateY(' + (progress - 0.5) * 40 + '%)';
+      }
+    }
+
+    var ticking = false;
+    function frame() { ticking = false; alignHeader(); dock(); parallax(); navToggle(); }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+
+    function boot() { measure(); applyVars(); alignHeader(); collect(); frame(); }
+    boot();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function () { measure(); collect(); frame(); }, { passive: true });
+    window.addEventListener('load', boot);
+
+    function replayEntrance() {
+      if (!mark) return;
+      mark.style.animation = 'none';
+      void mark.offsetWidth;
+      mark.style.animation = '';
+    }
+
+    /* ---- live tuning panel (?tune) ---- */
+    if (location.search.indexOf('tune') >= 0 || location.hash.indexOf('tune') >= 0) {
+      var fields = [
+        ['entDelay', 'Entrance delay (s)', 0, 2, 0.05],
+        ['entDur', 'Entrance duration (s)', 0.4, 5, 0.05],
+        ['imgDelay', 'Photo delay (s)', 0, 3, 0.05],
+        ['imgDur', 'Photo duration (s)', 0.3, 3, 0.05],
+        ['dockStart', 'Dock start (x screen)', 0, 0.6, 0.01],
+        ['dockEnd', 'Dock end (x screen)', 0.3, 1.3, 0.01],
+        ['dockSize', 'Docked size (px)', 12, 52, 1],
+        ['colorStart', 'Goes dark at', 0, 1, 0.01]
+      ];
+      var box = document.createElement('div');
+      box.id = 'bgx-tune';
+      var html = '<h4>Tune entrance</h4>';
+      fields.forEach(function (f) {
+        html += '<label>' + f[1] + ' <b id="v_' + f[0] + '">' + CFG[f[0]] + '</b></label>' +
+          '<input type="range" id="r_' + f[0] + '" min="' + f[2] + '" max="' + f[3] + '" step="' + f[4] + '" value="' + CFG[f[0]] + '">';
+      });
+      html += '<div class="bgx-tune-row"><button id="bgx-replay" class="primary">Replay</button>' +
+        '<button id="bgx-copy">Copy</button><button id="bgx-reset">Reset</button></div>';
+      box.innerHTML = html;
+      document.body.appendChild(box);
+
+      fields.forEach(function (f) {
+        var r = document.getElementById('r_' + f[0]);
+        r.addEventListener('input', function () {
+          CFG[f[0]] = parseFloat(r.value);
+          document.getElementById('v_' + f[0]).textContent = r.value;
+          localStorage.setItem('bgxCfg', JSON.stringify(CFG));
+          applyVars(); frame();
+          if (f[0] === 'entDelay' || f[0] === 'entDur') replayEntrance();
+        });
+      });
+      document.getElementById('bgx-replay').addEventListener('click', replayEntrance);
+      document.getElementById('bgx-copy').addEventListener('click', function () {
+        navigator.clipboard && navigator.clipboard.writeText(JSON.stringify(CFG, null, 2));
+        this.textContent = 'Copied';
+        var b = this; setTimeout(function () { b.textContent = 'Copy'; }, 1200);
+      });
+      document.getElementById('bgx-reset').addEventListener('click', function () {
+        CFG = Object.assign({}, DEF);
+        localStorage.setItem('bgxCfg', JSON.stringify(CFG));
+        fields.forEach(function (f) {
+          document.getElementById('r_' + f[0]).value = CFG[f[0]];
+          document.getElementById('v_' + f[0]).textContent = CFG[f[0]];
+        });
+        applyVars(); frame(); replayEntrance();
+      });
+    }
+  })();
+</script>
+
+<script is:inline>
+  (function () {
+    var btn = document.getElementById('bgx-menubtn');
+    var menu = document.getElementById('bgx-menu');
+    var closeBtn = document.getElementById('bgx-menu-close');
+    var img = document.getElementById('bgx-menu-img');
+    if (!btn || !menu) return;
+
+    function open() {
+      document.body.classList.add('bgx-menu-open');
+      menu.setAttribute('aria-hidden', 'false');
+      btn.setAttribute('aria-expanded', 'true');
+      if (window.bgxForceDock) window.bgxForceDock(true);
+    }
+    function close() {
+      document.body.classList.remove('bgx-menu-open');
+      menu.setAttribute('aria-hidden', 'true');
+      btn.setAttribute('aria-expanded', 'false');
+      if (window.bgxForceDock) window.bgxForceDock(false);
+    }
+    function toggle() { document.body.classList.contains('bgx-menu-open') ? close() : open(); }
+    btn.addEventListener('click', toggle);
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+    var items = Array.prototype.slice.call(menu.querySelectorAll('.bgx-menu-item'));
+    items.forEach(function (it) {
+      it.addEventListener('mouseenter', function () {
+        var src = it.getAttribute('data-img');
+        if (src && img && img.getAttribute('src') !== src) {
+          img.style.opacity = '0';
+          var pre = new Image();
+          pre.onload = function () { img.src = src; img.style.opacity = '0.9'; };
+          pre.src = src;
+        }
+        items.forEach(function (x) { x.classList.remove('is-active'); });
+        it.classList.add('is-active');
+      });
+    });
+  })();
+</script>

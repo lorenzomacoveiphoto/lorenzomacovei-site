@@ -1,14 +1,13 @@
 ---
 import { articles, articleLangPaths, type Article, type Lang } from '../../../data/journal';
 import StoryArticle from '../../../components/StoryArticle.astro';
-import RajaArticle from '../../../components/RajaArticle.astro';
-import WtrekArticle from '../../../components/WtrekArticle.astro';
-import GuaviareArticle from '../../../components/GuaviareArticle.astro';
 
+// Solo le STORIE vivono sotto /journal (Borderless Notes).
+// Le guide sono sotto /guides (Borderless Guides).
 export function getStaticPaths() {
   const langs: Lang[] = ['en', 'it', 'es'];
   const paths = [];
-  for (const a of articles) {
+  for (const a of articles.filter((a) => a.type === 'story')) {
     for (const lang of langs) {
       paths.push({ params: { lang, slug: a.slugs[lang] }, props: { id: a.id, lang } });
     }
@@ -20,7 +19,4 @@ const { id, lang } = Astro.props as { id: string; lang: Lang };
 const article = articles.find((a) => a.id === id) as Article;
 const langPaths = articleLangPaths(article);
 ---
-{id === 'raja-ampat' && <RajaArticle lang={lang} langPaths={langPaths} />}
-{id === 'w-trek' && <WtrekArticle lang={lang} langPaths={langPaths} />}
-{id === 'guaviare' && <GuaviareArticle lang={lang} langPaths={langPaths} />}
-{article.type === 'story' && <StoryArticle article={article} lang={lang} langPaths={langPaths} />}
+<StoryArticle article={article} lang={lang} langPaths={langPaths} />

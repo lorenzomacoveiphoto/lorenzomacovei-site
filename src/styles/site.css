@@ -76,7 +76,7 @@ body.portfolio-mode #top-nav {
    riga, con la tagline su una riga; i link pagina restano a destra. */
 body.portfolio-mode .top-nav-left { opacity: 1; pointer-events: auto; }
 body.portfolio-mode .top-logo { opacity: 1 !important; transform: none !important; white-space: nowrap; gap: 0.5em; }
-body.portfolio-mode .top-logo .lm-w { height: 20px; }
+body.portfolio-mode .top-logo .lm-word { height: 20px; }
 body.portfolio-mode .top-tagline { opacity: 1 !important; white-space: nowrap; font-size: 9px; }
 /* portfolio: nessun selettore lingua EN/IT/ES nella barra */
 body.portfolio-mode #lang-switcher { display: none !important; }

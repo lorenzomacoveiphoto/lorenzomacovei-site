@@ -648,17 +648,6 @@
     },
     {
       "type": "image",
-      "src": "https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1794894707/9C33B28F-14AC-4ADD-9C69-1C51FFE5B0AC_1_105_c_wjqt1f.jpg",
-      "name": "Edges of Giza",
-      "loc": "Places · Egypt",
-      "category": "places",
-      "location": "Egypt",
-      "w": 1086,
-      "h": 724,
-      "color": "#59514f"
-    },
-    {
-      "type": "image",
       "src": "https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1795025216/DSCF8956_z7g7eq.jpg",
       "name": "Rooftops of the Nile",
       "loc": "Places · Egypt",

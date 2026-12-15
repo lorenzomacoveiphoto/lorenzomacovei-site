@@ -19,61 +19,109 @@
   to = "/:lang/journal/stories"
   status = 301
 
-# Slug localizzati per lingua: vecchi URL -> nuovi (niente link/indicizzazioni perse)
-# Guaviare (slug interimi -> definitivi per lingua)
+# Le GUIDE sono passate da /journal a /guides (Borderless Guides).
+# Indice guide + ogni URL guida -> nuova sezione /guides (SEO preservata).
+[[redirects]]
+  from = "/:lang/journal/guides"
+  to = "/:lang/guides"
+  status = 301
+  force = true
+
+# Guaviare: URL definitivi /journal -> /guides
+[[redirects]]
+  from = "/en/journal/guaviare-jungle-guide-colombia"
+  to = "/en/guides/guaviare-jungle-guide-colombia"
+  status = 301
+[[redirects]]
+  from = "/it/journal/guaviare-giungla-colombia-guida"
+  to = "/it/guides/guaviare-giungla-colombia-guida"
+  status = 301
+[[redirects]]
+  from = "/es/journal/guaviare-selva-colombia-guia"
+  to = "/es/guides/guaviare-selva-colombia-guia"
+  status = 301
+# Guaviare: slug interimi/legacy -> /guides definitivi
 [[redirects]]
   from = "/en/journal/guaviare"
-  to = "/en/journal/guaviare-jungle-guide-colombia"
+  to = "/en/guides/guaviare-jungle-guide-colombia"
   status = 301
 [[redirects]]
   from = "/it/journal/guaviare"
-  to = "/it/journal/guaviare-giungla-colombia-guida"
+  to = "/it/guides/guaviare-giungla-colombia-guida"
   status = 301
 [[redirects]]
   from = "/es/journal/guaviare"
-  to = "/es/journal/guaviare-selva-colombia-guia"
+  to = "/es/guides/guaviare-selva-colombia-guia"
   status = 301
 [[redirects]]
   from = "/en/journal/guaviare-giungla-colombia-guida"
-  to = "/en/journal/guaviare-jungle-guide-colombia"
+  to = "/en/guides/guaviare-jungle-guide-colombia"
   status = 301
 [[redirects]]
   from = "/es/journal/guaviare-giungla-colombia-guida"
-  to = "/es/journal/guaviare-selva-colombia-guia"
+  to = "/es/guides/guaviare-selva-colombia-guia"
   status = 301
-# Raja Ampat (slug -> backpacker-guide; vecchi slug reindirizzati)
+
+# Raja Ampat: URL definitivi /journal -> /guides
+[[redirects]]
+  from = "/en/journal/raja-ampat-backpacker-guide"
+  to = "/en/guides/raja-ampat-backpacker-guide"
+  status = 301
+[[redirects]]
+  from = "/it/journal/raja-ampat-guida-backpacker"
+  to = "/it/guides/raja-ampat-guida-backpacker"
+  status = 301
+[[redirects]]
+  from = "/es/journal/raja-ampat-guia-mochileros"
+  to = "/es/guides/raja-ampat-guia-mochileros"
+  status = 301
+# Raja Ampat: slug interimi/legacy -> /guides definitivi
 [[redirects]]
   from = "/en/journal/raja-ampat"
-  to = "/en/journal/raja-ampat-backpacker-guide"
+  to = "/en/guides/raja-ampat-backpacker-guide"
   status = 301
 [[redirects]]
   from = "/it/journal/raja-ampat"
-  to = "/it/journal/raja-ampat-guida-backpacker"
+  to = "/it/guides/raja-ampat-guida-backpacker"
   status = 301
 [[redirects]]
   from = "/es/journal/raja-ampat"
-  to = "/es/journal/raja-ampat-guia-mochileros"
+  to = "/es/guides/raja-ampat-guia-mochileros"
   status = 301
 [[redirects]]
   from = "/it/journal/raja-ampat-guida-completa"
-  to = "/it/journal/raja-ampat-guida-backpacker"
+  to = "/it/guides/raja-ampat-guida-backpacker"
   status = 301
 [[redirects]]
   from = "/es/journal/raja-ampat-guia-completa"
-  to = "/es/journal/raja-ampat-guia-mochileros"
+  to = "/es/guides/raja-ampat-guia-mochileros"
   status = 301
-# W-Trek (slug EN -> torres-del-paine-guide; IT/ES localizzati)
+
+# W-Trek: URL definitivi /journal -> /guides
+[[redirects]]
+  from = "/en/journal/w-trek-torres-del-paine-guide"
+  to = "/en/guides/w-trek-torres-del-paine-guide"
+  status = 301
+[[redirects]]
+  from = "/it/journal/w-trek-guida-torres-del-paine"
+  to = "/it/guides/w-trek-guida-torres-del-paine"
+  status = 301
+[[redirects]]
+  from = "/es/journal/w-trek-guia-torres-del-paine"
+  to = "/es/guides/w-trek-guia-torres-del-paine"
+  status = 301
+# W-Trek: slug interimi -> /guides definitivi
 [[redirects]]
   from = "/en/journal/w-trek"
-  to = "/en/journal/w-trek-torres-del-paine-guide"
+  to = "/en/guides/w-trek-torres-del-paine-guide"
   status = 301
 [[redirects]]
   from = "/it/journal/w-trek"
-  to = "/it/journal/w-trek-guida-torres-del-paine"
+  to = "/it/guides/w-trek-guida-torres-del-paine"
   status = 301
 [[redirects]]
   from = "/es/journal/w-trek"
-  to = "/es/journal/w-trek-guia-torres-del-paine"
+  to = "/es/guides/w-trek-guia-torres-del-paine"
   status = 301
 # Storie (IT/ES localizzate)
 [[redirects]]

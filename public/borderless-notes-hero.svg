@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="100%" height="100%">
+  <defs>
+    
+    <style>
+      .letter-fill {
+        fill: #14110c;
+      }
+      .inline-cut {
+        fill: none;
+        stroke: #f3efe6;
+        stroke-width: 5.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .stencil-gap {
+        fill: #f3efe6;
+      }
+    </style>
+  </defs>
+
+  
+  <g transform="translate(55, 85)">
+    
+    
+    <g transform="translate(0, 0)">
+      <path class="letter-fill" d="M 0,0 L 65,0 C 92,0 105,14 105,36 C 105,52 96,63 83,68 C 99,73 110,86 110,106 C 110,132 94,148 65,148 L 0,148 Z M 38,32 L 38,56 L 60,56 C 68,56 72,51 72,44 C 72,37 68,32 60,32 Z M 38,84 L 38,116 L 63,116 C 72,116 77,110 77,100 C 77,90 72,84 63,84 Z" />
+      
+      <rect class="stencil-gap" x="48" y="0" width="4" height="32" />
+      <rect class="stencil-gap" x="48" y="116" width="4" height="32" />
+      <path class="inline-cut" d="M 22,70 L 78,70" />
+    </g>
+
+    
+    <g transform="translate(122, 0)">
+      <path class="letter-fill" d="M 45,0 L 65,0 C 95,0 110,18 110,48 L 110,100 C 110,130 95,148 65,148 L 45,148 C 15,148 0,130 0,100 L 0,48 C 0,18 15,0 45,0 Z M 38,36 L 38,112 L 72,112 L 72,36 Z" />
+      <rect class="stencil-gap" x="53" y="0" width="4" height="36" />
+      <rect class="stencil-gap" x="53" y="112" width="4" height="36" />
+    </g>
+
+    
+    <g transform="translate(245, 0)">
+      <path class="letter-fill" d="M 0,0 L 70,0 C 98,0 112,16 112,44 C 112,64 102,78 86,83 C 102,88 110,100 110,122 L 110,148 L 72,148 L 72,118 C 72,104 66,98 52,98 L 38,98 L 38,148 L 0,148 Z M 38,34 L 38,66 L 64,66 C 72,66 76,60 76,50 C 76,40 72,34 64,34 Z" />
+      <path class="inline-cut" d="M 20,82 L 88,82 L 88,136" />
+    </g>
+
+    
+    <g transform="translate(370, 0)">
+      <path class="letter-fill" d="M 0,0 L 62,0 C 96,0 112,20 112,52 L 112,96 C 112,128 96,148 62,148 L 0,148 Z M 38,34 L 38,114 L 60,114 C 71,114 76,106 76,92 L 76,56 C 76,42 71,34 60,34 Z" />
+      <rect class="stencil-gap" x="48" y="0" width="4" height="34" />
+      <rect class="stencil-gap" x="48" y="114" width="4" height="34" />
+    </g>
+
+    
+    <g transform="translate(495, 0)">
+      <path class="letter-fill" d="M 42,0 L 112,0 L 112,34 L 44,34 C 38,34 36,38 36,46 C 36,54 38,58 46,58 L 96,58 L 96,88 L 46,88 C 38,88 36,92 36,100 C 36,108 38,114 46,114 L 112,114 L 112,148 L 42,148 C 14,148 0,132 0,104 C 0,88 8,77 20,73 C 8,69 0,58 0,42 C 0,16 14,0 42,0 Z" />
+      <path class="inline-cut" d="M 22,73 L 96,73" />
+      <path class="inline-cut" d="M 22,73 L 36,62" />
+      <path class="inline-cut" d="M 22,73 L 36,84" />
+    </g>
+
+    
+    <g transform="translate(620, 0)">
+      <path class="letter-fill" d="M 0,0 L 70,0 C 98,0 112,16 112,44 C 112,64 102,78 86,83 C 102,88 110,100 110,122 L 110,148 L 72,148 L 72,118 C 72,104 66,98 52,98 L 38,98 L 38,148 L 0,148 Z M 38,34 L 38,66 L 64,66 C 72,66 76,60 76,50 C 76,40 72,34 64,34 Z" />
+      <path class="inline-cut" d="M 20,82 L 88,82 L 88,136" />
+    </g>
+
+    
+    <g transform="translate(745, 0)">
+      <path class="letter-fill" d="M 0,0 L 38,0 L 38,112 L 82,112 C 98,112 108,100 118,86 L 124,94 C 110,126 94,148 64,148 L 32,148 C 10,148 0,136 0,114 Z" />
+      <path class="inline-cut" d="M 38,116 C 68,118 86,104 114,82" />
+    </g>
+
+    
+    <g transform="translate(862, 0)">
+      <path class="letter-fill" d="M 42,0 L 112,0 L 112,34 L 44,34 C 38,34 36,38 36,46 C 36,54 38,58 46,58 L 96,58 L 96,88 L 46,88 C 38,88 36,92 36,100 C 36,108 38,114 46,114 L 112,114 L 112,148 L 42,148 C 14,148 0,132 0,104 C 0,88 8,77 20,73 C 8,69 0,58 0,42 C 0,16 14,0 42,0 Z" />
+      <path class="inline-cut" d="M 22,73 L 96,73" />
+    </g>
+
+    
+    <g transform="translate(985, 0)">
+      <path class="letter-fill" d="M 38,0 L 94,0 L 94,34 L 42,34 C 36,34 33,38 33,44 C 33,50 36,54 44,56 L 72,63 C 96,69 104,84 104,106 C 104,132 88,148 58,148 L 0,148 L 0,114 L 56,114 C 63,114 66,110 66,103 C 66,97 63,93 55,91 L 27,84 C 6,78 -2,64 -2,43 C -2,16 12,0 38,0 Z" />
+      <rect class="stencil-gap" x="48" y="0" width="4" height="34" />
+      <rect class="stencil-gap" x="48" y="114" width="4" height="34" />
+      <path class="inline-cut" d="M 22,68 L 80,82" />
+    </g>
+
+    
+    <g transform="translate(1100, 0)">
+      <path class="letter-fill" d="M 38,0 L 94,0 L 94,34 L 42,34 C 36,34 33,38 33,44 C 33,50 36,54 44,56 L 72,63 C 96,69 104,84 104,106 C 104,132 88,148 58,148 L 0,148 L 0,114 L 56,114 C 63,114 66,110 66,103 C 66,97 63,93 55,91 L 27,84 C 6,78 -2,64 -2,43 C -2,16 12,0 38,0 Z" />
+      <rect class="stencil-gap" x="48" y="0" width="4" height="34" />
+      <rect class="stencil-gap" x="48" y="114" width="4" height="34" />
+      <path class="inline-cut" d="M 22,68 L 80,82" />
+    </g>
+
+  </g>
+
+  
+  <g transform="translate(295, 295)">
+
+    
+    <g transform="translate(0, 0)">
+      <path class="letter-fill" d="M 0,0 L 14,0 L 76,66 L 76,0 L 114,0 L 114,148 L 98,148 L 38,82 L 38,148 L 0,148 Z" />
+      <path class="inline-cut" d="M 20,28 L 92,104" />
+    </g>
+
+    
+    <g transform="translate(132, 0)">
+      <path class="letter-fill" d="M 45,0 L 65,0 C 95,0 110,18 110,48 L 110,100 C 110,130 95,148 65,148 L 45,148 C 15,148 0,130 0,100 L 0,48 C 0,18 15,0 45,0 Z M 38,36 L 38,112 L 72,112 L 72,36 Z" />
+      <rect class="stencil-gap" x="53" y="0" width="4" height="36" />
+      <rect class="stencil-gap" x="53" y="112" width="4" height="36" />
+      <path class="inline-cut" d="M -12,96 C 4,84 18,76 36,72" />
+    </g>
+
+    
+    <g transform="translate(256, 0)">
+      <path class="letter-fill" d="M 0,0 L 114,0 L 114,36 L 76,36 L 76,148 L 38,148 L 38,36 L 0,36 Z" />
+      <rect class="stencil-gap" x="55" y="0" width="4" height="36" />
+      <path class="inline-cut" d="M 20,20 L 94,20" />
+    </g>
+
+    
+    <g transform="translate(384, 0)">
+      <path class="letter-fill" d="M 42,0 L 112,0 L 112,34 L 44,34 C 38,34 36,38 36,46 C 36,54 38,58 46,58 L 96,58 L 96,88 L 46,88 C 38,88 36,92 36,100 C 36,108 38,114 46,114 L 112,114 L 112,148 L 42,148 C 14,148 0,132 0,104 C 0,88 8,77 20,73 C 8,69 0,58 0,42 C 0,16 14,0 42,0 Z" />
+      <path class="inline-cut" d="M 22,73 L 96,73" />
+      <path class="inline-cut" d="M 22,73 L 36,62" />
+      <path class="inline-cut" d="M 22,73 L 36,84" />
+    </g>
+
+    
+    <g transform="translate(510, 0)">
+      <path class="letter-fill" d="M 38,0 L 94,0 L 94,34 L 42,34 C 36,34 33,38 33,44 C 33,50 36,54 44,56 L 72,63 C 96,69 104,84 104,106 C 104,132 88,148 58,148 L 0,148 L 0,114 L 56,114 C 63,114 66,110 66,103 C 66,97 63,93 55,91 L 27,84 C 6,78 -2,64 -2,43 C -2,16 12,0 38,0 Z" />
+      <rect class="stencil-gap" x="48" y="0" width="4" height="34" />
+      <rect class="stencil-gap" x="48" y="114" width="4" height="34" />
+      <path class="inline-cut" d="M 22,68 L 80,82" />
+    </g>
+
+  </g>
+</svg>

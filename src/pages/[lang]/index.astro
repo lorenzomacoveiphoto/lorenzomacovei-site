@@ -15,7 +15,7 @@ const t = i18n[lang];
 // Hero: il nome "Lorenzo Macovei" reso coi font vettoriali (niente monogramma).
 const homeHtml = home[lang].replace(
   /(<div class="hero-title">)[^<]*(<\/div>)/,
-  '$1<span class="ht-w ht-l"></span><span class="ht-w ht-m"></span>$2'
+  '$1<span class="ht-word"></span>$2'
 );
 const titles: Record<string, string> = {
   en: 'Lorenzo Macovei — Borderless Photographer',
@@ -50,7 +50,7 @@ const personLd = {
   description: personDesc[lang],
   knowsAbout: knowsAbout[lang],
   sameAs: [
-    'https://www.instagram.com/lorenzomacovei_',
+    'https://www.instagram.com/lorenzomacovei.photo/',
     'https://www.linkedin.com/in/lorenzo-macovei-71ba4a199/',
     'https://www.facebook.com/lorenzo.macovei',
     'https://medium.com/@lorenzomacovei18',
@@ -82,38 +82,25 @@ const personLd = {
     margin: 0 auto 12px !important;
     padding: 0 16px;
   }
-  #page-home .hero-title .ht-w,
-  .snap-scene .hero-title .ht-w {
+  #page-home .hero-title .ht-word,
+  .snap-scene .hero-title .ht-word {
     display: block;
-    width: auto;
     background-color: #ffffff;
     -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
     -webkit-mask-position: center; mask-position: center;
     -webkit-mask-size: contain; mask-size: contain;
-  }
-  #page-home .hero-title .ht-l,
-  .snap-scene .hero-title .ht-l {
-    height: clamp(40px, 6.6vw, 104px);
-    aspect-ratio: 1473.39 / 278.55;
-    -webkit-mask-image: url(/lorenzo.svg); mask-image: url(/lorenzo.svg);
-  }
-  #page-home .hero-title .ht-m,
-  .snap-scene .hero-title .ht-m {
-    height: clamp(40px, 6.6vw, 104px);
-    aspect-ratio: 1919.87 / 349.4;
-    -webkit-mask-image: url(/macovei.svg); mask-image: url(/macovei.svg);
+    width: clamp(320px, 72vw, 920px);
+    aspect-ratio: 3709 / 335;
+    -webkit-mask-image: url(/lorenzo-macovei.svg); mask-image: url(/lorenzo-macovei.svg);
   }
   @media (max-width: 768px) {
-    #page-home .hero-title,
-    .snap-scene .hero-title {
-      flex-direction: column;
-      gap: clamp(4px, 1.4vw, 10px);
+    /* su mobile il wordmark passa alla versione impilata */
+    #page-home .hero-title .ht-word,
+    .snap-scene .hero-title .ht-word {
+      width: clamp(220px, 78vw, 360px);
+      aspect-ratio: 1767 / 711;
+      -webkit-mask-image: url(/lorenzo-macovei-stacked.svg); mask-image: url(/lorenzo-macovei-stacked.svg);
     }
-    /* impilati: nome e cognome stessa larghezza (L sopra M, O sopra I) */
-    #page-home .hero-title .ht-l,
-    #page-home .hero-title .ht-m,
-    .snap-scene .hero-title .ht-l,
-    .snap-scene .hero-title .ht-m { width: clamp(210px, 68vw, 330px); height: auto; }
   }
 </style>
 

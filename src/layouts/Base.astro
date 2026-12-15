@@ -11,7 +11,8 @@ const {
   page = '',
   category = '',
   langPaths = null,
-} = Astro.props as { lang?: string; title?: string; description?: string; image?: string; page?: string; category?: string; langPaths?: Record<string, string> | null };
+  navBrand = '',
+} = Astro.props as { lang?: string; title?: string; description?: string; image?: string; page?: string; category?: string; langPaths?: Record<string, string> | null; navBrand?: string };
 
 const site = 'https://lorenzomacovei.com';
 const locales = ['en', 'it', 'es'];
@@ -81,16 +82,22 @@ const pages = [
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital@1&family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Oswald:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Oswald:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <slot name="head" />
   </head>
   <body class={isPortfolio ? 'portfolio-mode' : ''}>
     <nav id="top-nav" class={page && page !== 'home' ? 'scrolled' : ''}>
-      <a class="top-nav-left" href={`/${lang}/`}>
-        <div class="top-logo"><span class="lm-w lm-l"></span><span class="lm-w lm-m"></span></div>
-        <div class="top-tagline">{t.tagline}</div>
+      <a class="top-nav-left" href={navBrand ? `/${lang}/guides` : `/${lang}/`}>
+        {navBrand
+          ? <div class="top-logo top-logo--text">{navBrand}</div>
+          : (
+            <>
+              <div class="top-logo"><span class="lm-word lm-word--line"></span></div>
+              <div class="top-tagline">{t.tagline}</div>
+            </>
+          )}
       </a>
       <ul class="top-nav-links">
         {pages.map((p) => (
@@ -120,12 +127,12 @@ const pages = [
 
     <div id="mobile-menu">
       <button class="mobile-menu-close" onclick="document.body.classList.remove('menu-open')">✕</button>
-      <div class="mobile-menu-name"><span class="lm-w lm-l"></span><span class="lm-w lm-m"></span></div>
+      <div class="mobile-menu-name"><span class="lm-word lm-word--stacked"></span></div>
       <nav class="mobile-menu-nav">
         {pages.map((p) => <a class="mobile-menu-item" href={p.href} style="text-decoration:none;display:block;">{p.label}</a>)}
       </nav>
       <div class="mobile-menu-links">
-        <a class="mobile-menu-link" href="https://instagram.com/lorenzomacovei_" target="_blank" rel="noopener">Instagram</a>
+        <a class="mobile-menu-link" href="https://www.instagram.com/lorenzomacovei.photo/" target="_blank" rel="noopener">Instagram</a>
         <span class="mobile-menu-link-dot">·</span>
         <a class="mobile-menu-link" href="mailto:hello@lorenzomacovei.com">Mail</a>
       </div>
@@ -133,7 +140,7 @@ const pages = [
 
     <nav id="sidebar">
       <div>
-        <a class="sidebar-name" href={`/${lang}/`} style="text-decoration:none;"><span class="lm-w lm-l"></span><span class="lm-w lm-m"></span></a>
+        <a class="sidebar-name" href={`/${lang}/`} style="text-decoration:none;"><span class="lm-word lm-word--stacked"></span></a>
         <div class="sidebar-tagline">{t.tagline}</div>
         <div class="sidebar-section-label">{t.nav_portfolio}</div>
         <ul class="sidebar-cat-links">
@@ -153,7 +160,7 @@ const pages = [
       <div class="sidebar-bottom">
         <div class="sidebar-contact-block">
           <div class="sidebar-contact-label">Contact</div>
-          <a href="https://instagram.com/lorenzomacovei_" target="_blank" rel="noopener" class="sidebar-contact-link">Instagram</a>
+          <a href="https://www.instagram.com/lorenzomacovei.photo/" target="_blank" rel="noopener" class="sidebar-contact-link">Instagram</a>
           <a href="mailto:hello@lorenzomacovei.com" class="sidebar-contact-link">Mail</a>
         </div>
       </div>
@@ -171,27 +178,26 @@ const pages = [
 
       /* ── Logo-nome vettoriale (LORENZO / MACOVEI) su header, sidebar, menu mobile.
          Usa il colore del testo circostante via currentColor. ── */
-      .lm-w {
-        display: block; width: auto; background-color: currentColor;
+      .lm-word {
+        display: block; background-color: currentColor;
         -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-        -webkit-mask-position: left center; mask-position: left center;
+        -webkit-mask-position: center; mask-position: center;
         -webkit-mask-size: contain; mask-size: contain;
       }
-      .lm-l { aspect-ratio: 1473.39 / 278.55; -webkit-mask-image: url(/lorenzo.svg); mask-image: url(/lorenzo.svg); }
-      .lm-m { aspect-ratio: 1919.87 / 349.4; -webkit-mask-image: url(/macovei.svg); mask-image: url(/macovei.svg); }
+      .lm-word--line { aspect-ratio: 3709 / 335; -webkit-mask-image: url(/lorenzo-macovei.svg); mask-image: url(/lorenzo-macovei.svg); }
+      .lm-word--stacked { aspect-ratio: 1767 / 711; -webkit-mask-image: url(/lorenzo-macovei-stacked.svg); mask-image: url(/lorenzo-macovei-stacked.svg); }
 
-      /* header: nome+cognome sulla stessa riga */
-      .top-logo { display: flex; align-items: center; gap: 0.4em; letter-spacing: 0 !important; }
-      .top-logo .lm-w { height: 15px; }
+      /* header: wordmark on one line */
+      .top-logo { display: flex; align-items: center; letter-spacing: 0 !important; }
+      .top-logo .lm-word { height: 16px; width: auto; }
 
-      /* sidebar (portfolio) e menu mobile: impilati */
-      /* impilati: nome e cognome stessa larghezza (L sopra M, O sopra I) */
-      .sidebar-name { display: flex; flex-direction: column; gap: 0.16em; align-items: center; width: fit-content; }
-      .sidebar-name .lm-w { width: 140px; height: auto; }
-      .mobile-menu-name { display: flex; flex-direction: column; gap: 0.14em; align-items: flex-start; }
-      .mobile-menu-name .lm-w { width: 74px; height: auto; }
+      /* sidebar (portfolio) and mobile menu: stacked wordmark */
+      .sidebar-name { display: block; width: fit-content; }
+      .sidebar-name .lm-word { width: 158px; height: auto; }
+      .mobile-menu-name { display: block; }
+      .mobile-menu-name .lm-word { width: 168px; height: auto; }
 
-      @media (max-width: 768px) { .top-logo .lm-w { height: 13px; } }
+      @media (max-width: 768px) { .top-logo .lm-word { height: 14px; } }
     </style>
 
     <script is:inline>

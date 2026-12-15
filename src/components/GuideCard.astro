@@ -1,0 +1,81 @@
+---
+import { articlePath } from '../data/journal';
+
+const { a, t, lang } = Astro.props as { a: any; t: Record<string, string>; lang: 'en' | 'it' | 'es' };
+
+// Oversized destination word behind the framed photo (falls back to meta).
+const posterWord: Record<string, string> = {
+  'guaviare': 'Guaviare',
+  'choco': 'Chocó',
+  'raja-ampat': 'Raja Ampat',
+  'w-trek': 'Patagonia',
+};
+const posterOf = posterWord[a.id] ?? (a.meta.split('·')[0] ?? '').trim();
+const hookOf = (a.meta.split('·')[0] ?? '').trim();
+---
+<a class="bgx-card" data-guide={a.id} href={articlePath(a, lang)}>
+  <div class="bgx-poster">
+    <button class="bgx-bm" type="button" data-id={a.id} aria-label="Save this route" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12a.5.5 0 0 1 .5.5v16.4l-6.5-3.8-6.5 3.8V4a.5.5 0 0 1 .5-.5z"/></svg>
+    </button>
+    <span class="bgx-poster-word" aria-hidden="true">{posterOf}</span>
+    <div class="bgx-card-media">
+      <img src={a.cover} alt={t[a.titleKey]} loading="lazy" />
+    </div>
+    <span class="bgx-poster-hook" aria-hidden="true">{hookOf}</span>
+  </div>
+  <div class="bgx-card-body">
+    <div class="blog-meta">{a.meta}</div>
+    <h3 class="bgx-card-title">{t[a.titleKey]}</h3>
+    <p class="bgx-card-desc">{t[a.descKey]}</p>
+    <span class="bgx-card-read">{t.article_read ?? 'Read'} <span class="blog-arrow">→</span></span>
+  </div>
+</a>
+
+<style>
+  .bgx-card { display: block; text-decoration: none; color: inherit; }
+
+  /* Wild Sam layered poster: terracotta frame block, an oversized destination word
+     behind the framed photo, and a handwritten accent below. Scales to its column. */
+  .bgx-poster {
+    position: relative; overflow: hidden; background: var(--accent); container-type: inline-size;
+    padding: clamp(18px, 5cqi, 44px) clamp(18px, 6cqi, 60px) clamp(34px, 9cqi, 72px);
+  }
+  .bgx-poster-word {
+    display: block; position: relative; z-index: 0; text-align: center;
+    font-family: var(--display); font-weight: 700; text-transform: uppercase;
+    font-size: clamp(34px, 20cqi, 150px); line-height: 0.82; letter-spacing: 0.005em;
+    color: #fbf9f4; margin: 0; white-space: nowrap;
+  }
+  .bgx-card-media {
+    position: relative; z-index: 1; overflow: hidden;
+    margin: clamp(-30px, -5cqi, -18px) auto 0;
+    width: 100%; height: clamp(200px, 60cqi, 380px);
+  }
+  .bgx-poster-hook {
+    position: absolute; z-index: 2; left: clamp(18px, 6cqi, 60px); bottom: clamp(12px, 3cqi, 26px);
+    font-family: 'Caveat', cursive; font-weight: 600; font-size: clamp(20px, 8cqi, 44px);
+    color: #fbf9f4; line-height: 1; transform: rotate(-3deg);
+  }
+  .bgx-card-media > img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1); }
+  .bgx-card:hover .bgx-card-media > img { transform: scale(1.05); }
+  .bgx-card-body { padding: 18px 2px 0; }
+  .bgx-card-title { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(20px, 2.2vw, 30px); line-height: 1.05; letter-spacing: 0.01em; color: var(--gink); margin: 9px 0 10px; }
+  .bgx-card-desc { font-family: var(--body); font-size: 13.5px; line-height: 1.7; color: var(--gmuted); margin: 0 0 14px; }
+  .bgx-card-read { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-weight: 600; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+  .bgx-card .blog-arrow { transition: transform 0.25s; }
+  .bgx-card:hover .blog-arrow { transform: translateX(5px); }
+
+  /* bookmark toggle */
+  .bgx-bm {
+    position: absolute; top: 12px; right: 12px; z-index: 3;
+    width: 38px; height: 38px; display: grid; place-items: center; padding: 0;
+    background: rgba(20,18,14,0.34); border: 1px solid rgba(246,241,230,0.55);
+    border-radius: 50%; cursor: pointer; backdrop-filter: blur(4px);
+    transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  }
+  .bgx-bm:hover { background: rgba(20,18,14,0.6); transform: translateY(-1px); }
+  .bgx-bm svg { width: 17px; height: 17px; fill: none; stroke: #fbf9f4; stroke-width: 1.7; }
+  .bgx-bm.is-saved { background: #fbf9f4; border-color: #fbf9f4; }
+  .bgx-bm.is-saved svg { fill: var(--accent); stroke: var(--accent); }
+</style>

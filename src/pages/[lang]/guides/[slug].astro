@@ -1,0 +1,27 @@
+---
+import { articles, articleLangPaths, type Lang } from '../../../data/journal';
+import RajaArticle from '../../../components/RajaArticle.astro';
+import WtrekArticle from '../../../components/WtrekArticle.astro';
+import GuaviareArticle from '../../../components/GuaviareArticle.astro';
+import ChocoArticle from '../../../components/ChocoArticle.astro';
+
+// Le GUIDE (Borderless Guides) vivono sotto /guides/<slug>.
+export function getStaticPaths() {
+  const langs: Lang[] = ['en', 'it', 'es'];
+  const paths = [];
+  for (const a of articles.filter((a) => a.type === 'guide')) {
+    for (const lang of langs) {
+      paths.push({ params: { lang, slug: a.slugs[lang] }, props: { id: a.id, lang } });
+    }
+  }
+  return paths;
+}
+
+const { id, lang } = Astro.props as { id: string; lang: Lang };
+const article = articles.find((a) => a.id === id)!;
+const langPaths = articleLangPaths(article);
+---
+{id === 'raja-ampat' && <RajaArticle lang={lang} langPaths={langPaths} />}
+{id === 'w-trek' && <WtrekArticle lang={lang} langPaths={langPaths} />}
+{id === 'guaviare' && <GuaviareArticle lang={lang} langPaths={langPaths} />}
+{id === 'choco' && <ChocoArticle lang={lang} langPaths={langPaths} />}

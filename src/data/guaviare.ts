@@ -417,7 +417,7 @@ export const guaviare: Record<Lang, GuaviareLang> = {
     tocTitle: 'In questa guida',
     toc: tocIt,
     body: it_body,
-    back: '← Journal',
+    back: '← Guides',
   },
   en: {
     kicker: 'Guide · Guaviare · Colombia',
@@ -427,7 +427,7 @@ export const guaviare: Record<Lang, GuaviareLang> = {
     tocTitle: 'In this guide',
     toc: tocEn,
     body: en_body,
-    back: '← Journal',
+    back: '← Guides',
   },
   es: {
     kicker: 'Guía · Guaviare · Colombia',
@@ -437,7 +437,7 @@ export const guaviare: Record<Lang, GuaviareLang> = {
     tocTitle: 'En esta guía',
     toc: tocEs,
     body: es_body,
-    back: '← Journal',
+    back: '← Guides',
   },
 };
 

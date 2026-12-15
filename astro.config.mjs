@@ -11,6 +11,8 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      // Bozze escluse dalla sitemap (vedi draft in src/data/journal.ts).
+      filter: (page) => !page.includes('/choco-el-valle-bahia-solano-'),
       i18n: {
         defaultLocale: 'en',
         locales: { en: 'en', it: 'it', es: 'es' },

@@ -607,7 +607,7 @@ export const raja: Record<Lang, RajaLang> = {
     tocTitle: 'In questa guida',
     toc: toc(tocIt),
     body: assemble(it_body, it_flight, it_stay),
-    back: '← Journal',
+    back: '← Guides',
   },
   en: {
     kicker: 'Diary · West Papua · Indonesia',
@@ -617,7 +617,7 @@ export const raja: Record<Lang, RajaLang> = {
     tocTitle: 'In this guide',
     toc: toc(tocEn),
     body: assemble(en_body, en_flight, en_stay),
-    back: '← Journal',
+    back: '← Guides',
   },
   es: {
     kicker: 'Diario · Papúa Occidental · Indonesia',
@@ -627,7 +627,7 @@ export const raja: Record<Lang, RajaLang> = {
     tocTitle: 'En esta guía',
     toc: toc(tocEs),
     body: assemble(es_body, es_flight, es_stay),
-    back: '← Journal',
+    back: '← Guides',
   },
 };
 

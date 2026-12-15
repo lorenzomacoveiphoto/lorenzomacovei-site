@@ -19,6 +19,7 @@ export interface Article {
   midCaption?: string; // didascalia opzionale per midImage
   sourceUrl?: string; // link opzionale all'originale (es. Substack)
   endImage?: string; // immagine di chiusura opzionale
+  draft?: boolean; // bozza: pagina generata ma esclusa da elenchi e sitemap
 }
 
 const CDN = 'https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto';
@@ -45,6 +46,22 @@ export const articles: Article[] = [
     midCaption: 'Fill the Gap — Antalya',
     sourceUrl: 'https://lorenzomacovei.substack.com/p/why-wasnt-i-in-antalya',
     endImage: `${CDN}/v1795443835/Capture_d_e%CC%81cran_2026-11-23_a%CC%80_19.23.33_t0og4g.jpg`,
+  },
+  {
+    id: 'choco',
+    type: 'guide',
+    date: '2026-12-15',
+    slugs: {
+      en: 'choco-el-valle-bahia-solano-guide-colombia',
+      it: 'choco-el-valle-bahia-solano-guida-colombia',
+      es: 'choco-el-valle-bahia-solano-guia-colombia',
+    },
+    meta: 'Colombia · Chocó · Guide · 2026',
+    cover: '', // TODO: copertina Cloudinary
+    hero: '',
+    titleKey: 'guide_choco_title',
+    descKey: 'guide_choco_desc',
+    draft: true, // togliere quando ci sono le foto
   },
   {
     id: 'guaviare',
@@ -131,16 +148,23 @@ export const articles: Article[] = [
 export const byDateDesc = (a: Article, b: Article) => (a.date < b.date ? 1 : -1);
 
 // Ordine di visualizzazione delle guide (non cronologico, scelto a mano).
-export const guideOrder = ['raja-ampat', 'w-trek', 'guaviare'];
+export const guideOrder = ['raja-ampat', 'w-trek', 'guaviare', 'choco'];
 export const byGuideOrder = (a: Article, b: Article) =>
   guideOrder.indexOf(a.id) - guideOrder.indexOf(b.id);
 
+// Sezione URL in base al tipo: le storie restano sotto /journal (Borderless
+// Notes), le guide vivono sotto /guides (Borderless Guides).
+const section = (a: Article) => (a.type === 'guide' ? 'guides' : 'journal');
+
 // URL localizzato di un articolo in una lingua.
-export const articlePath = (a: Article, lang: Lang) => `/${lang}/journal/${a.slugs[lang]}`;
+export const articlePath = (a: Article, lang: Lang) => `/${lang}/${section(a)}/${a.slugs[lang]}`;
 
 // I 3 URL alternati (per hreflang e cambio-lingua).
-export const articleLangPaths = (a: Article): Record<Lang, string> => ({
-  en: `/en/journal/${a.slugs.en}`,
-  it: `/it/journal/${a.slugs.it}`,
-  es: `/es/journal/${a.slugs.es}`,
-});
+export const articleLangPaths = (a: Article): Record<Lang, string> => {
+  const s = section(a);
+  return {
+    en: `/en/${s}/${a.slugs.en}`,
+    it: `/it/${s}/${a.slugs.it}`,
+    es: `/es/${s}/${a.slugs.es}`,
+  };
+};
