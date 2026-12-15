@@ -9,7 +9,8 @@ import ChocoArticle from '../../../components/ChocoArticle.astro';
 export function getStaticPaths() {
   const langs: Lang[] = ['en', 'it', 'es'];
   const paths = [];
-  for (const a of articles.filter((a) => a.type === 'guide')) {
+  // Le bozze (draft: true) esistono solo in sviluppo locale, mai nel sito pubblicato.
+  for (const a of articles.filter((a) => a.type === 'guide' && (import.meta.env.DEV || !a.draft))) {
     for (const lang of langs) {
       paths.push({ params: { lang, slug: a.slugs[lang] }, props: { id: a.id, lang } });
     }
