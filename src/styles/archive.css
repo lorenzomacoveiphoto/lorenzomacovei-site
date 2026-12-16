@@ -7,7 +7,6 @@
 .ar-filters button:hover, .ar-filters button.on { color: #f0ece4; }
 .ar-places { display: flex; flex-wrap: wrap; gap: 2px 22px; }
 .ar-places button { font-weight: 700; font-size: 17px; }
-.ar-places sup { font-weight: 300; font-size: 10px; margin-left: 3px; vertical-align: top; }
 .ar-themes { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 10px; }
 .ar-themes button { font-weight: 300; font-size: 12px; letter-spacing: .24em; }
 .ar-themes button.on { color: #c56a45; }

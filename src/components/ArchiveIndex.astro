@@ -21,7 +21,7 @@ const [firstPlace, firstList] = places[0];
     <h2>{c.archive}</h2>
   </div>
   <div class="lc-places">
-    {places.map(([p, list]) => <button type="button">{p}<sup>{list.length}</sup></button>)}
+    {places.map(([p, list]) => <button type="button">{p}</button>)}
   </div>
   <figure class="lc-shot">
     <img src={firstList[0][0]} alt={firstList[0][1]} loading="lazy" />

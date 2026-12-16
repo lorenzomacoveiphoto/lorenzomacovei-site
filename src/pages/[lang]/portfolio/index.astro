@@ -44,7 +44,7 @@ const cover = sized(sheet.find((i) => i.type === 'image')!.src, 1400);
     <div class="ar-filters">
       <div class="ar-places">
         <button type="button" data-key="" class="on">{words.all}</button>
-        {places.map(([p, list]) => <button type="button" data-key={slug(p)}>{placeName(p)}<sup>{list.length}</sup></button>)}
+        {places.map(([p, list]) => <button type="button" data-key={slug(p)}>{placeName(p)}</button>)}
       </div>
       <div class="ar-themes">
         {themes.map((k) => <button type="button" data-key={`theme-${k}`}>{t[`cat_${k}`] ?? k}</button>)}
