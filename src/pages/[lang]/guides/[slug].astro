@@ -26,3 +26,6 @@ const langPaths = articleLangPaths(article);
 {id === 'w-trek' && <WtrekArticle lang={lang} langPaths={langPaths} />}
 {id === 'guaviare' && <GuaviareArticle lang={lang} langPaths={langPaths} />}
 {id === 'choco' && <ChocoArticle lang={lang} langPaths={langPaths} />}
+
+<!-- Mark Borderless Guides as "seen" so the main site reveals a way back. -->
+<script is:inline>try { sessionStorage.setItem('bgxSeenGuides', '1'); } catch (e) {}</script>

@@ -2,6 +2,7 @@
 // Layout fedele all'originale: top-nav + sidebar (in portfolio-mode) + #main.
 import '../styles/site.css';
 import i18n from '../data/i18n.json';
+import SiteMenu from '../components/SiteMenu.astro';
 
 const {
   lang = 'en',
@@ -27,6 +28,17 @@ const htmlLang = { en: 'en', it: 'it', es: 'es' }[lang] ?? 'en';
 
 const t = (i18n as Record<string, Record<string, string>>)[lang] ?? {};
 const isPortfolio = page === 'portfolio';
+
+// The site-wide Wild Sam MENU replaces the inline nav on the inner pages.
+// Guides has its own copy of the menu.
+// Homepage, project page and manifesto are the Luogo Comune pages (black, styles/project.css).
+const isProject = page === 'home' || page === 'project' || page === 'manifesto';
+const hasOpening = page === 'home' || page === 'project';
+const useSiteMenu = isProject || page === 'journal' || page === 'about';
+const smLangPaths = { en: switchHref('en'), it: switchHref('it'), es: switchHref('es') };
+// Notes gets the transparent-over-hero header (like Home/Guides); other inner
+// pages keep the solid bar from the top.
+const transparentNav = hasOpening || page === 'journal';
 
 // Normalizza un URL Cloudinary in un'anteprima social JPEG 1200x630.
 // Gli scraper (iMessage, WhatsApp, ecc.) non renderizzano WebP: f_auto va forzato a f_jpg.
@@ -87,8 +99,9 @@ const pages = [
     />
     <slot name="head" />
   </head>
-  <body class={isPortfolio ? 'portfolio-mode' : ''}>
-    <nav id="top-nav" class={page && page !== 'home' ? 'scrolled' : ''}>
+  <body class={[isPortfolio ? 'portfolio-mode' : '', useSiteMenu ? 'has-site-menu' : '', isProject ? 'lc' : '', hasOpening ? 'lc-open' : ''].filter(Boolean).join(' ')}>
+    {useSiteMenu && <SiteMenu lang={lang} langPaths={smLangPaths} />}
+    <nav id="top-nav" class={page && !transparentNav ? 'scrolled' : ''}>
       <a class="top-nav-left" href={navBrand ? `/${lang}/guides` : `/${lang}/`}>
         {navBrand
           ? <div class="top-logo top-logo--text">{navBrand}</div>
@@ -100,7 +113,16 @@ const pages = [
           )}
       </a>
       <ul class="top-nav-links">
-        {pages.map((p) => (
+        {pages.filter((p) => p.key !== 'about').map((p) => (
+          <li class={page === p.key ? 'active' : ''}>
+            <a href={p.href} style="color:inherit;text-decoration:none;display:block;">{p.label}</a>
+          </li>
+        ))}
+        {/* Hidden until the visitor has entered Guides (see script below). Sits above About. */}
+        <li class="nav-guides-link" style="display:none;">
+          <a href={`/${lang}/guides`} style="color:inherit;text-decoration:none;display:block;">Guides</a>
+        </li>
+        {pages.filter((p) => p.key === 'about').map((p) => (
           <li class={page === p.key ? 'active' : ''}>
             <a href={p.href} style="color:inherit;text-decoration:none;display:block;">{p.label}</a>
           </li>
@@ -129,7 +151,9 @@ const pages = [
       <button class="mobile-menu-close" onclick="document.body.classList.remove('menu-open')">✕</button>
       <div class="mobile-menu-name"><span class="lm-word lm-word--stacked"></span></div>
       <nav class="mobile-menu-nav">
-        {pages.map((p) => <a class="mobile-menu-item" href={p.href} style="text-decoration:none;display:block;">{p.label}</a>)}
+        {pages.filter((p) => p.key !== 'about').map((p) => <a class="mobile-menu-item" href={p.href} style="text-decoration:none;display:block;">{p.label}</a>)}
+        <a class="mobile-menu-item nav-guides-link" href={`/${lang}/guides`} style="text-decoration:none;display:none;">Guides</a>
+        {pages.filter((p) => p.key === 'about').map((p) => <a class="mobile-menu-item" href={p.href} style="text-decoration:none;display:block;">{p.label}</a>)}
       </nav>
       <div class="mobile-menu-links">
         <a class="mobile-menu-link" href="https://www.instagram.com/lorenzomacovei.photo/" target="_blank" rel="noopener">Instagram</a>
@@ -184,12 +208,12 @@ const pages = [
         -webkit-mask-position: center; mask-position: center;
         -webkit-mask-size: contain; mask-size: contain;
       }
-      .lm-word--line { aspect-ratio: 3709 / 335; -webkit-mask-image: url(/lorenzo-macovei.svg); mask-image: url(/lorenzo-macovei.svg); }
+      .lm-word--line { aspect-ratio: 3709 / 379; -webkit-mask-image: url(/lorenzo-macovei.svg); mask-image: url(/lorenzo-macovei.svg); }
       .lm-word--stacked { aspect-ratio: 1767 / 711; -webkit-mask-image: url(/lorenzo-macovei-stacked.svg); mask-image: url(/lorenzo-macovei-stacked.svg); }
 
       /* header: wordmark on one line */
       .top-logo { display: flex; align-items: center; letter-spacing: 0 !important; }
-      .top-logo .lm-word { height: 16px; width: auto; }
+      .top-logo .lm-word { height: 18px; margin-bottom: -2px; width: auto; }
 
       /* sidebar (portfolio) and mobile menu: stacked wordmark */
       .sidebar-name { display: block; width: fit-content; }
@@ -197,7 +221,7 @@ const pages = [
       .mobile-menu-name { display: block; }
       .mobile-menu-name .lm-word { width: 168px; height: auto; }
 
-      @media (max-width: 768px) { .top-logo .lm-word { height: 14px; } }
+      @media (max-width: 768px) { .top-logo .lm-word { height: 16px; } }
     </style>
 
     <script is:inline>
@@ -208,6 +232,21 @@ const pages = [
           window.addEventListener('scroll', onScroll, { passive: true });
           onScroll();
         }
+      })();
+    </script>
+
+    <script is:inline>
+      /* Borderless Guides is a hidden sub-brand. It only appears in the main-site
+         menu once the visitor has entered it. Arriving straight on another page
+         (e.g. Portfolio) without ever opening Guides keeps it hidden. */
+      (function () {
+        try {
+          if (/\/guides(\/|$)/.test(location.pathname)) sessionStorage.setItem('bgxSeenGuides', '1');
+          if (sessionStorage.getItem('bgxSeenGuides') === '1') {
+            var els = document.querySelectorAll('.nav-guides-link');
+            for (var i = 0; i < els.length; i++) els[i].style.display = '';
+          }
+        } catch (e) {}
       })();
     </script>
 

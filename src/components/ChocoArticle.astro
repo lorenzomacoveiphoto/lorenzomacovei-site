@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import { choco, chocoMeta, type Lang } from '../data/choco';
 import GuideCards from './GuideCards.astro';
+import GuideHeader from './GuideHeader.astro';
+import GuideOpening from './GuideOpening.astro';
 
 const { lang, langPaths } = Astro.props as { lang: Lang; langPaths: Record<string, string> };
 const d = choco[lang];
@@ -58,6 +60,7 @@ const jsonLd = {
 <Base
   lang={lang}
   page="guides"
+  navBrand="Borderless Guides"
   title={chocoMeta.titleTag[lang]}
   description={chocoMeta.desc[lang]}
   image={chocoMeta.cover || undefined}
@@ -69,29 +72,14 @@ const jsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </Fragment>
 
+  <GuideHeader lang={lang} langPaths={langPaths} />
+
   <div id="journal-post-wtrek">
-    {chocoMeta.cover && (
-      <div class="rja-hero-cover">
-        <img src={chocoMeta.cover} alt="The Pacific coast of the Chocó, where the rainforest meets the ocean" />
-      </div>
-    )}
+    <GuideOpening
+      lang={lang} guide="choco" back={d.back} kicker={d.kicker} title={d.title} sub={d.sub}
+      facts={d.facts} updated={chocoMeta.date} body={d.body} image={chocoMeta.cover || undefined} alt="The Pacific coast of the Chocó, where the rainforest meets the ocean"
+    />
     <div class="wrap">
-      <a
-        class="rja-back"
-        href={`/${lang}/guides`}
-        style="display:inline-block; margin:26px 0 0; font-family:var(--mono); font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); text-decoration:none;"
-        >{d.back}</a
-      >
-      <div class="hero">
-        <div class="kicker">{d.kicker}</div>
-        <h1>{d.title}</h1>
-        <p class="sub">{d.sub}</p>
-        <div class="facts">
-          {d.facts.map((f) => (
-            <div class="fact"><div class="n">{f.n}</div><div class="l">{f.l}</div></div>
-          ))}
-        </div>
-      </div>
 
       <div class="choco-alert"><Fragment set:html={d.alert} /></div>
 
@@ -105,7 +93,7 @@ const jsonLd = {
       </nav>
 
       <Fragment set:html={d.body} />
-      <GuideCards lang={lang} excludeId="choco" />
+      <GuideCards lang={lang} excludeId="choco" photos />
     </div>
   </div>
 </Base>

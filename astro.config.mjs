@@ -4,6 +4,8 @@ import sitemap from '@astrojs/sitemap';
 // Sito multilingua con URL separati per lingua (/en, /it, /es) e hreflang.
 export default defineConfig({
   site: 'https://lorenzomacovei.com',
+  // the dark tool bar Astro adds at the bottom of the local preview (never published)
+  devToolbar: { enabled: false },
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'it', 'es'],

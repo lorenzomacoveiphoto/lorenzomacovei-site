@@ -1,0 +1,138 @@
+---
+import Base from '../../../layouts/Base.astro';
+import TripForm from '../../../components/TripForm.astro';
+import GuidesControls from '../../../components/GuidesControls.astro';
+import { tripCopy } from '../../../data/trip-copy';
+
+export function getStaticPaths() {
+  return ['en', 'it', 'es'].map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+type L = 'en' | 'it' | 'es';
+
+// Borderless Guides · Plan a trip. Lorenzo builds tailored trips to the places
+// in the guides: real routes, run with local operators, ethical and local.
+const C = {
+  en: {
+    title: 'Plan a trip',
+    values: [
+      { t: 'Tailored', b: 'No fixed packages. We start from what you actually want to see and do, and I build the route around that.' },
+      { t: 'Ethical', b: 'Small footprint, fair pay, no mass tourism. Trips that respect the places and the people who live in them.' },
+      { t: 'Locally run', b: 'Guides, drivers and stays are local operators I know and trust. Your money stays in the community.' },
+    ],
+    footBack: 'Back to the guides',
+  },
+  it: {
+    title: 'Organizza un viaggio',
+    values: [
+      { t: 'Su misura', b: 'Niente pacchetti fissi. Partiamo da cosa vuoi davvero vedere e fare, e costruisco il percorso attorno a questo.' },
+      { t: 'Etico', b: 'Impatto piccolo, paghe giuste, niente turismo di massa. Viaggi che rispettano i luoghi e chi ci vive.' },
+      { t: 'Gestito dal posto', b: 'Guide, autisti e alloggi sono operatori locali che conosco e di cui mi fido. I tuoi soldi restano nella comunità.' },
+    ],
+    footBack: 'Torna alle guide',
+  },
+  es: {
+    title: 'Planifica un viaje',
+    values: [
+      { t: 'A medida', b: 'Sin paquetes fijos. Partimos de lo que de verdad quieres ver y hacer, y construyo la ruta a partir de ahí.' },
+      { t: 'Ético', b: 'Huella pequeña, pago justo, nada de turismo de masas. Viajes que respetan los lugares y a quienes los habitan.' },
+      { t: 'Local', b: 'Guías, conductores y alojamientos son operadores locales que conozco y en los que confío. Tu dinero se queda en la comunidad.' },
+    ],
+    footBack: 'Volver a las guías',
+  },
+} as const;
+const c = C[(lang as L)] ?? C.en;
+const trip = tripCopy[(lang as L)] ?? tripCopy.en;
+
+const langPaths = { en: '/en/guides/plan', it: '/it/guides/plan', es: '/es/guides/plan' };
+---
+<Base
+  lang={lang}
+  page="guides"
+  navBrand="Borderless Guides"
+  langPaths={langPaths}
+  title={`${c.title} — Borderless Guides`}
+  description={trip.body}
+>
+  <GuidesControls lang={lang as L} section="guides/plan" />
+
+  <main class="plan">
+    <header class="plan-head">
+      <h1>{trip.head}</h1>
+      <p class="plan-sub">{trip.sub}</p>
+      <p>{trip.body}</p>
+    </header>
+
+    <ul class="plan-values">
+      {c.values.map((v) => (
+        <li>
+          <h2>{v.t}</h2>
+          <p>{v.b}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="plan-contact">
+      <TripForm lang={lang as L} />
+    </div>
+
+    <p class="plan-back"><a href={`/${lang}/guides`}>{c.footBack} →</a></p>
+  </main>
+</Base>
+
+<style>
+  /* One family only (Oswald): bold capitals for headings, light for reading.
+     No photo, one flat teal. */
+  .plan, .plan h1, .plan h2, .plan p, .plan label, .plan input, .plan textarea, .plan button, .plan a { font-family: var(--display); }
+  .plan { display: block; background: #17403c; color: #f6f1e6; font-weight: 300; --soft: rgba(246,241,230,0.76); padding: 0 clamp(24px,6vw,48px); }
+  .plan h1, .plan h2 { font-weight: 700; text-transform: uppercase; margin: 0; color: inherit; }
+
+  .plan-head { max-width: 900px; margin: 0 auto; text-align: center; padding: clamp(150px,24vh,230px) 0 0; }
+  .plan h1 { font-size: clamp(52px,9.5vw,136px); line-height: 1.04; letter-spacing: 0.002em; max-width: 6em; margin: 0 auto; text-wrap: balance; }
+  .plan-head p.plan-sub { font-weight: 500; font-size: clamp(22px,2.4vw,32px); line-height: 1.3; }
+  .plan-head p { font-size: clamp(19px,1.8vw,24px); line-height: 1.55; max-width: 660px; margin: 32px auto 0; text-wrap: balance; }
+
+  .plan-values { list-style: none; max-width: 1040px; margin: clamp(90px,14vh,150px) auto 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(36px,5vw,72px); text-align: center; }
+  .plan-values h2 { font-size: clamp(24px,2.3vw,32px); line-height: 1.1; color: #eaa47e; }
+  .plan-values p { font-size: 17px; line-height: 1.65; color: var(--soft); margin: 14px 0 0; }
+
+  .plan-contact { max-width: 660px; margin: clamp(100px,16vh,170px) auto 0; }
+
+  .plan-back { margin: 0; text-align: center; padding: clamp(90px,14vh,150px) 0 72px; font-size: 17px; }
+  .plan-back a { color: var(--soft); text-decoration: none; transition: color 0.2s; }
+  .plan-back a:hover { color: #f6f1e6; }
+
+  @media (max-width: 860px) {
+    .plan-values { grid-template-columns: 1fr; }
+  }
+</style>
+
+<style is:global>
+  /* Guides sub-page header: MENU · hand-drawn wordmark (→ Guides) · MAP, on a
+     teal bar the same height as the two buttons. */
+  #top-nav .top-nav-links,
+  #top-nav #hamburger,
+  #top-nav #lang-switcher { display: none !important; }
+  #top-nav, #top-nav.scrolled {
+    justify-content: center !important;
+    height: 66px; box-sizing: border-box; padding-top: 0 !important; padding-bottom: 0 !important;
+    background: #17403c !important;
+    backdrop-filter: none !important;
+    border-bottom: 0 !important;
+    transform: none !important; opacity: 1 !important;
+  }
+  #top-nav .top-nav-left { align-items: center; }
+  #top-nav .top-logo--text {
+    width: min(230px, 44vw); height: 22px; font-size: 0; opacity: 1 !important;
+    background: #f6f1e6;
+    -webkit-mask: url(/borderless-guides.svg) center / contain no-repeat;
+            mask: url(/borderless-guides.svg) center / contain no-repeat;
+  }
+  body { background: #17403c; }
+  body.bgx-map-open #top-nav .top-logo--text { background: #1d1a15; }
+</style>
+
+<script is:inline>
+  try { sessionStorage.setItem('bgxSeenGuides', '1'); } catch (e) {}
+</script>

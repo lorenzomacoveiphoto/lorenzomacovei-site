@@ -1,22 +1,23 @@
 ---
+// Homepage: the current project (Luogo Comune / Common Place), then the archive and about.
 import Base from '../../layouts/Base.astro';
+import ProjectOpening from '../../components/ProjectOpening.astro';
+import ProjectRows from '../../components/ProjectRows.astro';
+import ArchiveIndex from '../../components/ArchiveIndex.astro';
 import i18nData from '../../data/i18n.json';
-import homeData from '../../data/home-html.json';
-import Lightbox from '../../components/Lightbox.astro';
+import { copy, small, base, ratio, type L } from '../../data/luogo-comune';
+import '../../styles/project.css';
 
 const i18n = i18nData as Record<string, Record<string, string>>;
-const home = homeData as Record<string, string>;
 
 export function getStaticPaths() {
   return ['en', 'it', 'es'].map((lang) => ({ params: { lang } }));
 }
-const { lang } = Astro.params;
+const lang = Astro.params.lang as L;
 const t = i18n[lang];
-// Hero: il nome "Lorenzo Macovei" reso coi font vettoriali (niente monogramma).
-const homeHtml = home[lang].replace(
-  /(<div class="hero-title">)[^<]*(<\/div>)/,
-  '$1<span class="ht-word"></span>$2'
-);
+const c = copy[lang];
+const frames: [string, number][] = [['women', 0.14], ['straps', 0.34], ['hammocks', 0.22], ['door', 0.46]];
+const portrait = 'https://res.cloudinary.com/dligvuje7/image/upload/c_limit,w_500,q_auto,f_auto/v1780878455/BE98473E-9543-483E-ABF5-6E8DD9C4EA1D_ttmvum.jpg';
 const titles: Record<string, string> = {
   en: 'Lorenzo Macovei — Borderless Photographer',
   it: 'Lorenzo Macovei — Fotografo Senza Confini',
@@ -62,142 +63,25 @@ const personLd = {
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
   </Fragment>
-  <Fragment set:html={homeHtml} />
-  <Lightbox />
+  <div class="lc-page">
+    <ProjectOpening lang={lang} startAtTop />
+    <ProjectRows />
+    <section class="lc-float">
+      {frames.map(([n, speed], k) => (
+        <div class={`lc-fr lc-fr${k + 1}`} data-speed={speed}><img src={small(n)} alt="" loading="lazy" width={ratio(n) < 1 ? 737 : 1100} height={ratio(n) < 1 ? 1100 : 733} /></div>
+      ))}
+      <div class="lc-float-in"><h2>{c.whole}</h2><a class="lc-go" href={`${base(lang)}/`}><span>{c.all}</span></a></div>
+    </section>
+    <ArchiveIndex lang={lang} />
+    <section class="lc-me">
+      <img src={portrait} alt="Lorenzo Macovei" loading="lazy" />
+      <div>
+        <div class="lc-lbl">{c.about}</div>
+        <p>{c.line}</p>
+        <a href={`/${lang}/about`}>{c.more}</a>
+        <a href="mailto:hello@lorenzomacovei.com">hello@lorenzomacovei.com</a>
+        <a href="https://www.instagram.com/lorenzomacovei.photo/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </section>
+  </div>
 </Base>
-
-<style is:global>
-  /* Hero home: nome "Lorenzo Macovei" coi font vettoriali, bianchi,
-     sulla stessa linea; impilati su mobile. */
-  #page-home .hero-title,
-  .snap-scene .hero-title {
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(14px, 2.2vw, 40px);
-    color: transparent !important;
-    font-size: 0 !important;
-    width: auto !important;
-    height: auto !important;
-    margin: 0 auto 12px !important;
-    padding: 0 16px;
-  }
-  #page-home .hero-title .ht-word,
-  .snap-scene .hero-title .ht-word {
-    display: block;
-    background-color: #ffffff;
-    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-    -webkit-mask-position: center; mask-position: center;
-    -webkit-mask-size: contain; mask-size: contain;
-    width: clamp(320px, 72vw, 920px);
-    aspect-ratio: 3709 / 335;
-    -webkit-mask-image: url(/lorenzo-macovei.svg); mask-image: url(/lorenzo-macovei.svg);
-  }
-  @media (max-width: 768px) {
-    /* su mobile il wordmark passa alla versione impilata */
-    #page-home .hero-title .ht-word,
-    .snap-scene .hero-title .ht-word {
-      width: clamp(220px, 78vw, 360px);
-      aspect-ratio: 1767 / 711;
-      -webkit-mask-image: url(/lorenzo-macovei-stacked.svg); mask-image: url(/lorenzo-macovei-stacked.svg);
-    }
-  }
-</style>
-
-<script define:vars={{ LANG: lang }}>
-  let featIdx = 0, featLoopInit = false;
-  function featInitLoop() {
-    if (innerWidth <= 768) return;
-    var grid = document.getElementById('featGrid');
-    if (!grid || featLoopInit) return;
-    featLoopInit = true;
-    [...grid.querySelectorAll('.feat-item')].forEach(function (it) { grid.appendChild(it.cloneNode(true)); });
-  }
-  window.featSlide = function (dir) {
-    if (innerWidth <= 768) return;
-    var grid = document.getElementById('featGrid');
-    if (!grid) return;
-    var items = grid.querySelectorAll('.feat-item');
-    if (!items.length) return;
-    var origCount = items.length / 2;
-    var itemW = items[0].offsetWidth;
-    var gap = 3;
-    featIdx += dir;
-    grid.style.transition = 'transform .55s cubic-bezier(0.65,0,0.35,1)';
-    grid.style.transform = 'translateX(-' + (featIdx * (itemW + gap)) + 'px)';
-    setTimeout(function () {
-      if (featIdx >= origCount) { grid.style.transition = 'none'; featIdx -= origCount; grid.style.transform = 'translateX(-' + (featIdx * (itemW + gap)) + 'px)'; }
-      if (featIdx < 0) { grid.style.transition = 'none'; featIdx += origCount; grid.style.transform = 'translateX(-' + (featIdx * (itemW + gap)) + 'px)'; }
-    }, 560);
-  };
-  var featAutoTimer = null;
-  function featStartAuto() { featAutoTimer = setInterval(function () { window.featSlide(1); }, 4000); }
-  function featStopAuto() { if (featAutoTimer) { clearInterval(featAutoTimer); featAutoTimer = null; } }
-
-  window.showPage = function () {};
-  window.showCat = function (cat) { location.href = '/' + LANG + '/portfolio/#' + cat; };
-
-  function initHome() {
-    if (innerWidth > 768) { featInitLoop(); window.featSlide(0); featStartAuto(); }
-    var wrap = document.getElementById('featSliderWrap');
-    if (wrap) { wrap.addEventListener('mouseenter', featStopAuto); wrap.addEventListener('mouseleave', featStartAuto); }
-    var homeScroll = document.getElementById('homeScroll');
-    var heroBg = document.getElementById('heroBgImg');
-    var s2Inner = document.getElementById('s2Inner');
-    var s2Loc = document.getElementById('s2Loc');
-    var topNav = document.getElementById('top-nav');
-    if (homeScroll) {
-      var obs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          var id = e.target.id;
-          if (id === 'scene1') {
-            heroBg && heroBg.classList.remove('bright');
-            s2Inner && s2Inner.classList.remove('visible');
-            s2Loc && s2Loc.classList.remove('visible');
-            topNav && topNav.classList.remove('scrolled');
-          } else if (id === 'scene2') {
-            heroBg && heroBg.classList.add('bright');
-            s2Inner && s2Inner.classList.add('visible');
-            s2Loc && s2Loc.classList.add('visible');
-            topNav && topNav.classList.add('scrolled');
-          } else if (id === 'sceneBio') {
-            heroBg && heroBg.classList.remove('bright');
-            s2Inner && s2Inner.classList.remove('visible');
-            topNav && topNav.classList.add('scrolled');
-            var bi = document.getElementById('bioInner');
-            bi && bi.classList.add('visible');
-          } else if (id === 'mobileBioCombined') {
-            // scena bio mobile: rivela foto + testo (classe in-bio prevista dal CSS)
-            heroBg && heroBg.classList.remove('bright');
-            s2Inner && s2Inner.classList.remove('visible');
-            topNav && topNav.classList.add('scrolled');
-            e.target.classList.add('in-bio');
-            e.target.classList.remove('out-bio');
-          } else {
-            topNav && topNav.classList.add('scrolled');
-          }
-        });
-      }, { root: homeScroll, threshold: 0.55 });
-      document.querySelectorAll('#homeScroll .snap-scene').forEach(function (s) { obs.observe(s); });
-    }
-  }
-  // Apri sempre sulla prima scena (Lorenzo Macovei): il browser non deve
-  // ripristinare l'ultima slide vista (reload, tasto Indietro, bfcache).
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  function resetHomeScroll() {
-    var hs = document.getElementById('homeScroll');
-    if (hs) hs.scrollTop = 0;
-    window.scrollTo(0, 0);
-  }
-  resetHomeScroll();
-  document.addEventListener('DOMContentLoaded', resetHomeScroll);
-  // Ritorno col tasto Indietro (pagina dalla bfcache): riparti dall'inizio.
-  window.addEventListener('pageshow', function (e) { if (e.persisted) resetHomeScroll(); });
-  if (document.readyState !== 'loading') initHome();
-  else document.addEventListener('DOMContentLoaded', initHome);
-  window.addEventListener('resize', function () {
-    featIdx = 0; featLoopInit = false;
-    if (innerWidth > 768) { featInitLoop(); window.featSlide(0); }
-  });
-</script>

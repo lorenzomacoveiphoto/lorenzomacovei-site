@@ -1,0 +1,115 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { TITLE, copy, big, altOf, base, type L } from '../../../data/luogo-comune';
+import '../../../styles/project.css';
+
+export function getStaticPaths() {
+  return ['en', 'it', 'es'].map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as L;
+const c = copy[lang];
+const see = { en: 'See the pictures', it: 'Guarda le foto', es: 'Ver las fotos' }[lang];
+
+const m = {
+  en: {
+    lead: 'Public transport is made to be passed through. People keep turning it back into a place.',
+    nonPlace: ['The non-place',
+      'Marc Augé called it the non-place: stations, carriages and platforms where identity is put on hold and people deal with signs rather than with each other.',
+      'I see the opposite. In every culture people stubbornly make it a place again. They sleep, eat, pray, sell and look at each other, each in their own way.'],
+    two: ['Two meanings',
+      'In Italian a <em>luogo comune</em> is a shared place, and also a cliché. The most banal thing there is, the commute, is where a culture shows itself.',
+      'The daily commute is also the smallest and most common border crossing there is. That ties this work to what I keep returning to, borders and migration, and to my mother’s own migration.'],
+    built: ['Who built the carriage',
+      'Many of these systems arrived from somewhere else. A tram in Hong Kong from the British colonial years, now a Cantonese icon. A railway in Laos built by China, with the Bank of China on the headrests. A metro in Delhi financed by Japan.',
+      'I am looking at how long it takes a culture to make an imported machine its own.'],
+    rulesTitle: 'The rules',
+    rules: [
+      'Only inside the vehicle or on its thresholds: doors, platforms, windows. Never the city seen from the bus.',
+      'One visual language. Black and white, shallow depth of field, often through a blurred seat, shoulder or window.',
+      'Countries are mixed by gesture, not sorted by place.',
+      'The things I return to: sleep in public, shared meals, direct looks that break anonymity, the window as a border, doors and boarding.'],
+    soFar: ['So far',
+      'Hong Kong, on the tram. Laos, on the railway to China, on buses and at a songthaew station. India, on the Delhi Metro, on a railway platform and in sleeper class. Brazil, on an Amazon river boat among hammocks.',
+      'Next: Colombia, New York, and Hong Kong again. The project is ongoing since 2025.'],
+  },
+  it: {
+    lead: 'Il trasporto pubblico è fatto per essere attraversato. Le persone continuano a farlo tornare un luogo.',
+    nonPlace: ['Il non luogo',
+      'Marc Augé lo ha chiamato non luogo: stazioni, carrozze e banchine dove l’identità resta in sospeso e si ha a che fare con i segnali più che con le persone.',
+      'Io vedo il contrario. In ogni cultura le persone si ostinano a farne di nuovo un luogo. Dormono, mangiano, pregano, vendono e si guardano, ognuna a modo suo.'],
+    two: ['Due significati',
+      'In italiano un <em>luogo comune</em> è un posto condiviso, e anche un cliché. La cosa più banale che ci sia, il tragitto, è dove una cultura si mostra.',
+      'Il tragitto quotidiano è anche il più piccolo e comune attraversamento di confine che esista. Questo lega il lavoro a ciò a cui continuo a tornare, i confini e la migrazione, e alla migrazione di mia madre.'],
+    built: ['Chi ha costruito la carrozza',
+      'Molti di questi sistemi sono arrivati da altrove. Un tram a Hong Kong degli anni coloniali britannici, oggi un’icona cantonese. Una ferrovia in Laos costruita dalla Cina, con la Bank of China sui poggiatesta. Una metropolitana a Delhi finanziata dal Giappone.',
+      'Guardo quanto tempo impiega una cultura a fare propria una macchina importata.'],
+    rulesTitle: 'Le regole',
+    rules: [
+      'Solo dentro il veicolo o sulle sue soglie: porte, banchine, finestrini. Mai la città vista dall’autobus.',
+      'Un solo linguaggio visivo. Bianco e nero, poca profondità di campo, spesso attraverso un sedile, una spalla o un finestrino sfocati.',
+      'I paesi si mescolano per gesto, non si ordinano per luogo.',
+      'Le cose a cui torno: il sonno in pubblico, i pasti condivisi, gli sguardi diretti che rompono l’anonimato, il finestrino come confine, le porte e la salita a bordo.'],
+    soFar: ['Finora',
+      'Hong Kong, sul tram. Laos, sulla ferrovia verso la Cina, sugli autobus e in una stazione di songthaew. India, sulla metropolitana di Delhi, su una banchina ferroviaria e in sleeper class. Brasile, su un battello in Amazzonia tra le amache.',
+      'Prossime tappe: Colombia, New York e di nuovo Hong Kong. Il progetto è in corso dal 2025.'],
+  },
+  es: {
+    lead: 'El transporte público está hecho para pasar de largo. La gente lo vuelve a convertir en un lugar.',
+    nonPlace: ['El no lugar',
+      'Marc Augé lo llamó no lugar: estaciones, vagones y andenes donde la identidad queda en suspenso y se trata con señales más que con personas.',
+      'Yo veo lo contrario. En todas las culturas la gente se empeña en convertirlo otra vez en un lugar. Duermen, comen, rezan, venden y se miran, cada cual a su manera.'],
+    two: ['Dos significados',
+      'En italiano un <em>luogo comune</em> es un lugar compartido, y también un tópico. Lo más banal que existe, el trayecto, es donde una cultura se muestra.',
+      'El trayecto diario es además el cruce de frontera más pequeño y más común que existe. Eso une este trabajo con aquello a lo que siempre vuelvo, las fronteras y la migración, y con la migración de mi madre.'],
+    built: ['Quién construyó el vagón',
+      'Muchos de estos sistemas llegaron de otra parte. Un tranvía en Hong Kong de los años coloniales británicos, hoy un icono cantonés. Un ferrocarril en Laos construido por China, con el Bank of China en los reposacabezas. Un metro en Delhi financiado por Japón.',
+      'Miro cuánto tarda una cultura en hacer suya una máquina importada.'],
+    rulesTitle: 'Las reglas',
+    rules: [
+      'Solo dentro del vehículo o en sus umbrales: puertas, andenes, ventanillas. Nunca la ciudad vista desde el autobús.',
+      'Un solo lenguaje visual. Blanco y negro, poca profundidad de campo, a menudo a través de un asiento, un hombro o una ventanilla desenfocados.',
+      'Los países se mezclan por el gesto, no se ordenan por lugar.',
+      'Aquello a lo que vuelvo: el sueño en público, las comidas compartidas, las miradas directas que rompen el anonimato, la ventanilla como frontera, las puertas y el subir a bordo.'],
+    soFar: ['Hasta ahora',
+      'Hong Kong, en el tranvía. Laos, en el ferrocarril hacia China, en autobuses y en una estación de songthaew. India, en el metro de Delhi, en un andén de tren y en sleeper class. Brasil, en un barco por el Amazonas entre hamacas.',
+      'Lo siguiente: Colombia, Nueva York y otra vez Hong Kong. El proyecto está en curso desde 2025.'],
+  },
+}[lang];
+---
+<Base lang={lang} page="manifesto" title={`${c.manifesto} · ${TITLE} · Lorenzo Macovei`} description={m.lead} image="https://lorenzomacovei.com/luogo-comune/tram.jpg">
+  <div class="lc-page">
+    <section class="lc-mopen">
+      <div class="lc-lbl">{c.label.split(' · ')[0]} · {c.manifesto}</div>
+      <h1><span class="lc-nw">Luogo Comune /</span> <span class="lc-nw">Common Place</span></h1>
+      <p class="lc-lead">{m.lead}</p>
+    </section>
+    <figure class="lc-fig lc-f1" data-drift="40"><img src={big('tram')} alt={altOf('tram')} width="2200" height="1421" /></figure>
+    <section class="lc-part a"><h2>{m.nonPlace[0]}</h2><p>{m.nonPlace[1]}</p><p>{m.nonPlace[2]}</p></section>
+    <section class="lc-part b"><h2>{m.two[0]}</h2><p set:html={m.two[1]} /><p>{m.two[2]}</p></section>
+    <figure class="lc-fig lc-f2" data-drift="60"><img src={big('bank')} alt={altOf('bank')} width="2200" height="1466" loading="lazy" /></figure>
+    <section class="lc-part a"><h2>{m.built[0]}</h2><p>{m.built[1]}</p><p>{m.built[2]}</p></section>
+    <figure class="lc-fig lc-f3" data-drift="70"><img src={big('hammocks')} alt={altOf('hammocks')} width="1333" height="2000" loading="lazy" /></figure>
+    <section class="lc-part b"><h2>{m.rulesTitle}</h2><ol>{m.rules.map((r) => <li>{r}</li>)}</ol></section>
+    <figure class="lc-fig lc-f4" data-drift="40"><img src={big('exit')} alt={altOf('exit')} width="2200" height="1466" loading="lazy" /></figure>
+    <section class="lc-part a"><h2>{m.soFar[0]}</h2><p>{m.soFar[1]}</p><p>{m.soFar[2]}</p></section>
+    <a class="lc-go lc-end" href={`${base(lang)}/`}><span>{see}</span></a>
+  </div>
+</Base>
+
+<script is:inline>
+  (function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var els = [].slice.call(document.querySelectorAll('[data-drift]')), waiting = false;
+    function frame() {
+      waiting = false;
+      var vh = innerHeight;
+      els.forEach(function (el) {
+        var y = el._y || 0, r = el.getBoundingClientRect(), mid = r.top - y + r.height / 2;
+        el._y = Math.max(-1, Math.min(1, (mid - vh / 2) / vh)) * (+el.dataset.drift) * (innerWidth <= 760 ? 0.4 : 1);
+        el.style.transform = 'translate3d(0,' + el._y.toFixed(1) + 'px,0)';
+      });
+    }
+    function ask() { if (!waiting) { waiting = true; requestAnimationFrame(frame); } }
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('load', ask); ask();
+  })();
+</script>

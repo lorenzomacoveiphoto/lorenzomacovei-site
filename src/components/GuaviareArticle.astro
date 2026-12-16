@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import { guaviare, guaviareMeta, type Lang } from '../data/guaviare';
 import GuideCards from './GuideCards.astro';
+import GuideHeader from './GuideHeader.astro';
+import GuideOpening from './GuideOpening.astro';
 
 const { lang, langPaths } = Astro.props as { lang: Lang; langPaths: Record<string, string> };
 const d = guaviare[lang];
@@ -56,6 +58,7 @@ const jsonLd = {
 <Base
   lang={lang}
   page="guides"
+  navBrand="Borderless Guides"
   title={guaviareMeta.titleTag[lang]}
   description={guaviareMeta.desc[lang]}
   image={guaviareMeta.cover}
@@ -67,27 +70,14 @@ const jsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </Fragment>
 
+  <GuideHeader lang={lang} langPaths={langPaths} />
+
   <div id="journal-post-wtrek">
-    <div class="rja-hero-cover">
-      <img src={guaviareMeta.cover} alt="The Guaviare, on the frontier where Colombia's eastern plains dissolve into the Amazon" />
-    </div>
+    <GuideOpening
+      lang={lang} guide="guaviare" back={d.back} kicker={d.kicker} title={d.title} sub={d.sub}
+      facts={d.facts} updated={guaviareMeta.date} body={d.body} image={guaviareMeta.cover} alt="The Guaviare, on the frontier where Colombia's eastern plains dissolve into the Amazon"
+    />
     <div class="wrap">
-      <a
-        class="rja-back"
-        href={`/${lang}/guides`}
-        style="display:inline-block; margin:26px 0 0; font-family:var(--mono); font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); text-decoration:none;"
-        >{d.back}</a
-      >
-      <div class="hero">
-        <div class="kicker">{d.kicker}</div>
-        <h1>{d.title}</h1>
-        <p class="sub">{d.sub}</p>
-        <div class="facts">
-          {d.facts.map((f) => (
-            <div class="fact"><div class="n">{f.n}</div><div class="l">{f.l}</div></div>
-          ))}
-        </div>
-      </div>
 
       <nav class="toc" aria-label={d.tocTitle}>
         <div class="toc-h">{d.tocTitle}</div>
@@ -99,7 +89,7 @@ const jsonLd = {
       </nav>
 
       <Fragment set:html={d.body} />
-      <GuideCards lang={lang} excludeId="guaviare" />
+      <GuideCards lang={lang} excludeId="guaviare" photos />
     </div>
   </div>
 </Base>

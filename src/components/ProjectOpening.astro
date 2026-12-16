@@ -1,0 +1,61 @@
+---
+// The opening shared by the homepage and the project page: the name docks into the header,
+// a train window opens, then the title and the short text.
+import { copy, big, altOf, base, type L } from '../data/luogo-comune';
+const { lang, manifestoLink = false, startAtTop = false } = Astro.props as { lang: L; manifestoLink?: boolean; startAtTop?: boolean };
+const c = copy[lang];
+---
+<a id="lc-brand" href={`/${lang}/`} aria-label="Lorenzo Macovei"><span></span></a>
+<section class="lc-hero">
+  <span class="lc-anchor"></span>
+  <div class="lc-media"><img src={big('window')} alt={altOf('window')} width="1333" height="2000" fetchpriority="high" /></div>
+  <div class="lc-title"><h1><span class="lc-nw">Luogo Comune /</span> <span class="lc-nw">Common Place</span></h1></div>
+</section>
+<section class="lc-ethos">
+  <div class="lc-lbl">{c.label}</div>
+  <p>{c.text}</p>
+  {manifestoLink && <a class="lc-go" href={`${base(lang)}/manifesto`}><span>{c.readManifesto}</span></a>}
+</section>
+
+<script is:inline define:vars={{ startAtTop }}>
+  (function () {
+    if (startAtTop && !location.hash) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      scrollTo(0, 0);
+    }
+    function start() {
+      var brand = document.getElementById('lc-brand'), anchor = document.querySelector('.lc-anchor');
+      if (!brand || !anchor) return;
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, place = {};
+      var frames = [].slice.call(document.querySelectorAll('.lc-fr'));
+      function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
+      function measure() {
+        var x = 0, y = 0;
+        for (var n = anchor; n; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; }
+        place = { w: anchor.offsetWidth, h: anchor.offsetHeight, cx: x + anchor.offsetWidth / 2, cy: y + anchor.offsetHeight / 2 };
+        brand.style.width = place.w + 'px'; brand.style.height = place.h + 'px';
+      }
+      function frame() {
+        var vh = innerHeight, s = scrollY, p = cl(s / vh / 0.8, 0, 1), e = p * p * (3 - 2 * p);
+        var cy = place.cy + (34 - place.cy) * e, cx = place.cx + (document.documentElement.clientWidth / 2 - place.cx) * e;
+        var sc = 1 + (Math.min(19 / place.h, innerWidth * 0.5 / place.w) - 1) * e;
+        brand.style.transform = 'translate(' + (cx - place.w / 2) + 'px,' + (cy - place.h / 2) + 'px) scale(' + sc + ')';
+        brand.style.visibility = 'visible';
+        document.body.classList.toggle('lc-docked', s > vh * (innerWidth <= 760 ? 0.6 : 0.85));
+        if (reduce || !frames.length) return;
+        var sec = document.querySelector('.lc-float').getBoundingClientRect();
+        var m = cl(sec.top + sec.height / 2 - vh / 2, -vh * 0.4, vh * 0.4) * (innerWidth <= 860 ? 0.3 : 1);
+        frames.forEach(function (f) { f.style.transform = 'translate3d(0,' + (m * +f.dataset.speed).toFixed(1) + 'px,0)'; });
+      }
+      var waiting = false;
+      function onScroll() { if (!waiting) { waiting = true; requestAnimationFrame(function () { waiting = false; frame(); }); } }
+      function boot() { measure(); frame(); }
+      boot();
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', boot);
+      addEventListener('load', boot);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+  })();
+</script>

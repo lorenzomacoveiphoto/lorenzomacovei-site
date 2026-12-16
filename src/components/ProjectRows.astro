@@ -1,0 +1,59 @@
+---
+// Three rows of small pictures that pass by themselves; drag them, or click one to see it large.
+import { rows, small, big, altOf, ratio } from '../data/luogo-comune';
+---
+<section class="lc-strip">
+  <div class="lc-rows">
+    {rows.map((row) => (
+      <div class="lc-row">
+        {row.map((n) => (
+          <img src={small(n)} data-full={big(n)} alt={altOf(n)} width={ratio(n) < 1 ? 737 : 1100} height={ratio(n) < 1 ? 1100 : 733} />
+        ))}
+      </div>
+    ))}
+  </div>
+</section>
+<div id="lc-big" role="dialog" aria-label="Picture"><img alt="" /></div>
+
+<script is:inline>
+  (function () {
+    var box = document.querySelector('.lc-rows'), view = document.getElementById('lc-big');
+    if (!box || !view) return;
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var rows = [].slice.call(box.querySelectorAll('.lc-row')), pics = [].slice.call(box.querySelectorAll('img'));
+    function show(im) { var v = view.firstElementChild; v.src = im.dataset.full; v.alt = im.alt; view.classList.add('on'); }
+    function hide() { view.classList.remove('on'); }
+    var down = false, lx = 0, moved = 0, drag = 0, t = 0, v = 1, over = false, last = 0, data = [];
+    box.addEventListener('click', function (e) { if (e.target.tagName === 'IMG' && moved < 6) show(e.target); });
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'IMG') show(e.target); });
+    view.addEventListener('click', hide);
+    addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+    pics.forEach(function (im) { im.tabIndex = 0; });
+    if (reduce) return;
+    box.addEventListener('pointerdown', function (e) { down = true; lx = e.clientX; moved = 0; });
+    addEventListener('pointermove', function (e) { if (!down) return; var d = e.clientX - lx; lx = e.clientX; moved += Math.abs(d); drag -= d; });
+    addEventListener('pointerup', function () { down = false; });
+    addEventListener('pointercancel', function () { down = false; });
+    box.addEventListener('pointerover', function (e) { if (e.pointerType === 'mouse') over = e.target.tagName === 'IMG'; });
+    box.addEventListener('pointerleave', function () { over = false; });
+    box.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); drag += e.deltaX; } }, { passive: false });
+    function size() { data.forEach(function (d) { d.set = d.copy.offsetLeft - d.first.offsetLeft; }); }
+    function tick(now) {
+      var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+      var want = (over || down || view.classList.contains('on')) ? 0 : 1; v += (want - v) * Math.min(1, dt * 5); t += dt * v;
+      data.forEach(function (d) { var m = (t * d.speed + scrollY * 0.35) * d.dir + drag; m = ((m % d.set) + d.set) % d.set; d.row.style.transform = 'translate3d(' + (-m) + 'px,0,0)'; });
+      requestAnimationFrame(tick);
+    }
+    Promise.all(pics.map(function (im) { return im.decode().catch(function () {}); })).then(function () {
+      rows.forEach(function (row, i) {
+        var own = [].slice.call(row.children), d = { row: row, first: own[0], dir: i % 2 ? -1 : 1, speed: [30, 22, 36][i % 3] };
+        function add() { own.forEach(function (im) { var c = im.cloneNode(); c.tabIndex = -1; c.setAttribute('aria-hidden', 'true'); row.appendChild(c); }); }
+        add(); d.copy = row.children[own.length];
+        var set = d.copy.offsetLeft - d.first.offsetLeft;
+        while (set > 0 && row.scrollWidth < set + Math.max(screen.width, innerWidth) + 100) add();
+        data.push(d);
+      });
+      size(); addEventListener('resize', size); requestAnimationFrame(tick);
+    });
+  })();
+</script>

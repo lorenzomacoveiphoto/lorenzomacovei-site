@@ -1,0 +1,65 @@
+---
+// Project page: the opening, then every picture in changing compositions, then contact.
+import Base from '../../../layouts/Base.astro';
+import ProjectOpening from '../../../components/ProjectOpening.astro';
+import { TITLE, copy, scenes, big, altOf, ratio, type L } from '../../../data/luogo-comune';
+import '../../../styles/project.css';
+
+export function getStaticPaths() {
+  return ['en', 'it', 'es'].map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as L;
+const c = copy[lang];
+const portrait = 'https://res.cloudinary.com/dligvuje7/image/upload/c_limit,w_500,q_auto,f_auto/v1780878455/BE98473E-9543-483E-ABF5-6E8DD9C4EA1D_ttmvum.jpg';
+const blocks = scenes.map((scene) => {
+  const tall = Math.round(Math.max(...scene.map(([n, , y, w]) => y + w / ratio(n))) + 4);
+  return { tall, pics: scene.map(([n, x, y, w, speed]) => ({ n, x, y: ((y / tall) * 100).toFixed(2), w, speed })) };
+});
+---
+<Base lang={lang} page="project" title={`${TITLE} · Lorenzo Macovei`} description={c.text} image="https://lorenzomacovei.com/luogo-comune/tram.jpg">
+  <div class="lc-page">
+    <ProjectOpening lang={lang} manifestoLink />
+    {blocks.map((b) => (
+      <section class="lc-scene" style={`aspect-ratio:100/${b.tall}`}>
+        {b.pics.map((p) => (
+          <img src={big(p.n)} alt={altOf(p.n)} tabindex="0" width={ratio(p.n) < 1 ? 1333 : 2000} height={ratio(p.n) < 1 ? 2000 : 1333}
+            style={`--x:${p.x}%;--y:${p.y}%;--w:${p.w}%;--ar:${ratio(p.n)}`} data-speed={p.speed} />
+        ))}
+      </section>
+    ))}
+    <section class="lc-contact">
+      <img src={portrait} alt="Lorenzo Macovei" loading="lazy" />
+      <div>
+        <div class="lc-lbl">{c.contact}</div>
+        <h2>{c.line}</h2>
+        <a class="lc-mail" href="mailto:hello@lorenzomacovei.com">hello@lorenzomacovei.com</a>
+      </div>
+    </section>
+    <div id="lc-big" role="dialog" aria-label="Picture"><img alt="" /></div>
+  </div>
+</Base>
+
+<script is:inline>
+  (function () {
+    var pics = [].slice.call(document.querySelectorAll('.lc-scene img')), view = document.getElementById('lc-big');
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, waiting = false;
+    function frame() {
+      waiting = false;
+      var vh = innerHeight, k = innerWidth <= 760 ? 0.3 : 1;
+      pics.forEach(function (im) {
+        var y = im._y || 0, r = im.getBoundingClientRect(), mid = r.top - y + r.height / 2, o = Math.max(-0.7 * vh, Math.min(0.7 * vh, mid - vh / 2));
+        im._y = o * (+im.dataset.speed) * k; im.style.transform = 'translate3d(0,' + im._y.toFixed(1) + 'px,0)';
+        im.style.opacity = Math.max(0.04, Math.min(1, (vh - (r.top - y + im._y)) / (vh * 0.3))).toFixed(3);
+      });
+    }
+    function ask() { if (!waiting) { waiting = true; requestAnimationFrame(frame); } }
+    if (!reduce) { addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('load', ask); ask(); }
+    function show(im) { var v = view.firstElementChild; v.src = im.src; v.alt = im.alt; view.classList.add('on'); }
+    pics.forEach(function (im) {
+      im.addEventListener('click', function () { show(im); });
+      im.addEventListener('keydown', function (e) { if (e.key === 'Enter') show(im); });
+    });
+    view.addEventListener('click', function () { view.classList.remove('on'); });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape') view.classList.remove('on'); });
+  })();
+</script>

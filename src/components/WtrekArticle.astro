@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import i18nData from '../data/i18n.json';
 import wtrekHtml from '../data/wtrek-html.json';
 import GuideCards from './GuideCards.astro';
+import GuideHeader from './GuideHeader.astro';
+import GuideOpening from './GuideOpening.astro';
 
 const i18n = i18nData as Record<string, Record<string, string>>;
 const html = wtrekHtml as Record<string, string>;
@@ -39,10 +41,23 @@ const jsonLd = {
     },
   ],
 };
+// The stored html starts with its own title block: read its texts, then drop it.
+const full = html[lang];
+const cut = full.indexOf('<nav class="toc"');
+const head = full.slice(0, cut);
+const pick = (re: RegExp) => (head.match(re)?.[1] ?? '').trim();
+const opening = {
+  kicker: pick(/class="kicker"[^>]*>(.*?)<\/div>/s),
+  title: pick(/<h1[^>]*>(.*?)<\/h1>/s).replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&'),
+  sub: pick(/class="sub"[^>]*>(.*?)<\/p>/s),
+  facts: [...head.matchAll(/<div class="n">(.*?)<\/div><div class="l"[^>]*>(.*?)<\/div>/gs)].map((m) => ({ n: m[1], l: m[2] })),
+};
+const rest = `<div class="wrap">\n${full.slice(cut)}`;
 ---
 <Base
   lang={lang}
   page="guides"
+  navBrand="Borderless Guides"
   title={t.guide_wtrek_title}
   description={t.guide_wtrek_desc}
   image={cover}
@@ -51,17 +66,15 @@ const jsonLd = {
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </Fragment>
-  <div style="max-width:680px; margin:0 auto; padding:92px 24px 0;">
-    <a
-      href={`/${lang}/guides`}
-      style="font-family:var(--mono); font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--text3); text-decoration:none;"
-      >← Guides</a
-    >
-  </div>
+  <GuideHeader lang={lang as any} langPaths={langPaths} />
 
   <div id="journal-post-wtrek">
-    <Fragment set:html={html[lang]} />
-    <div class="wrap"><GuideCards lang={lang as any} excludeId="w-trek" /></div>
+    <GuideOpening
+      lang={lang as any} guide="w-trek" back="Guides" {...opening}
+      updated="2026-05-01" body={rest} image={cover} alt={opening.title}
+    />
+    <Fragment set:html={rest} />
+    <div class="wrap"><GuideCards lang={lang as any} excludeId="w-trek" photos /></div>
   </div>
 </Base>
 

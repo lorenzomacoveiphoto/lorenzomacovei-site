@@ -1,9 +1,10 @@
 ---
 import { articles, articlePath, byGuideOrder, type Lang } from '../data/journal';
 import i18n from '../data/i18n.json';
+import { sized } from '../data/guide-map';
 
-interface Props { lang: Lang; excludeId?: string; heading?: string; limit?: number; }
-const { lang, excludeId, heading, limit } = Astro.props;
+interface Props { lang: Lang; excludeId?: string; heading?: string; limit?: number; photos?: boolean; }
+const { lang, excludeId, heading, limit, photos } = Astro.props;
 const t = (i18n as Record<string, Record<string, string>>)[lang] ?? {};
 let guides = articles.filter((a) => a.type === 'guide' && !a.draft && a.id !== excludeId).sort(byGuideOrder);
 if (limit) guides = guides.slice(0, limit);
@@ -17,6 +18,7 @@ const headTxt = heading ?? ({ en: 'More guides', it: 'Altre guide', es: 'Más gu
     <div class="guide-cards">
       {guides.map((g) => (
         <a class="guide-card" href={articlePath(g, lang)}>
+          {photos && g.cover && <img class="gc-photo" loading="lazy" src={sized(g.cover, 800)} alt="" />}
           <span class="gc-eyebrow">{g.meta}</span>
           <span class="gc-title">{t[g.titleKey]}</span>
           <span class="gc-excerpt">{t[g.descKey]}</span>

@@ -1,6 +1,7 @@
 ---
 import i18n from '../../../data/i18n.json';
 import data from '../../../data/portfolio.json';
+import SiteMenu from '../../../components/SiteMenu.astro';
 
 export function getStaticPaths() {
   return ['en', 'it', 'es'].map((lang) => ({ params: { lang } }));
@@ -84,14 +85,14 @@ const ogImg = ogImage(sel[0]?.items[0]?.src ?? '');
 
   .hd{position:sticky;top:0;z-index:40;transition:transform .5s cubic-bezier(.22,1,.36,1)}
   .hd.up{transform:translateY(-100%)}
-  .hd-main{display:flex;align-items:center;justify-content:space-between;padding:13px 4.5vw;
+  .hd-main{display:flex;align-items:center;justify-content:space-between;padding:13px 4.5vw;min-height:66px;box-sizing:border-box;
     background:rgba(10,10,10,0.92)}
   /* Nome = logotipo del sito; la tagline è larga quanto il logotipo (--brandw da JS) */
   .brand{display:flex;flex-direction:column;gap:5px}
   .lm{display:flex;align-items:center;gap:0.4em}
-  .lm>span{display:block;width:auto;height:15px;background:currentColor;
+  .lm>span{display:block;width:auto;height:17px;margin-bottom:-2px;background:currentColor;
     -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:left center;mask-position:left center;-webkit-mask-size:contain;mask-size:contain}
-  .lm .w{aspect-ratio:3709/335;-webkit-mask-image:url(/lorenzo-macovei.svg);mask-image:url(/lorenzo-macovei.svg)}
+  .lm .w{aspect-ratio:3709/379;-webkit-mask-image:url(/lorenzo-macovei.svg);mask-image:url(/lorenzo-macovei.svg)}
   .brand small{font-family:var(--body);font-weight:600;font-size:9px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
   .site-nav{display:flex;align-items:center;gap:28px}
   .site-nav a{font-family:var(--display);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--faint);transition:color .25s}
@@ -100,7 +101,7 @@ const ogImg = ogImage(sel[0]?.items[0]?.src ?? '');
   .langs a{font-size:10px;letter-spacing:0.12em}
   .langs a.on{color:var(--text)}
   /* barra temi, separata dalla nav generale */
-  .cat-bar{display:flex;justify-content:center;gap:30px;padding:11px 4.5vw;background:rgba(10,10,10,0.92);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .cat-bar{display:flex;justify-content:center;gap:30px;padding:11px 4.5vw;background:rgba(10,10,10,0.92)}
   /* blur frosted solo da desktop: su mobile niente backdrop-filter, altrimenti
      il menu a tutto schermo (position:fixed) si ancorerebbe all'header */
   .langs-desk{display:none}
@@ -216,7 +217,8 @@ const ogImg = ogImage(sel[0]?.items[0]?.src ?? '');
   @media(prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
-<body>
+<body class="has-site-menu">
+<SiteMenu lang={lang} langPaths={{ en: '/en/portfolio/', it: '/it/portfolio/', es: '/es/portfolio/' }} />
 <header class="hd" id="hd">
   <div class="hd-main">
     <a class="brand" href={`/${lang}/`}>
@@ -228,6 +230,7 @@ const ogImg = ogImage(sel[0]?.items[0]?.src ?? '');
       <a href={`/${lang}/`}>{t.nav_home ?? 'Home'}</a>
       <a class="active" href={`/${lang}/portfolio/`}>{t.nav_portfolio ?? 'Portfolio'}</a>
       <a href={`/${lang}/journal/stories`}>{t.nav_journal ?? 'Journal'}</a>
+      <a class="nav-guides-link" href={`/${lang}/guides`} style="display:none;">Guides</a>
       <a href={`/${lang}/about`}>{t.nav_about ?? 'About'}</a>
       <span class="langs langs-mob">{locales.map((l) => <a class={l === lang ? 'on' : ''} href={`/${l}/portfolio/`}>{l.toUpperCase()}</a>)}</span>
     </nav>
@@ -415,6 +418,29 @@ const ogImg = ogImage(sel[0]?.items[0]?.src ?? '');
     });
   })();
 </script>
+<script is:inline>
+  /* Reveal the Borderless Guides link only if the visitor has entered Guides
+     earlier in this session (otherwise it stays hidden). */
+  (function () {
+    try {
+      if (sessionStorage.getItem('bgxSeenGuides') === '1') {
+        var els = document.querySelectorAll('.nav-guides-link');
+        for (var i = 0; i < els.length; i++) els[i].style.display = '';
+      }
+    } catch (e) {}
+  })();
+</script>
+<style is:global>
+  /* Portfolio adopts the site-wide MENU: hide the inline nav + lang + burger,
+     center the brand; the fixed MENU button (SiteMenu.astro) sits at the left. */
+  body.has-site-menu .hd .burger,
+  body.has-site-menu .hd .site-nav,
+  body.has-site-menu .hd .langs { display: none !important; }
+  body.has-site-menu .hd-main { justify-content: center !important; }
+  body.has-site-menu .brand { align-items: center; text-align: center; }
+  body.has-site-menu .brand .lm > span { height: 19px; }
+</style>
+
 <!-- Cloudflare Web Analytics (cookieless, per-page views) -->
 <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "40513b68fd47412baa5554a4d29bf2cb"}'></script>
 <!-- End Cloudflare Web Analytics -->

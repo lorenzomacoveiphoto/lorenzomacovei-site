@@ -76,7 +76,7 @@ body.portfolio-mode #top-nav {
    riga, con la tagline su una riga; i link pagina restano a destra. */
 body.portfolio-mode .top-nav-left { opacity: 1; pointer-events: auto; }
 body.portfolio-mode .top-logo { opacity: 1 !important; transform: none !important; white-space: nowrap; gap: 0.5em; }
-body.portfolio-mode .top-logo .lm-word { height: 20px; }
+body.portfolio-mode .top-logo .lm-word { height: 23px; margin-bottom: -3px; }
 body.portfolio-mode .top-tagline { opacity: 1 !important; white-space: nowrap; font-size: 9px; }
 /* portfolio: nessun selettore lingua EN/IT/ES nella barra */
 body.portfolio-mode #lang-switcher { display: none !important; }
@@ -1147,6 +1147,7 @@ footer { padding: 24px 40px; border-top: 1px solid var(--line); display: flex; j
   /* hide desktop two-col scenes */
   #aboutScene1 { display: none !important; }
   #aboutScene2 { display: none !important; }
+  #aboutScene3 { display: none !important; } /* the phone page has its own CV */
 
   /* show the single mobile scroll page */
   .m-about-scroll-page { display: block !important; }
@@ -1331,24 +1332,24 @@ footer { padding: 24px 40px; border-top: 1px solid var(--line); display: flex; j
 }
 
 /* ═══ Guide: Torres del Paine (scoped) ═══ */
-/* Accento unico: ghiaccio. Freddo, luminoso, opposto al calore delle foto.
-   Per cambiarlo basta --accent / --accent-dim qui sotto.
-   Alternative provate: ruggine #c07a55 · salvia #9aae94 · pietra #b7b2a8 */
+/* Guide articles: the warm paper of the Guides home, ink type, terracotta accent. */
 #journal-post-wtrek{
-  --ink:var(--bg-journal);
-  --ink-soft:#1d1c19;
-  --paper:#f2efe8;
-  --paper-soft:#e6e1d7;
-  --paper-dim:rgba(242,239,232,0.70);
-  --muted:rgba(242,239,232,0.42);
-  --faint:rgba(242,239,232,0.26);
-  --accent:#C56A45;
-  --accent-soft:rgba(159,196,208,0.62);
-  --accent-dim:rgba(159,196,208,0.30);
-  --line:rgba(255,255,255,0.10);
-  --line2:rgba(255,255,255,0.20);
-  --line-soft:rgba(255,255,255,0.06);
+  --ink:#f6f1e6;
+  --ink-soft:#ede6d6;
+  --head:#1d1a15;
+  --paper:#1d1a15;
+  --paper-soft:#36312a;
+  --paper-dim:#4d473d;
+  --muted:#6f675a;
+  --faint:#948b7c;
+  --accent:#a9502e;
+  --accent-soft:rgba(169,80,46,0.55);
+  --accent-dim:rgba(169,80,46,0.34);
+  --line:rgba(29,26,21,0.16);
+  --line2:rgba(29,26,21,0.32);
+  --line-soft:rgba(29,26,21,0.10);
   --maxw:690px;
+  color-scheme:light;
 }
 #journal-post-wtrek *{box-sizing:border-box}
 #journal-post-wtrek{background:var(--ink);color:var(--paper);font-family:'Open Sans',system-ui,sans-serif;font-weight:400;font-size:18px;line-height:1.75;letter-spacing:0;-webkit-font-smoothing:antialiased}
@@ -1360,8 +1361,8 @@ footer { padding: 24px 40px; border-top: 1px solid var(--line); display: flex; j
 /* ── Hero ── */
 #journal-post-wtrek .hero{padding:76px 0 54px;text-align:center}
 #journal-post-wtrek .hero .kicker{font-family:'Oswald',system-ui,sans-serif;font-size:9.5px;font-weight:400;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin-bottom:26px}
-#journal-post-wtrek .hero h1{font-family:'Oswald',system-ui,sans-serif;font-weight:600;font-size:clamp(30px,6vw,54px);line-height:1.08;letter-spacing:.02em;text-transform:uppercase;margin:0 0 20px;color:#fbf9f4}
-#journal-post-wtrek .hero .sub{font-family:'Lora',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(18px,2.4vw,22px);line-height:1.55;letter-spacing:0;color:rgba(242,239,232,0.85);max-width:34ch;margin:0 auto 48px}
+#journal-post-wtrek .hero h1{font-family:'Oswald',system-ui,sans-serif;font-weight:600;font-size:clamp(30px,6vw,54px);line-height:1.08;letter-spacing:.02em;text-transform:uppercase;margin:0 0 20px;color:var(--head)}
+#journal-post-wtrek .hero .sub{font-family:'Lora',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(18px,2.4vw,22px);line-height:1.55;letter-spacing:0;color:var(--paper-dim);max-width:34ch;margin:0 auto 48px}
 #journal-post-wtrek .facts{display:flex;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
 #journal-post-wtrek .fact{flex:1 1 120px;padding:22px 10px;border-right:1px solid var(--line-soft)}
 #journal-post-wtrek .fact:last-child{border-right:0}
@@ -1375,22 +1376,22 @@ footer { padding: 24px 40px; border-top: 1px solid var(--line); display: flex; j
 #journal-post-wtrek .toc a{display:flex;align-items:baseline;gap:12px;text-decoration:none;padding:4px 0;transition:.25s ease}
 #journal-post-wtrek .toc a:hover,#journal-post-wtrek .toc a:focus-visible{background:none}
 #journal-post-wtrek .toc a .idx{font-family:'Oswald',system-ui,sans-serif;font-size:9.5px;letter-spacing:.1em;color:var(--accent);min-width:22px;transition:.25s ease}
-#journal-post-wtrek .toc a .txt{font-family:'Open Sans',system-ui,sans-serif;font-size:15px;font-weight:500;line-height:1.3;letter-spacing:.01em;color:rgba(242,239,232,0.9);transition:.25s ease}
+#journal-post-wtrek .toc a .txt{font-family:'Open Sans',system-ui,sans-serif;font-size:15px;font-weight:500;line-height:1.3;letter-spacing:.01em;color:var(--paper);transition:.25s ease}
 #journal-post-wtrek .toc a:hover .txt,#journal-post-wtrek .toc a:focus-visible .txt{color:var(--paper)}
 
 /* ── Testo ── */
 #journal-post-wtrek section{padding:62px 0;border-bottom:1px solid var(--line-soft)}
 #journal-post-wtrek .eyebrow{font-family:'Oswald',system-ui,sans-serif;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin:0 0 16px;display:block}
-#journal-post-wtrek h2{font-family:'Oswald',system-ui,sans-serif;font-weight:600;font-size:clamp(26px,4vw,37px);line-height:1.15;letter-spacing:.01em;margin:0 0 28px;color:#fbf9f4}
-#journal-post-wtrek h3{font-family:'Oswald',system-ui,sans-serif;font-weight:500;font-size:22px;letter-spacing:.02em;margin:44px 0 12px;color:#fbf9f4}
+#journal-post-wtrek h2{font-family:'Oswald',system-ui,sans-serif;font-weight:600;font-size:clamp(26px,4vw,37px);line-height:1.15;letter-spacing:.01em;margin:0 0 28px;color:var(--head)}
+#journal-post-wtrek h3{font-family:'Oswald',system-ui,sans-serif;font-weight:500;font-size:22px;letter-spacing:.02em;margin:44px 0 12px;color:var(--head)}
 #journal-post-wtrek h2 + h3{margin-top:8px}
 #journal-post-wtrek p{margin:0 0 26px}
 #journal-post-wtrek .lead{font-family:'Open Sans',system-ui,sans-serif;font-weight:400;font-size:20px;line-height:1.7;letter-spacing:.01em;color:var(--paper)}
 #journal-post-wtrek .lead .drop{font-family:'Oswald',system-ui,sans-serif;font-style:normal;font-weight:700;font-size:64px;line-height:.7;float:left;margin:12px 14px 0 0;padding:0;color:var(--accent)}
 #journal-post-wtrek .lead strong{font-weight:500}
-#journal-post-wtrek strong{color:#fbf9f4;font-weight:500}
+#journal-post-wtrek strong{color:var(--head);font-weight:500}
 #journal-post-wtrek em{color:var(--paper-dim);font-style:italic}
-#journal-post-wtrek .pull{border-left:2px solid var(--accent);padding:4px 0 4px 26px;margin:38px 0;font-family:'Lora',Georgia,serif;font-style:italic;font-weight:500;font-size:24px;line-height:1.45;letter-spacing:0;color:#fbf9f4}
+#journal-post-wtrek .pull{border-left:2px solid var(--accent);padding:4px 0 4px 26px;margin:38px 0;font-family:'Lora',Georgia,serif;font-style:italic;font-weight:500;font-size:24px;line-height:1.45;letter-spacing:0;color:var(--head)}
 
 /* ── Mappa ── */
 #journal-post-wtrek .mapcap{font-family:'Open Sans',system-ui,sans-serif;font-size:10px;letter-spacing:.04em;color:var(--muted);margin:16px 2px 0;line-height:1.8}
@@ -1404,7 +1405,7 @@ footer { padding: 24px 40px; border-top: 1px solid var(--line); display: flex; j
 #journal-post-wtrek .rf.f::before{background:var(--accent-dim)}
 #journal-post-wtrek .rf.c::before{background:var(--line2)}
 #journal-post-wtrek .rf-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px;flex-wrap:wrap}
-#journal-post-wtrek .rf-name{font-family:'Oswald',system-ui,sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.01em;color:#fbf9f4}
+#journal-post-wtrek .rf-name{font-family:'Oswald',system-ui,sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.01em;color:var(--head)}
 #journal-post-wtrek .rf-cost{font-family:'Oswald',system-ui,sans-serif;font-size:11.5px;letter-spacing:.04em;white-space:nowrap;color:var(--paper-dim)}
 #journal-post-wtrek .rf.v .rf-cost{color:var(--accent)}
 #journal-post-wtrek .rf-sec{font-family:'Oswald',system-ui,sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
@@ -1443,7 +1444,7 @@ footer { padding: 24px 40px; border-top: 1px solid var(--line); display: flex; j
 
 /* ── CTA ── */
 #journal-post-wtrek .natales-cta{display:inline-flex;align-items:center;gap:12px;margin-top:12px;font-family:'Open Sans',system-ui,sans-serif;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;background:none;color:var(--accent);border:0;border-bottom:1px solid var(--accent-dim);padding:0 0 9px;border-radius:0;cursor:pointer;transition:.25s ease;font-weight:400}
-#journal-post-wtrek .natales-cta:hover,#journal-post-wtrek .natales-cta:focus-visible{background:none;color:#fbf9f4;border-bottom-color:#fbf9f4}
+#journal-post-wtrek .natales-cta:hover,#journal-post-wtrek .natales-cta:focus-visible{background:none;color:var(--head);border-bottom-color:var(--head)}
 #journal-post-wtrek .natales-cta svg{width:13px;height:13px}
 
 /* ── Modal alloggi ── */
@@ -1451,14 +1452,14 @@ footer { padding: 24px 40px; border-top: 1px solid var(--line); display: flex; j
 #journal-post-wtrek .backdrop.open{display:flex}
 #journal-post-wtrek .modal{background:var(--ink-soft);border:1px solid var(--line);border-radius:0;max-width:560px;width:100%;max-height:88vh;overflow:auto}
 #journal-post-wtrek .modal-h{display:flex;justify-content:space-between;align-items:flex-start;padding:28px 28px 12px}
-#journal-post-wtrek .modal-h .mt{font-family:'Oswald',system-ui,sans-serif;font-size:25px;font-weight:600;letter-spacing:-0.01em;color:#fbf9f4;line-height:1.15;margin:0}
+#journal-post-wtrek .modal-h .mt{font-family:'Oswald',system-ui,sans-serif;font-size:25px;font-weight:600;letter-spacing:-0.01em;color:var(--head);line-height:1.15;margin:0}
 #journal-post-wtrek .modal-h .ms{font-family:'Oswald',system-ui,sans-serif;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
 #journal-post-wtrek .modal-x{background:none;border:1px solid var(--line);color:var(--muted);width:34px;height:34px;border-radius:0;cursor:pointer;font-size:16px;line-height:1;flex-shrink:0;transition:.25s}
 #journal-post-wtrek .modal-x:hover,#journal-post-wtrek .modal-x:focus-visible{border-color:var(--accent);color:var(--accent)}
 #journal-post-wtrek .stay{margin:8px 28px;padding:22px 0;border-top:1px solid var(--line-soft)}
 #journal-post-wtrek .stay:first-of-type{border-top:0}
 #journal-post-wtrek .s-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-#journal-post-wtrek .s-name{font-family:'Oswald',system-ui,sans-serif;font-size:21px;font-weight:600;letter-spacing:-0.01em;color:#fbf9f4}
+#journal-post-wtrek .s-name{font-family:'Oswald',system-ui,sans-serif;font-size:21px;font-weight:600;letter-spacing:-0.01em;color:var(--head)}
 #journal-post-wtrek .s-badge{font-family:'Oswald',system-ui,sans-serif;font-size:9px;letter-spacing:.16em;text-transform:uppercase;padding:5px 10px;border-radius:0}
 #journal-post-wtrek .badge-yes{background:none;color:var(--accent);border:1px solid var(--accent-dim)}
 #journal-post-wtrek .badge-no{background:none;color:var(--muted);border:1px solid var(--line)}
@@ -1469,7 +1470,7 @@ footer { padding: 24px 40px; border-top: 1px solid var(--line); display: flex; j
 #journal-post-wtrek .tdp-hotels{margin-top:24px;border:1px solid var(--line);padding:22px 24px}
 #journal-post-wtrek .th-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
 #journal-post-wtrek .th-k{font-family:'Oswald',system-ui,sans-serif;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
-#journal-post-wtrek .th-t{font-family:'Oswald',system-ui,sans-serif;font-size:19px;font-weight:600;letter-spacing:-0.01em;color:#fbf9f4;line-height:1.2}
+#journal-post-wtrek .th-t{font-family:'Oswald',system-ui,sans-serif;font-size:19px;font-weight:600;letter-spacing:-0.01em;color:var(--head);line-height:1.2}
 #journal-post-wtrek .th-src{font-family:'Oswald',system-ui,sans-serif;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap;margin-top:4px}
 #journal-post-wtrek .th-fields{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
 #journal-post-wtrek .th-field{display:flex;flex-direction:column;gap:7px;flex:1 1 150px}
@@ -1480,7 +1481,7 @@ footer { padding: 24px 40px; border-top: 1px solid var(--line); display: flex; j
 #journal-post-wtrek .th-field select option{background:var(--ink-soft);color:var(--paper)}
 #journal-post-wtrek .th-field input:focus,#journal-post-wtrek .th-field select:focus{border-color:var(--accent)}
 #journal-post-wtrek .th-btn{flex:0 0 auto;font-family:'Open Sans',system-ui,sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:var(--accent);border:1px solid var(--accent);padding:13px 26px;border-radius:0;cursor:pointer;transition:background .25s,border-color .25s}
-#journal-post-wtrek .th-btn:hover{background:#fbf9f4;border-color:#fbf9f4}
+#journal-post-wtrek .th-btn:hover{background:var(--head);border-color:var(--head)}
 @media(max-width:600px){#journal-post-wtrek .th-field,#journal-post-wtrek .th-btn{flex-basis:100%;width:100%}}
 
 /* ── Foto singole ── */
@@ -1550,7 +1551,7 @@ footer { padding: 24px 40px; border-top: 1px solid var(--line); display: flex; j
 #journal-post-wtrek .rja-box.hi{border-color:var(--accent-dim)}
 #journal-post-wtrek .rja-box .rb-tag{font-family:'Oswald',system-ui,sans-serif;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 #journal-post-wtrek .rja-box.hi .rb-tag{color:var(--accent)}
-#journal-post-wtrek .rja-box h4{font-family:'Oswald',system-ui,sans-serif;font-weight:600;font-size:19px;letter-spacing:-0.01em;margin:8px 0 8px;color:#fbf9f4}
+#journal-post-wtrek .rja-box h4{font-family:'Oswald',system-ui,sans-serif;font-weight:600;font-size:19px;letter-spacing:-0.01em;margin:8px 0 8px;color:var(--head)}
 #journal-post-wtrek .rja-box p{font-size:14.5px;line-height:1.65;margin:0;color:var(--paper-dim)}
 @media(max-width:600px){#journal-post-wtrek .rja-cols{grid-template-columns:1fr}}
 @media(max-width:640px){
@@ -1575,7 +1576,7 @@ footer { padding: 24px 40px; border-top: 1px solid var(--line); display: flex; j
 
 /* ── Footer ── */
 #journal-post-wtrek footer{padding:60px 0 84px;text-align:center}
-#journal-post-wtrek footer .fq{font-family:'Open Sans',system-ui,sans-serif;font-style:normal;font-weight:500;font-size:22px;letter-spacing:-0.01em;line-height:1.45;color:#fbf9f4;max-width:32ch;margin:0 auto 32px}
+#journal-post-wtrek footer .fq{font-family:'Open Sans',system-ui,sans-serif;font-style:normal;font-weight:500;font-size:22px;letter-spacing:-0.01em;line-height:1.45;color:var(--head);max-width:32ch;margin:0 auto 32px}
 #journal-post-wtrek footer .fb{font-family:'Open Sans',system-ui,sans-serif;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
 #journal-post-wtrek :focus-visible{outline:1px solid var(--accent);outline-offset:3px}
 @media(max-width:600px){
@@ -1618,11 +1619,11 @@ footer { padding: 24px 40px; border-top: 1px solid var(--line); display: flex; j
 /* ── Rifugi/operatori come accordion cliccabili (sezione booking W-Trek) ── */
 #journal-post-wtrek .tdp-acc.rf-op{margin:12px 0}
 #journal-post-wtrek .rf-op .rf-op-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-#journal-post-wtrek .rf-op summary .rf-name{font-family:'Oswald',system-ui,sans-serif;font-size:18px;font-weight:600;letter-spacing:.01em;text-transform:none;color:#fbf9f4}
+#journal-post-wtrek .rf-op summary .rf-name{font-family:'Oswald',system-ui,sans-serif;font-size:18px;font-weight:600;letter-spacing:.01em;text-transform:none;color:var(--head)}
 #journal-post-wtrek .rf-op summary .rf-cost{font-family:'Oswald',system-ui,sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 #journal-post-wtrek .rf-op .acc-body a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line);font-weight:600}
 #journal-post-wtrek .rf-op .acc-body a:hover{border-bottom-color:var(--accent)}
-#journal-post-wtrek .rf-op .acc-body p strong{color:#fbf9f4}
+#journal-post-wtrek .rf-op .acc-body p strong{color:var(--head)}
 #journal-post-wtrek .rf-op .rf-price{display:inline-block;font-family:'Oswald',system-ui,sans-serif;font-weight:600;letter-spacing:.02em;color:var(--accent);white-space:nowrap}
 #journal-post-wtrek .rf-op .acc-body .rf-intro{color:var(--paper);border-left:2px solid var(--accent);padding-left:14px}
 #journal-post-wtrek .rf-op .rf-fac{font-size:13px;white-space:nowrap;letter-spacing:2px;margin:0 4px;vertical-align:middle}
@@ -1632,3 +1633,70 @@ footer { padding: 24px 40px; border-top: 1px solid var(--line); display: flex; j
 .rise{ opacity:0; transform:translateY(20px); transition:opacity .7s ease, transform .7s ease; }
 .rise.in{ opacity:1; transform:none; }
 @media (prefers-reduced-motion:reduce){ .rise{ opacity:1; transform:none; transition:none; } }
+
+/* ═══════════════════════════════════
+   SITE-WIDE MENU pages (Notes, About): the Wild Sam MENU replaces the inline
+   nav. Hide the old links/hamburger/lang; the brand centers and the fixed
+   MENU button (from SiteMenu.astro) sits at the left.
+═══════════════════════════════════ */
+body.has-site-menu .top-nav-links,
+body.has-site-menu #hamburger,
+body.has-site-menu #lang-switcher,
+body.has-site-menu #mobile-menu,
+body.has-site-menu #mobile-cat-tabs { display: none !important; }
+
+body.has-site-menu #top-nav { justify-content: center; }
+body.has-site-menu .top-nav-left { align-items: center; text-align: center; }
+/* same height and wordmark weight as the Guides header, MENU on the same line */
+body.has-site-menu #top-nav,
+body.has-site-menu #top-nav.scrolled { height: 66px; box-sizing: border-box; padding-top: 0; padding-bottom: 0; }
+body.has-site-menu #top-nav .top-logo .lm-word { height: 19px; }
+/* solid bar with the Guides hairline, so text passes under a clear edge */
+body.has-site-menu #top-nav.scrolled { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 1px solid rgba(246,241,230,0.14); }
+
+/* ═══════════════════════════════════
+   HOMEPAGE: keep its own nav on wide screens, but on narrow screens adopt the
+   shared Wild Sam MENU (same as the inner pages) instead of the old hamburger.
+═══════════════════════════════════ */
+body.home-menu #site-menubtn,
+body.home-menu #site-menu { display: none; }
+
+@media (max-width: 768px) {
+  body.home-menu #site-menubtn { display: flex; }
+  body.home-menu #top-nav { height: 66px; box-sizing: border-box; }
+  body.home-menu #top-nav, body.home-menu #top-nav.scrolled {
+    background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+    border-bottom: 0 !important; box-shadow: none !important;
+  }
+  body.home-menu #site-menubtn { text-shadow: 0 1px 10px rgba(0,0,0,0.6); }
+  body.home-menu .content-scene .section-label { margin-top: 36px; }
+  body.home-menu #site-menu { display: block; }
+  body.home-menu #hamburger,
+  body.home-menu #mobile-menu,
+  body.home-menu #lang-switcher,
+  body.home-menu .top-nav-left { display: none !important; }
+}
+
+/* ── Guide layout: centred section heads, narrow column, photos set into the page ── */
+#journal-post-wtrek section{padding:clamp(48px,8vh,88px) 0 0;border-bottom:0}
+#journal-post-wtrek .eyebrow{text-align:center;font-size:11px}
+#journal-post-wtrek section h2{text-align:center;text-transform:uppercase;font-weight:700;font-size:clamp(30px,4.6vw,50px);line-height:1.14;text-wrap:balance;margin-bottom:38px}
+#journal-post-wtrek section h2::after{content:'';display:block;width:56px;height:1px;background:var(--line2);margin:24px auto 0}
+#journal-post-wtrek .lead{font-size:20px}
+#journal-post-wtrek .pull{border:0;padding:0;margin:52px auto;text-align:center;font-family:'Oswald',system-ui,sans-serif;font-style:normal;font-weight:300;text-transform:uppercase;font-size:clamp(22px,2.8vw,30px);line-height:1.42;text-wrap:balance}
+#journal-post-wtrek .toc{border-top:1px solid var(--line);margin-top:clamp(44px,7vh,70px);padding-top:24px}
+#journal-post-wtrek .tdp-arrow{background:rgba(23,22,20,0.55);border-color:transparent;color:#f6f1e6}
+#journal-post-wtrek .tdp-arrow:hover{background:rgba(23,22,20,0.85)}
+#journal-post-wtrek .rja-wide img,#journal-post-wtrek .rja-wide video,#journal-post-wtrek .rja-float img,#journal-post-wtrek .rja-float video,#journal-post-wtrek .tdp-fig img,#journal-post-wtrek .tdp-fig video{border-radius:4px;filter:none}
+
+/* "More guides": photo columns with hairlines between them */
+#journal-post-wtrek .guide-cards-wrap{width:min(1080px,calc(100vw - 40px));margin:clamp(80px,12vh,130px) 0 0 50%;transform:translateX(-50%);padding:0 0 90px;text-align:center}
+#journal-post-wtrek .gc-h{font-family:'Oswald',system-ui,sans-serif;font-weight:700;font-size:clamp(30px,4.6vw,50px);letter-spacing:.01em;color:var(--head);margin-bottom:44px}
+#journal-post-wtrek .guide-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0;text-align:left}
+#journal-post-wtrek .guide-card{border:0;border-left:1px solid var(--line);border-radius:0;padding:0 26px 10px;background:none;transform:none}
+#journal-post-wtrek .guide-card:first-child{border-left:0}
+#journal-post-wtrek .gc-photo{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px;margin-bottom:20px}
+#journal-post-wtrek .gc-title{color:var(--head)}
+#journal-post-wtrek .gc-excerpt{color:var(--paper-dim)}
+@media(max-width:700px){#journal-post-wtrek .guide-card{border-left:0;padding:0 0 44px}}
+

@@ -1,0 +1,71 @@
+// Luogo Comune / Common Place: pictures and words for the homepage, the project page and the manifesto.
+// The title is always both languages, Italian first. Pictures live in public/luogo-comune/.
+export type L = 'en' | 'it' | 'es';
+export const TITLE = 'Luogo Comune / Common Place';
+export const base = (l: string) => `/${l}/luogo-comune`;
+
+// Upright pictures; the others are landscape (3:2).
+const upright = new Set(['window', 'straps', 'berths', 'hammocks', 'dock', 'railing']);
+export const ratio = (n: string) => (upright.has(n) ? 0.67 : 1.5);
+export const big = (n: string) => `/luogo-comune/${n}.jpg`;
+export const small = (n: string) => `/luogo-comune/s/${n}.jpg`;
+
+export const alt: Record<string, string> = {
+  window: 'A man seen through a train window', tram: 'A woman asleep on a tram',
+  bank: 'Bank of China headrests on a train in Laos', hammocks: 'Hammocks on an Amazon river boat',
+  exit: 'Two people stepping off a train',
+};
+export const altOf = (n: string) => alt[n] ?? 'Luogo Comune / Common Place';
+
+export const rows = [
+  ['window', 'platform', 'straps', 'tram', 'berths', 'wrapped'],
+  ['hammocks', 'dock', 'meal', 'women', 'girl', 'suitcases'],
+  ['seller', 'bank', 'legs', 'railing', 'door', 'exit'],
+];
+
+// Project page compositions: [picture, left, top, width, speed], in % of the page width.
+export const scenes: [string, number, number, number, number][][] = [
+  [['platform', 4, 6, 54, 0.04], ['straps', 63, 2, 32, 0.11], ['tram', 30, 56, 58, 0.07]],
+  [['berths', 6, 4, 35, 0.11], ['wrapped', 45, 28, 51, 0.04]],
+  [['hammocks', 60, 4, 35, 0.04], ['dock', 5, 14, 32, 0.11], ['meal', 20, 66, 60, 0.07]],
+  [['women', 4, 4, 64, 0.04], ['girl', 38, 52, 58, 0.1]],
+  [['suitcases', 4, 4, 48, 0.1], ['seller', 33, 42, 63, 0.04], ['bank', 5, 90, 52, 0.09]],
+  [['legs', 40, 4, 57, 0.09], ['railing', 4, 28, 33, 0.04]],
+  [['door', 4, 4, 56, 0.04], ['exit', 32, 48, 64, 0.09]],
+];
+
+export const copy = {
+  en: {
+    label: 'Project 01 · since 2025',
+    text: 'Stations and carriages are made to be passed through. People sleep there, eat there, look at each other. An ongoing project on how a commute becomes a place.',
+    whole: 'The whole project', all: 'See all of it', readManifesto: 'Read the manifesto',
+    pictures: 'Pictures', manifesto: 'Manifesto',
+    archive: 'Archive', places: 'places', about: 'About', more: 'Read more', contact: 'Contact',
+    line: 'I travel for the stories that don’t make it to the feed.',
+  },
+  it: {
+    label: 'Progetto 01 · dal 2025',
+    text: 'Stazioni e carrozze sono fatte per essere attraversate. Le persone ci dormono, ci mangiano, si guardano. Un progetto in corso su come un tragitto diventa un luogo.',
+    whole: 'Tutto il progetto', all: 'Guarda tutto', readManifesto: 'Leggi il manifesto',
+    pictures: 'Foto', manifesto: 'Manifesto',
+    archive: 'Archivio', places: 'luoghi', about: 'Chi sono', more: 'Leggi tutto', contact: 'Contatti',
+    line: 'Viaggio per le storie che non arrivano al feed.',
+  },
+  es: {
+    label: 'Proyecto 01 · desde 2025',
+    text: 'Las estaciones y los vagones están hechos para pasar de largo. La gente duerme en ellos, come, se mira. Un proyecto en curso sobre cómo un trayecto se convierte en un lugar.',
+    whole: 'El proyecto completo', all: 'Verlo todo', readManifesto: 'Leer el manifiesto',
+    pictures: 'Fotos', manifesto: 'Manifiesto',
+    archive: 'Archivo', places: 'lugares', about: 'Sobre mí', more: 'Leer más', contact: 'Contacto',
+    line: 'Viajo por las historias que no llegan al feed.',
+  },
+};
+
+// Archive place names that change with the language.
+export const placeNames: Record<string, Partial<Record<L, string>>> = {
+  Japan: { it: 'Giappone', es: 'Japón' }, China: { it: 'Cina' }, Amazon: { it: 'Amazzonia', es: 'Amazonia' },
+  'New York': { es: 'Nueva York' }, Egypt: { it: 'Egitto', es: 'Egipto' }, Iceland: { it: 'Islanda', es: 'Islandia' },
+  'Asia Pacific': { it: 'Asia Pacifico', es: 'Asia Pacífico' }, Thailand: { it: 'Thailandia', es: 'Tailandia' },
+  Europe: { it: 'Europa', es: 'Europa' }, Ocean: { it: 'Oceano', es: 'Océano' }, Brazil: { it: 'Brasile', es: 'Brasil' },
+  Milano: { es: 'Milán' }, Athens: { it: 'Atene', es: 'Atenas' }, Cairo: { it: 'Il Cairo', es: 'El Cairo' },
+};

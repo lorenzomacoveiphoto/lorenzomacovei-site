@@ -1,0 +1,125 @@
+/* Homepage, project page and manifesto of Luogo Comune / Common Place. Plain black, Oswald only. */
+body.lc { --bg: #000; }
+html:has(body.lc), body.lc { background: #000; }
+body.lc #main { animation: none; }
+.lc-page { color: #f0ece4; font: 400 16px/1.75 'Oswald', system-ui, sans-serif; }
+.lc-page a { color: inherit; text-decoration: none; }
+.lc-page img { display: block; max-width: none; }
+.lc-lbl { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: #c56a45; }
+.lc-nw { white-space: nowrap; }
+.lc-page h1, .lc-page h2 { font-family: 'Oswald', sans-serif; font-weight: 700; text-transform: uppercase; }
+.lc-page h2 { font-size: clamp(28px, 4.4vw, 50px); line-height: 1.14; }
+.lc-go { display: block; text-align: center; padding: clamp(60px, 10vh, 110px) 24px; }
+.lc-go span { display: inline-block; text-transform: uppercase; font-size: 13px; font-weight: 600; letter-spacing: .18em; border: 1px solid rgba(246,241,230,.4); padding: 14px 28px; }
+
+/* header: clear over the opening, black once the name has docked into it */
+body.lc-open #top-nav, body.lc-open #top-nav.scrolled { background: transparent; border-bottom: 1px solid rgba(246,241,230,.16); transition: background .3s; }
+body.lc-open.lc-docked #top-nav, body.lc-open.lc-docked #top-nav.scrolled { background: rgba(0,0,0,.97); }
+body.lc-open #top-nav .top-nav-left { visibility: hidden; }
+
+/* the opening: the name, then a window opening from the centre */
+.lc-hero { position: relative; height: 100svh; min-height: 600px; overflow: hidden; }
+.lc-anchor { position: absolute; left: 0; right: 0; top: clamp(98px, 14vh, 170px); margin: 0 auto; width: min(84vw, 860px); aspect-ratio: 3709/379; display: block; }
+.lc-media { position: absolute; left: 0; right: 0; top: clamp(160px, 26vh, 270px); bottom: clamp(96px, 13vh, 140px); overflow: hidden; animation: lcOpen 1.3s cubic-bezier(.76,0,.24,1) 1.2s both; }
+.lc-page .lc-media img { width: auto; height: 120%; margin: -4% auto 0; max-width: 100%; object-fit: contain; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.lc-title { position: absolute; left: 0; right: 0; bottom: clamp(30px, 5vh, 56px); padding: 0 20px; text-align: center; animation: lcFade 1.1s ease 2.4s both; }
+.lc-page .lc-title h1 { font-size: clamp(24px, 3.6vw, 46px); line-height: 1.1; letter-spacing: .01em; }
+#lc-brand { position: fixed; top: 0; left: 0; z-index: 410; visibility: hidden; transform-origin: center; will-change: transform; }
+#lc-brand span { display: block; width: 100%; height: 100%; background: #f0ece4; -webkit-mask: url(/lorenzo-macovei.svg) center/contain no-repeat; mask: url(/lorenzo-macovei.svg) center/contain no-repeat; animation: lcName 2.4s ease .35s both; }
+body.lc-docked.site-menu-open #lc-brand { z-index: 1002; }
+@keyframes lcOpen { from { clip-path: inset(50% 50% 50% 50%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes lcFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lcName { 0% { opacity: 0; transform: translateY(34vh) scale(.52); } 22% { opacity: 1; transform: translateY(34vh) scale(.52); } 55% { opacity: 1; transform: translateY(34vh) scale(.52); animation-timing-function: cubic-bezier(.22,1,.36,1); } 100% { opacity: 1; transform: none; } }
+.lc-ethos { max-width: 920px; margin: 0 auto; text-align: center; padding: clamp(90px, 15vh, 170px) 24px clamp(70px, 11vh, 130px); }
+.lc-page .lc-ethos p { letter-spacing: .01em; font-size: clamp(17px, 1.7vw, 22px); line-height: 1.85; max-width: 640px; margin: 24px auto 0; text-wrap: balance; }
+.lc-ethos .lc-go { padding-bottom: 0; }
+
+/* three rows of small pictures passing */
+.lc-strip { --h: clamp(170px, calc((100svh - 130px) / 3), 240px); }
+.lc-rows { display: flex; flex-direction: column; gap: clamp(10px, 2svh, 22px); overflow: hidden; width: 100%; cursor: grab; touch-action: pan-y; user-select: none; }
+.lc-row { display: flex; gap: clamp(10px, 1.4vw, 22px); width: max-content; will-change: transform; }
+.lc-page .lc-rows img { flex: none; height: var(--h); width: auto; cursor: zoom-in; -webkit-user-drag: none; transition: opacity .25s; }
+@media (hover: hover) { .lc-rows:hover img { opacity: .6; } .lc-page .lc-rows img:hover, .lc-page .lc-rows img:focus { opacity: 1; } }
+@media (min-width: 761px) { .lc-strip { --h: clamp(190px, calc((100svh - 106px) / 3), 360px); } .lc-strip .lc-rows { gap: clamp(12px, 2svh, 20px); } }
+#lc-big { position: fixed; inset: 0; z-index: 900; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.97); cursor: zoom-out; }
+#lc-big.on { display: flex; }
+.lc-page #lc-big img { width: auto; height: auto; max-width: 92vw; max-height: 88svh; }
+
+/* "The whole project": four frames drifting around the words */
+.lc-float { position: relative; min-height: max(100svh, 62vw); display: flex; align-items: center; justify-content: center; overflow-x: clip; margin-top: clamp(60px, 10vh, 120px); }
+.lc-float-in { position: relative; z-index: 3; text-align: center; padding: 110px 24px; }
+.lc-page .lc-float-in h2 { font-size: clamp(44px, 8vw, 120px); line-height: 1.04; max-width: 6.4em; margin: 0 auto 30px; }
+.lc-float-in .lc-go { padding: 0; }
+.lc-fr { position: absolute; z-index: 1; border-radius: 6px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.4); will-change: transform; }
+.lc-page .lc-fr img { width: 100%; height: auto; }
+.lc-fr1 { left: 0; top: 5%; width: 27%; } .lc-fr2 { left: 7%; bottom: 3%; width: 17%; } .lc-fr3 { left: 73%; top: 2%; width: 19%; } .lc-fr4 { right: 0; bottom: 7%; width: 27%; }
+@media (max-width: 860px) { .lc-float-in { padding: 62vw 24px 70vw; } .lc-fr1 { top: 30px; width: 60%; } .lc-fr3 { left: auto; right: 0; top: 40px; width: 30%; } .lc-fr2 { left: 0; bottom: 40px; width: 34%; } .lc-fr4 { bottom: 24px; width: 56%; } }
+
+/* the archive as an index of places */
+.lc-arch { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,6fr); grid-template-areas: "head frame" "places frame"; grid-template-rows: 1fr auto; gap: 28px clamp(28px, 5vw, 72px); min-height: 100svh; align-content: center; padding: clamp(50px, 8vh, 90px) clamp(16px, 4vw, 40px); border-top: 1px solid rgba(246,241,230,.14); }
+.lc-arch-head { grid-area: head; align-self: end; }
+.lc-arch h2 { margin-top: 8px; }
+.lc-places { grid-area: places; display: flex; flex-wrap: wrap; gap: 4px 22px; align-content: start; min-height: 52svh; }
+.lc-places button { background: none; border: 0; padding: 3px 0; cursor: pointer; color: rgba(240,236,228,.46); font: 700 clamp(19px, 2.3vw, 30px)/1.25 'Oswald', sans-serif; text-transform: uppercase; transition: color .3s; }
+.lc-places button.on { color: #f0ece4; }
+.lc-places sup { font: 300 11px 'Oswald', sans-serif; margin-left: 4px; vertical-align: top; }
+.lc-shot { grid-area: frame; margin: 0; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.lc-page .lc-shot img { width: 100%; height: min(76svh, 760px); object-fit: contain; }
+.lc-shot figcaption { font-weight: 300; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; text-align: center; opacity: .6; margin-top: 14px; min-height: 1.4em; }
+@media (max-width: 760px) {
+  .lc-arch { grid-template-columns: minmax(0,1fr); grid-template-areas: "head" "frame" "places"; grid-template-rows: none; gap: 18px; min-height: 0; }
+  .lc-arch-head { text-align: center; }
+  .lc-page .lc-shot img { height: 46svh; }
+  .lc-places { justify-content: center; min-height: 0; gap: 2px 18px; }
+}
+
+/* about, on the homepage */
+.lc-me { max-width: 760px; margin: 0 auto; padding: clamp(70px, 12vh, 140px) 24px; display: grid; grid-template-columns: 200px 1fr; gap: 36px; align-items: center; border-top: 1px solid rgba(246,241,230,.14); }
+.lc-page .lc-me img { width: 100%; height: auto; }
+.lc-me p { margin: 10px 0 16px; }
+.lc-me a { display: inline-block; border-bottom: 1px solid rgba(246,241,230,.35); margin-right: 22px; font-size: 14px; }
+@media (max-width: 720px) { .lc-me { grid-template-columns: 1fr; text-align: center; } .lc-page .lc-me img { max-width: 220px; margin: 0 auto; } }
+
+/* project page: compositions, then contact */
+.lc-scene { position: relative; margin-top: clamp(40px, 8vw, 130px); }
+.lc-page .lc-scene img { position: absolute; left: var(--x); top: var(--y); width: min(var(--w), calc(86svh * var(--ar))); height: auto; cursor: zoom-in; will-change: transform, opacity; }
+.lc-contact { min-height: 100svh; display: grid; grid-template-columns: minmax(0,300px) minmax(0,520px); gap: clamp(30px, 9vw, 150px); justify-content: center; align-items: end; padding: 120px 24px 14vh; }
+.lc-page .lc-contact img { width: 100%; height: auto; align-self: center; }
+.lc-page .lc-contact h2 { font-size: clamp(30px, 4.4vw, 60px); line-height: 1.12; margin: 14px 0 34px; }
+.lc-page .lc-contact .lc-mail { font-weight: 300; font-size: clamp(16px, 2vw, 22px); letter-spacing: .14em; border-bottom: 1px solid rgba(246,241,230,.5); padding-bottom: 6px; }
+@media (max-width: 760px) {
+  .lc-scene { aspect-ratio: auto !important; display: flex; flex-direction: column; gap: 9vw; margin-top: 9vw; }
+  .lc-page .lc-scene img { position: static; flex: none; width: min(94%, calc((100svh - 110px) * var(--ar))); margin: 0 auto 0 0; }
+  .lc-page .lc-scene img:nth-child(even) { width: min(86%, calc((100svh - 110px) * var(--ar))); margin: 0 0 0 auto; }
+  .lc-page .lc-scene img:nth-child(3) { width: min(90%, calc((100svh - 110px) * var(--ar))); margin-left: 5%; }
+  .lc-contact { grid-template-columns: minmax(0,1fr); align-content: center; gap: 40px; }
+  .lc-page .lc-contact img { width: 62%; justify-self: end; }
+}
+
+/* manifesto */
+.lc-mopen { max-width: 1000px; margin: 0 auto; padding: clamp(150px, 24vh, 240px) 24px clamp(70px, 12vh, 130px); text-align: center; }
+.lc-page .lc-mopen h1 { font-size: clamp(38px, 7.4vw, 96px); line-height: 1.06; margin: 18px 0 34px; }
+.lc-page .lc-lead { font-size: clamp(18px, 2vw, 24px); line-height: 1.8; max-width: 640px; margin: 0 auto; text-wrap: balance; }
+.lc-part { width: min(580px, 100% - 48px); margin: clamp(70px, 12vh, 130px) auto; }
+.lc-part.a { margin-left: max(24px, 9vw); }
+.lc-part.b { margin-right: max(24px, 9vw); }
+.lc-page .lc-part h2 { font-size: clamp(28px, 3.6vw, 46px); line-height: 1.12; margin-bottom: 22px; }
+.lc-page .lc-part p { font-size: clamp(16px, 1.35vw, 18px); line-height: 1.9; }
+.lc-page .lc-part p + p { margin-top: 20px; }
+.lc-fig { margin: clamp(40px, 8vh, 90px) 0; will-change: transform; }
+.lc-page .lc-fig img { width: 100%; height: auto; }
+.lc-f1 { width: min(960px, 82%); margin-left: auto; }
+.lc-f2 { width: min(900px, 74%); margin-left: 6%; }
+.lc-f3 { width: min(520px, 62%, 57svh); margin-left: auto; margin-right: 12%; }
+.lc-f4 { width: min(1100px, 88%); margin-left: auto; margin-right: auto; }
+.lc-part ol { list-style: none; counter-reset: r; }
+.lc-part li { counter-increment: r; display: grid; grid-template-columns: 52px 1fr; font-size: clamp(16px, 1.35vw, 18px); line-height: 1.8; padding: 18px 0; }
+.lc-part li::before { content: "0" counter(r); font-weight: 300; font-size: 22px; color: #a9502e; }
+.lc-end { padding-top: 0; padding-bottom: clamp(90px, 15vh, 160px); }
+@media (max-width: 760px) { .lc-part.a, .lc-part.b { margin-left: auto; margin-right: auto; } .lc-f1, .lc-f2, .lc-f4 { width: 94%; } .lc-f2 { margin-left: 0; } .lc-f3 { width: min(80%, 57svh); margin-right: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-media, .lc-title, #lc-brand span { animation: none; }
+  .lc-fr, .lc-fig { transform: none !important; }
+  .lc-row { flex-wrap: wrap; width: auto; justify-content: center; transform: none !important; }
+}

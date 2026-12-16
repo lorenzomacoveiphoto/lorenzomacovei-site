@@ -1,0 +1,122 @@
+---
+// Opening of a guide article: colour field with a big title, a wide photo that
+// steps out of it onto the paper, then date, reading time, standfirst and facts.
+interface Props {
+  lang: 'en' | 'it' | 'es';
+  guide: 'raja-ampat' | 'w-trek' | 'guaviare' | 'choco';
+  back: string;
+  kicker: string;
+  title: string;
+  sub: string;
+  facts: { n: string; l: string }[];
+  updated: string;      // ISO date
+  body: string;         // article html, only used to estimate reading time
+  image?: string;
+  video?: string;
+  alt?: string;
+}
+const { lang, guide, back, kicker, title, sub, facts, updated, body, image, video, alt = '' } = Astro.props;
+
+// one colour per guide: [field, type on the field]
+const [tone, on] = {
+  'raja-ampat': ['#17403c', '#f6f1e6'],
+  'w-trek': ['#a9502e', '#f6f1e6'],
+  guaviare: ['#d2a26e', '#1d1a15'],
+  choco: ['#243a4a', '#f6f1e6'],
+}[guide];
+
+const s = {
+  en: { updated: 'Updated', time: 'Reading time', min: 'minutes' },
+  it: { updated: 'Aggiornata', time: 'Lettura', min: 'minuti' },
+  es: { updated: 'Actualizada', time: 'Lectura', min: 'minutos' },
+}[lang];
+const date = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(updated));
+const minutes = Math.max(1, Math.round(body.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length / 220));
+---
+<header class:list={['gop', { 'gop--bare': !image && !video }]} style={`--tone:${tone};--on:${on}`} data-tone={tone} data-on={on}>
+  <div class="gop-head">
+    <a class="gop-back" href={`/${lang}/guides`}>{back.replace('←', '').trim()}</a>
+    <h1>{title}</h1>
+    <p class="gop-kicker">{kicker}</p>
+  </div>
+  {(image || video) && (
+    <div class="gop-media">
+      {video
+        ? <video src={video} autoplay muted loop playsinline></video>
+        : <img src={image} alt={alt} fetchpriority="high" />}
+    </div>
+  )}
+  <dl class="gop-meta">
+    <div><dt>{s.updated}</dt><dd>{date}</dd></div>
+    <div><dt>{s.time}</dt><dd>{minutes} {s.min}</dd></div>
+  </dl>
+</header>
+
+<div class="wrap gop-intro">
+  <p class="gop-stand" set:html={sub.replace(/(\d)\s+€/g, '$1&nbsp;€')} />
+  <div class="facts">
+    {facts.map((f) => (
+      <div class="fact"><div class="n" set:html={f.n} /><div class="l" set:html={f.l} /></div>
+    ))}
+  </div>
+</div>
+
+<script is:inline>
+  // The guide's colour fills the first screen, header included, and fades to the
+  // paper as the opening scrolls away.
+  (function () {
+    var top = document.querySelector('.gop');
+    if (!top) return;
+    var root = document.documentElement;
+    var rgb = function (h) { return [1, 3, 5].map(function (i) { return parseInt(h.slice(i, i + 2), 16); }); };
+    var tone = rgb(top.dataset.tone), paper = rgb('#f6f1e6');
+    function paint() {
+      var vh = window.innerHeight;
+      var g = Math.max(0, Math.min(1, (top.getBoundingClientRect().bottom - vh * 0.22) / (vh * 0.56)));
+      g = g * g * (3 - 2 * g);
+      var c = paper.map(function (p, i) { return Math.round(p + (tone[i] - p) * g); });
+      var dark = 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2] < 140;
+      root.style.setProperty('--guide-bg', 'rgb(' + c.join(',') + ')');
+      root.style.setProperty('--guide-fg', dark ? '#f6f1e6' : '#1d1a15');
+      root.style.setProperty('--guide-line', 'rgba(29,26,21,' + (0.14 * (1 - g)).toFixed(3) + ')');
+      root.classList.toggle('gdark', dark);
+    }
+    root.classList.add('gwash');
+    paint();
+    window.addEventListener('scroll', paint, { passive: true });
+    window.addEventListener('resize', paint);
+    window.addEventListener('load', paint);
+  })();
+</script>
+
+<style is:global>
+  #journal-post-wtrek .gop { padding-top: 66px; background: var(--tone); color: var(--guide-fg, var(--on)); }
+  html.gwash #journal-post-wtrek .gop { background: transparent; }
+  #journal-post-wtrek .gop-head { text-align: center; padding: clamp(44px,8vh,84px) 24px clamp(38px,6vh,64px); }
+  #journal-post-wtrek .gop-back { font-family: 'Oswald',system-ui,sans-serif; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: inherit; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+  #journal-post-wtrek .gop h1 { font-family: 'Oswald',system-ui,sans-serif; font-weight: 700; text-transform: uppercase; font-size: clamp(38px,6.6vw,96px); line-height: 1.08; letter-spacing: 0.004em; max-width: 13.5em; margin: 26px auto 24px; text-wrap: balance; color: inherit; }
+  #journal-post-wtrek .gop-kicker { font-family: 'Oswald',system-ui,sans-serif; font-weight: 300; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; margin: 0; }
+  #journal-post-wtrek .gop-media { padding: 0 clamp(14px,3vw,40px); }
+  #journal-post-wtrek .gop-media img,
+  #journal-post-wtrek .gop-media video { display: block; width: 100%; height: clamp(260px,76vh,780px); object-fit: cover; border-radius: 6px; }
+  #journal-post-wtrek .gop--bare { min-height: 100svh; }
+
+  #journal-post-wtrek .gop-meta { display: flex; gap: 34px; margin: 0; padding: 20px clamp(14px,3vw,40px) clamp(20px,4vh,40px); }
+  #journal-post-wtrek .gop-meta dt { font-family: 'Oswald',system-ui,sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.72; }
+  #journal-post-wtrek .gop-meta dd { font-family: 'Oswald',system-ui,sans-serif; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; margin: 2px 0 0; }
+
+  /* text already on screen while the colour is still strong stays readable */
+  html.gdark #journal-post-wtrek .gop-intro,
+  html.gdark #journal-post-wtrek .toc {
+    color: #f6f1e6; --paper: #f6f1e6; --muted: rgba(246,241,230,0.72); --accent: #f6f1e6;
+    --line: rgba(246,241,230,0.26); --line-soft: rgba(246,241,230,0.18);
+  }
+  html.gdark #journal-post-wtrek .toc a .txt { color: #f6f1e6; }
+
+  #journal-post-wtrek .gop-intro { max-width: 920px; text-align: center; padding-top: clamp(56px,10vh,110px); }
+  #journal-post-wtrek .gop-intro .gop-stand { font-family: 'Oswald',system-ui,sans-serif; font-weight: 300; text-transform: uppercase; font-size: clamp(24px,3.4vw,42px); line-height: 1.34; letter-spacing: 0.006em; margin: 0 auto clamp(48px,8vh,80px); text-wrap: balance; }
+  @media (max-width: 600px) {
+    #journal-post-wtrek .gop-media img,
+    #journal-post-wtrek .gop-media video { height: 62vh; }
+  }
+</style>

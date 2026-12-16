@@ -1,0 +1,74 @@
+---
+// Name · Email · Your message, sent over EmailJS to travel@lorenzomacovei.com.
+// The recipient is set in template_travel in the EmailJS dashboard, not here.
+import { tripCopy, type TripLang } from '../data/trip-copy';
+
+const { lang } = Astro.props as { lang: TripLang };
+const c = tripCopy[lang] ?? tripCopy.en;
+---
+<form class="trip-form" id="plan" onsubmit="return window.submitTripForm(event)">
+  <input class="trip-half" name="name" type="text" required autocomplete="name" placeholder={c.name} aria-label={c.name} />
+  <input class="trip-half" name="email" type="email" required autocomplete="email" placeholder={c.email} aria-label={c.email} />
+  <textarea name="message" rows="2" required placeholder={c.message} aria-label={c.message}></textarea>
+  <button type="submit" data-sending={c.sending} data-sent={c.sent} data-err={c.err}><span>{c.send}</span> <span aria-hidden="true">↗</span></button>
+  <p class="trip-success" role="status">{c.success}</p>
+</form>
+
+<script is:inline src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script is:inline>
+  (function () {
+    try { if (window.emailjs) emailjs.init('GSxU9XygDuEyTovjf'); } catch (e) {}
+    window.submitTripForm = function (e) {
+      e.preventDefault();
+      var form = e.target;
+      var btn = form.querySelector('button[type=submit]');
+      var label = btn.querySelector('span');
+      var orig = label.textContent;
+      var fail = function () {
+        label.textContent = orig; btn.disabled = false;
+        alert(btn.getAttribute('data-err'));
+      };
+      var name = form.elements.namedItem('name').value;
+      var email = form.elements.namedItem('email').value;
+      label.textContent = btn.getAttribute('data-sending');
+      btn.disabled = true;
+      if (!window.emailjs) { fail(); return false; }
+      emailjs.send('service_travel', 'template_travel', {
+        name: name,
+        email: email,
+        message: form.elements.namedItem('message').value,
+        time: new Date().toISOString(),
+      }).then(function () {
+        form.querySelector('.trip-success').style.display = 'block';
+        label.textContent = btn.getAttribute('data-sent');
+        form.reset();
+      }).catch(fail);
+      return false;
+    };
+  })();
+</script>
+
+<style>
+  .trip-form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; width: 100%; text-align: left; scroll-margin-top: 100px; }
+  .trip-form input, .trip-form textarea {
+    grid-column: 1 / -1; width: 100%; min-width: 0; resize: vertical;
+    font-family: var(--display); font-size: 18px; font-weight: 300; color: #f6f1e6;
+    background: transparent; border: 0; border-bottom: 1px solid rgba(246,241,230,0.42); border-radius: 0; padding: 10px 0;
+  }
+  .trip-form .trip-half { grid-column: auto; }
+  .trip-form input::placeholder, .trip-form textarea::placeholder { color: rgba(246,241,230,0.66); }
+  .trip-form input:focus, .trip-form textarea:focus { outline: none; border-bottom-color: #eaa47e; }
+  .trip-form button {
+    grid-column: 1 / -1; justify-self: center; margin-top: 14px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--display); font-size: 15px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #17403c; background: #f6f1e6; border: 0; border-radius: 999px; padding: 16px 44px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .trip-form button:hover { background: #eaa47e; transform: translateY(-2px); }
+  .trip-form button:disabled { opacity: 0.7; cursor: default; transform: none; }
+  .trip-success { display: none; grid-column: 1 / -1; margin: 0; text-align: center; font-family: var(--display); font-size: 18px; color: #eaa47e; }
+  @media (max-width: 520px) {
+    .trip-form .trip-half { grid-column: 1 / -1; }
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+// Header of a guide article: the same cream bar as the Guides home
+// (MENU · hand-drawn wordmark · MAP).
+import GuidesControls from './GuidesControls.astro';
+
+const { lang, langPaths } = Astro.props as { lang: 'en' | 'it' | 'es'; langPaths: Record<string, string> };
+---
+<GuidesControls lang={lang} langPaths={langPaths} />
+
+<style is:global>
+  :root { color-scheme: light; }
+  html, body { background: var(--guide-bg, #f6f1e6) !important; }
+  #journal-post-wtrek { background: var(--guide-bg, #f6f1e6); }
+  #top-nav .top-nav-links,
+  #top-nav #hamburger,
+  #top-nav #lang-switcher { display: none !important; }
+  #top-nav, #top-nav.scrolled {
+    justify-content: center !important;
+    height: 66px; box-sizing: border-box; padding-top: 0 !important; padding-bottom: 0 !important;
+    background: var(--guide-bg, #f6f1e6) !important;
+    transition: none !important;
+    backdrop-filter: none !important;
+    border-bottom: 1px solid var(--guide-line, rgba(29,26,21,0.14)) !important;
+    transform: none !important; opacity: 1 !important;
+  }
+  #top-nav .top-nav-left { align-items: center; }
+  #top-nav .top-logo--text {
+    width: min(230px, 44vw); height: 22px; font-size: 0; opacity: 1 !important;
+    background: var(--guide-fg, #1d1a15);
+    -webkit-mask: url(/borderless-guides.svg) center / contain no-repeat;
+            mask: url(/borderless-guides.svg) center / contain no-repeat;
+  }
+  /* ink buttons on the cream bar (the open menu turns them cream again) */
+  body #bgx-menubtn, body #bgx-maplink { color: var(--guide-fg, #1d1a15) !important; }
+  body.bgx-menu-open #top-nav .top-logo--text { background: #f6f1e6; }
+  body.bgx-map-open #bgx-menubtn, body.bgx-map-open #bgx-maplink { color: #1d1a15 !important; }
+  body.bgx-map-open #top-nav .top-logo--text { background: #1d1a15; }
+</style>
+
+<script is:inline>
+  try { sessionStorage.setItem('bgxSeenGuides', '1'); } catch (e) {}
+</script>
