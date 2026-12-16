@@ -55,19 +55,14 @@ const planLabel = { en: 'Plan a trip', it: 'Organizza un viaggio', es: 'Planific
             </a>
           </nav>
           <div class="bgx-menu-foot">
-            <div class="bgx-menu-col">
-              <span class="bgx-menu-h">Social</span>
-              <a class="bgx-menu-flink" href="https://www.instagram.com/lorenzomacovei.photo/" target="_blank" rel="noopener">Instagram</a>
-            </div>
-            <div class="bgx-menu-col">
-              <span class="bgx-menu-h">Language</span>
-              <div class="bgx-menu-lang">
-                <a href={langPaths?.en ?? `/en/${section}`} class={lang === 'en' ? 'on' : ''}>EN</a>
-                <a href={langPaths?.it ?? `/it/${section}`} class={lang === 'it' ? 'on' : ''}>IT</a>
-                <a href={langPaths?.es ?? `/es/${section}`} class={lang === 'es' ? 'on' : ''}>ES</a>
-              </div>
-            </div>
-          </div>
+        <a href="mailto:hello@lorenzomacovei.com">Mail</a>
+        <a href="https://www.instagram.com/lorenzomacovei.photo/" target="_blank" rel="noopener">Instagram</a>
+        <span class="bgx-menu-lang">
+          <a href={langPaths?.en ?? `/en/${section}`} class={lang === 'en' ? 'on' : ''}>EN</a>
+          <a href={langPaths?.it ?? `/it/${section}`} class={lang === 'it' ? 'on' : ''}>IT</a>
+          <a href={langPaths?.es ?? `/es/${section}`} class={lang === 'es' ? 'on' : ''}>ES</a>
+        </span>
+      </div>
         </div>
         <div class="bgx-menu-preview" aria-hidden="true">
           <img id="bgx-menu-img" alt="" src="https://res.cloudinary.com/dligvuje7/image/upload/c_fill,w_2400,q_auto,f_auto/v1780872218/IMG_6343_ff4jyl.jpg" />
@@ -158,66 +153,46 @@ const planLabel = { en: 'Plan a trip', it: 'Organizza un viaggio', es: 'Planific
   body.bgx-menu-open #top-nav { z-index: 1001; background: #141210 !important; backdrop-filter: none !important; border-bottom: 1px solid rgba(246,241,230,0.16) !important; }
   body.bgx-menu-open #bgx-menubtn, body.bgx-menu-open #bgx-brand { z-index: 1002; }
 
+  /* the menu as on the Luogo Comune test pages */
   .bgx-menu-grid { height: 100%; display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
-  .bgx-menu-left {
-    display: flex; flex-direction: column; position: relative; min-height: 0;
-    padding: calc(var(--navh, 76px) + clamp(8px, 2vh, 26px)) clamp(26px, 5vw, 78px) clamp(24px, 4vh, 46px);
-  }
-  #bgx-menu-close {
-    align-self: flex-start; background: none; border: 0; cursor: pointer; padding: 0;
-    display: inline-flex; align-items: center; gap: 8px;
-    font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.16em;
-    text-transform: uppercase; color: rgba(246,241,230,0.6);
-  }
-  #bgx-menu-close:hover { color: #fbf9f4; }
-
-  .bgx-menu-list { display: flex; flex-direction: column; justify-content: center; flex: 1; min-height: 0; margin: clamp(10px, 3vh, 30px) 0; }
-  .bgx-menu-item {
-    display: flex; align-items: center; text-decoration: none; color: rgba(246,241,230,0.5);
-    padding: clamp(10px, 2.1vh, 26px) 0; border-top: 1px solid rgba(246,241,230,0.16);
-    opacity: 0; transform: translateY(14px); transition: color 0.25s, transform 0.25s;
-  }
+  .bgx-menu-left { display: flex; flex-direction: column; position: relative; min-height: 0; overflow: auto; padding: calc(var(--navh, 76px) + clamp(18px, 4vh, 46px)) clamp(26px, 5vw, 74px) clamp(26px, 5vh, 56px); }
+  .bgx-menu-list { margin: auto 0; padding: 14px 0; }
+  .bgx-menu-item { display: block; text-decoration: none; color: rgba(246,241,230,0.82); padding: clamp(12px, 2vh, 20px) 0; border-top: 1px solid rgba(246,241,230,0.16); opacity: 0; transform: translateY(14px); }
   .bgx-menu-item:last-child { border-bottom: 1px solid rgba(246,241,230,0.16); }
-  .bgx-menu-no { display: none; }
-  .bgx-menu-item:hover, .bgx-menu-item.is-active { color: #fbf9f4; }
+  .bgx-menu-item:hover, .bgx-menu-item.is-active { color: #fff; }
   body.bgx-menu-open .bgx-menu-item { opacity: 1; transform: none; transition: color 0.25s, opacity 0.5s ease, transform 0.5s cubic-bezier(0.22,1,0.36,1); }
-  body.bgx-menu-open .bgx-menu-item:nth-child(1) { transition-delay: 0.08s, 0.08s; }
-  body.bgx-menu-open .bgx-menu-item:nth-child(2) { transition-delay: 0.14s, 0.14s; }
-  body.bgx-menu-open .bgx-menu-item:nth-child(3) { transition-delay: 0.20s, 0.20s; }
-  body.bgx-menu-open .bgx-menu-item:nth-child(4) { transition-delay: 0.26s, 0.26s; }
-  body.bgx-menu-open .bgx-menu-item:nth-child(5) { transition-delay: 0.32s, 0.32s; }
-  body.bgx-menu-open .bgx-menu-item:nth-child(6) { transition-delay: 0.38s, 0.38s; }
-  .bgx-menu-lbl { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(30px, 4vw, 64px); line-height: 1.0; letter-spacing: 0.005em; }
-
-  .bgx-menu-foot { display: flex; gap: clamp(30px, 6vw, 90px); }
-  .bgx-menu-col { display: flex; flex-direction: column; gap: 10px; }
-  .bgx-menu-h { font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
-  .bgx-menu-flink { font-family: var(--display); font-size: 15px; text-transform: uppercase; letter-spacing: 0.04em; color: rgba(246,241,230,0.85); text-decoration: none; }
-  .bgx-menu-flink:hover { color: #fff; }
-  .bgx-menu-lang { display: flex; gap: 14px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; }
-  .bgx-menu-lang a { color: rgba(246,241,230,0.5); text-decoration: none; }
-  .bgx-menu-lang a.on, .bgx-menu-lang a:hover { color: #fbf9f4; }
-
-  .bgx-menu-name { display: block; width: fit-content; height: 19px; aspect-ratio: 3709 / 379; flex: none; background: #f6f1e6; -webkit-mask: url(/lorenzo-macovei.svg) center/contain no-repeat; mask: url(/lorenzo-macovei.svg) center/contain no-repeat; }
-  .bgx-menu-item.bgx-menu-project { display: flex; flex-direction: column; align-items: flex-start; }
+  body.bgx-menu-open .bgx-menu-item:nth-child(2) { transition-delay: 0.06s; }
+  body.bgx-menu-open .bgx-menu-item:nth-child(3) { transition-delay: 0.12s; }
+  body.bgx-menu-open .bgx-menu-item:nth-child(4) { transition-delay: 0.18s; }
+  body.bgx-menu-open .bgx-menu-item:nth-child(5) { transition-delay: 0.24s; }
+  body.bgx-menu-open .bgx-menu-item:nth-child(6) { transition-delay: 0.30s; }
+  .bgx-menu-lbl { font-family: var(--display, 'Oswald', sans-serif); font-weight: 700; text-transform: uppercase; font-size: clamp(30px, 4vw, 62px); line-height: 1.02; }
   .bgx-menu-project a { color: inherit; text-decoration: none; }
-  .bgx-menu-project a.bgx-menu-lbl { display: block; line-height: 1.02; }
+  .bgx-menu-project a.bgx-menu-lbl { display: block; }
   .bgx-menu-sub { display: flex; gap: 28px; margin-top: 14px; }
-  .bgx-menu-sub a { font-family: var(--display); font-weight: 300; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; border-bottom: 1px solid rgba(246,241,230,0.35); padding-bottom: 4px; }
-  #bgx-menu-img.whole { object-fit: contain; top: 66px; height: calc(100% - 66px); transform: none; }
+  .bgx-menu-sub a { font-family: var(--display, 'Oswald', sans-serif); font-weight: 300; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; border-bottom: 1px solid rgba(246,241,230,0.35); padding-bottom: 4px; }
+  .bgx-menu-sub a:hover { color: #fff; }
+  .bgx-menu-foot { display: flex; flex-wrap: wrap; gap: 14px 34px; align-items: center; font: 300 13px var(--display, 'Oswald', sans-serif); letter-spacing: 0.12em; text-transform: uppercase; padding-top: 18px; }
+  .bgx-menu-foot a { color: rgba(246,241,230,0.82); text-decoration: none; }
+  .bgx-menu-foot a:hover { color: #fff; }
+  .bgx-menu-lang { display: flex; gap: 14px; }
+  .bgx-menu-lang a { opacity: 0.45; }
+  .bgx-menu-lang a.on, .bgx-menu-lang a:hover { opacity: 1; }
+  .bgx-menu-preview { position: relative; overflow: hidden; background: #000; }
+  #bgx-menu-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.35s; }
+  #bgx-menu-img.whole { object-fit: contain; top: 66px; height: calc(100% - 66px); }
+  @media (max-width: 700px) {
+    .bgx-menu-grid { grid-template-columns: 1fr; }
+    .bgx-menu-preview { display: none; }
+    .bgx-menu-lbl { font-size: clamp(30px, 9vw, 48px); }
+  }
   @media (max-height: 760px) {
     .bgx-menu-item { padding: 6px 0; }
     .bgx-menu-lbl { font-size: min(4.6vh, 44px); }
     .bgx-menu-sub { margin-top: 6px; }
   }
-  .bgx-menu-preview { position: relative; overflow: hidden; background: #0e0c0a; }
-  #bgx-menu-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.92; transition: opacity 0.35s ease, transform 6s ease; transform: scale(1.04); }
+  .bgx-menu-name { display: block; width: fit-content; height: 19px; aspect-ratio: 3709 / 379; flex: none; background: #f6f1e6; -webkit-mask: url(/lorenzo-macovei.svg) center/contain no-repeat; mask: url(/lorenzo-macovei.svg) center/contain no-repeat; }
 
-  @media (max-width: 860px) {
-    .bgx-menu-grid { grid-template-columns: 1fr; }
-    .bgx-menu-preview { display: none; }
-    .bgx-menu-lbl { font-size: clamp(30px, 8vw, 48px); }
-  }
 
   .bgx-rulehead { display: flex; align-items: center; gap: clamp(16px, 3vw, 40px); margin-bottom: clamp(44px, 7vh, 80px); }
   .bgx-rule { flex: 1; height: 1px; background: var(--gline); }
