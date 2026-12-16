@@ -48,14 +48,13 @@ const cover = sized(sheet.find((i) => i.type === 'image')!.src, 1400);
 
     <div class="ar-sheet">
       {sheet.map((i) => (
-        <button type="button" class="ar-cell" style={`--ar:${(i.w / i.h).toFixed(4)}`}
-          data-theme={`theme-${i.category}`} data-type={i.type} data-full={i.type === 'video' ? i.src : sized(i.src, 2000)}
+        <button type="button" class="ar-cell" data-theme={`theme-${i.category}`} data-type={i.type} data-full={i.type === 'video' ? i.src : sized(i.src, 2000)}
           data-no={pad(i.no)} data-name={i.name} data-where={placeName(i.location)} data-series={i.series}
           aria-label={`${pad(i.no)}, ${i.name}`}>
-          <span class="ar-ph" style={`background-color:${i.color ?? '#111'}`}>
+          <span class="ar-ph">
             {i.type === 'video'
               ? <video src={i.src} muted loop playsinline autoplay preload="metadata"></video>
-              : <img src={sized(i.src, 500)} alt={i.name} loading="lazy" />}
+              : <img src={sized(i.src, 700)} alt={i.name} loading="lazy" />}
           </span>
           <span class="ar-no">{pad(i.no)}</span>
         </button>

@@ -1,4 +1,4 @@
-/* The Archive: a tight, numbered sheet. Nothing is cut. */
+/* The Archive: a numbered contact sheet. Nothing is cut. */
 .lc-sheet-page { padding: calc(66px + clamp(34px, 7vh, 80px)) clamp(12px, 3vw, 36px) 90px; }
 .ar-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
 .lc-page .ar-head h1 { font-size: clamp(34px, 6vw, 72px); line-height: 1.05; }
@@ -7,13 +7,13 @@
 .ar-filters button:hover { color: #f0ece4; }
 .ar-filters button.on { color: #c56a45; }
 
-/* each picture's width follows its shape, so every row has one height */
-.ar-sheet { --h: 150px; display: flex; flex-wrap: wrap; gap: 14px 8px; }
-.ar-sheet::after { content: ''; flex-grow: 1000000; }
-.ar-cell { flex: var(--ar) 1 calc(var(--ar) * var(--h)); min-width: 0; display: flex; flex-direction: column; gap: 5px; background: none; border: 0; padding: 0; text-align: left; cursor: zoom-in; }
+/* every picture gets the same square space, so tall and wide ones show equally large */
+.ar-sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 34px 18px; }
+.ar-cell { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; background: none; border: 0; padding: 0; cursor: zoom-in; }
 .ar-cell[hidden] { display: none; }
-.ar-ph { display: block; width: 100%; aspect-ratio: var(--ar); overflow: hidden; }
-.lc-page .ar-ph img, .ar-ph video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ar-ph { display: block; width: 100%; aspect-ratio: 1; position: relative; }
+.lc-page .ar-ph img, .ar-ph video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+
 .ar-no { font: 300 10px 'Oswald', sans-serif; letter-spacing: .18em; color: rgba(240,236,228,.45); }
 .ar-cell:hover .ar-no, .ar-cell:focus-visible .ar-no { color: #c56a45; }
 
@@ -33,7 +33,7 @@
 .ar-next { right: 4px; top: 50%; transform: translateY(-50%); }
 
 @media (max-width: 760px) {
-  .ar-sheet { --h: 92px; gap: 10px 4px; }
+  .ar-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 10px; }
   .lc-page #ar-view img, #ar-view video { max-width: 96vw; max-height: 74svh; }
   .ar-prev, .ar-next { top: auto !important; bottom: 14px; transform: none !important; }
   .ar-prev { left: 18px; } .ar-next { right: 18px; }
