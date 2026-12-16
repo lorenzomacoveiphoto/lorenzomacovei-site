@@ -57,8 +57,7 @@ body.lc-open #top-nav .top-nav-left { visibility: hidden; }
 /* the archive as an index of places */
 .lc-arch { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,6fr); grid-template-areas: "head frame" "places frame"; grid-template-rows: 1fr auto; gap: 28px clamp(28px, 5vw, 72px); min-height: 100svh; align-content: center; padding: clamp(50px, 8vh, 90px) clamp(16px, 4vw, 40px); border-top: 1px solid rgba(246,241,230,.14); }
 .lc-arch-head { grid-area: head; align-self: end; }
-.lc-page .lc-arch-head h1, .lc-page .lc-arch-head h2 { margin-top: 8px; font-size: clamp(28px, 4.4vw, 50px); line-height: 1.14; }
-.lc-archive-page .lc-arch { border-top: 0; padding-top: calc(66px + clamp(20px, 4vh, 50px)); }
+.lc-arch h2 { margin-top: 8px; }
 .lc-places { grid-area: places; display: flex; flex-wrap: wrap; gap: 4px 22px; align-content: start; min-height: 52svh; }
 .lc-places button { background: none; border: 0; padding: 3px 0; cursor: pointer; color: rgba(240,236,228,.46); font: 700 clamp(19px, 2.3vw, 30px)/1.25 'Oswald', sans-serif; text-transform: uppercase; transition: color .3s; }
 .lc-places button.on { color: #f0ece4; }

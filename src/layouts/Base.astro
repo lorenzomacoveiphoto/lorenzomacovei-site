@@ -33,7 +33,7 @@ const isPortfolio = page === 'portfolio';
 // The site-wide Wild Sam MENU replaces the inline nav on the inner pages.
 // Guides has its own copy of the menu.
 // Homepage, project page and manifesto are the Luogo Comune pages (black, styles/project.css).
-const isProject = page === 'home' || page === 'project' || page === 'manifesto' || page === 'archive';
+const isProject = page === 'home' || page === 'project' || page === 'manifesto';
 const hasOpening = page === 'home' || page === 'project';
 const useSiteMenu = isProject || page === 'journal' || page === 'about';
 const smLangPaths = { en: switchHref('en'), it: switchHref('it'), es: switchHref('es') };

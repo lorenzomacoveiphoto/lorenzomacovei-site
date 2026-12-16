@@ -2,7 +2,7 @@
 // The archive as an index of places: every place by name, one picture at a time.
 import portfolio from '../data/portfolio.json';
 import { copy, placeNames, type L } from '../data/luogo-comune';
-const { lang, heading: Heading = 'h2' } = Astro.props as { lang: L; heading?: 'h1' | 'h2' };
+const { lang } = Astro.props as { lang: L };
 const c = copy[lang];
 const byPlace = new Map<string, [string, string][]>();
 for (const i of (portfolio as { items: { type: string; location: string; src: string; name: string }[] }).items) {
@@ -18,7 +18,7 @@ const [firstPlace, firstList] = places[0];
 <section class="lc-arch">
   <div class="lc-arch-head">
     <div class="lc-lbl">{places.length} {c.places}</div>
-    <Heading>{c.archive}</Heading>
+    <h2>{c.archive}</h2>
   </div>
   <div class="lc-places">
     {places.map(([p, list]) => <button type="button">{p}<sup>{list.length}</sup></button>)}
