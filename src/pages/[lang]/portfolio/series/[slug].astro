@@ -44,6 +44,8 @@ const ogImg = ogImage(serie.items[0]?.src ?? '');
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <style is:inline>html,body{background:#0a0a0a}</style>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <title>{serie.title} — Lorenzo Macovei</title>
   <meta name="description" content={`${serie.title} — ${serie.place}. ${intro}`} />
@@ -63,7 +65,7 @@ const ogImg = ogImage(serie.items[0]?.src ?? '');
   :root{
     --bg:#0a0a0a;--bg2:#161616;--text:#e8e4dc;--muted:rgba(232,228,220,0.46);
     --faint:rgba(232,228,220,0.3);--line:rgba(232,228,220,0.13);--accent:rgba(232,228,220,0.5);
-    --display:Arial,Helvetica,sans-serif;--body:Arial,Helvetica,sans-serif;
+    --display:'Oswald',system-ui,sans-serif;--body:'Oswald',system-ui,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;overflow-x:clip}
@@ -117,7 +119,7 @@ const ogImg = ogImage(serie.items[0]?.src ?? '');
   .back:hover{color:var(--text)}
   .s-head{padding:6vh 0 8vh;border-bottom:1px solid var(--line)}
   .s-head .kicker{font-family:var(--display);font-size:11px;letter-spacing:0.32em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
-  .s-head h1{font-family:var(--display);font-weight:500;font-size:clamp(46px,8.5vw,112px);line-height:.88;letter-spacing:-0.075em}
+  .s-head h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(40px,7.5vw,96px);line-height:1.04;letter-spacing:.005em}
   .s-head .intro{margin-top:26px;max-width:440px;font-family:var(--body);font-size:14px;line-height:1.75;color:var(--muted)}
 
   /* sequenza coerente: larghezza FISSA per orientamento, alternanza FISSA sx/dx, gap FISSO */
