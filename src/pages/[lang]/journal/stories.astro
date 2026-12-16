@@ -93,7 +93,7 @@ const c = C[(lang as L)] ?? C.en;
   }
 
   /* 1 · HERO — full-bleed photo; the name grows then rises over it */
-  .nx-hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: var(--bg); }
+  .nx-hero { --spill: clamp(70px, 14vh, 140px); position: relative; height: calc(100dvh + var(--spill)); min-height: calc(560px + var(--spill)); overflow: hidden; background: var(--bg); }
   .nx-hero-media { position: absolute; inset: 0; }
   .nx-hero-media > img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; display: block; }
 
@@ -104,14 +104,14 @@ const c = C[(lang as L)] ?? C.en;
   .nx-hero-scrim, .nx-hero-foot { animation: nxFade 1s ease 0.15s both; }
 
   .nx-hero-scrim { position: absolute; inset: 0; z-index: 2; background: linear-gradient(to bottom, rgba(10,10,10,0.42) 0%, rgba(10,10,10,0.32) 42%, rgba(10,10,10,0.3) 60%, rgba(10,10,10,0.6) 100%); }
-  .nx-hero-lockup { position: absolute; z-index: 3; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 5vw; }
+  .nx-hero-lockup { position: absolute; z-index: 3; inset: 0 0 var(--spill) 0; display: flex; align-items: center; justify-content: center; padding: 0 5vw; }
   .nx-hero-name {
     display: block; width: min(86vw, 1120px); aspect-ratio: 4101 / 464;
     background-color: #f4f0e8;
     -webkit-mask: url(/borderless-notes.svg) center / contain no-repeat;
             mask: url(/borderless-notes.svg) center / contain no-repeat;
   }
-  .nx-hero-foot { position: absolute; z-index: 3; left: clamp(24px, 6vw, 80px); right: clamp(24px, 6vw, 80px); bottom: clamp(40px, 7vh, 80px); text-align: center; }
+  .nx-hero-foot { position: absolute; z-index: 3; left: clamp(24px, 6vw, 80px); right: clamp(24px, 6vw, 80px); bottom: calc(var(--spill) + clamp(40px, 7vh, 80px)); text-align: center; }
   .nx-hero-tagline { font-family: var(--serif); font-style: italic; font-size: clamp(16px, 2vw, 24px); color: rgba(243,239,230,0.95); }
 
   /* 2 · THE STORIES */
