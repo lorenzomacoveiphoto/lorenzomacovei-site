@@ -1,5 +1,5 @@
 ---
-// The Archive: every work on one numbered sheet, uncropped, filtered by theme.
+// The Archive: every work, numbered and uncropped, set in columns under Nature, People and Places.
 // Each entry keeps its "no" for good; a new picture takes the next number.
 // Everything comes from src/data/portfolio.json, so a new entry there shows up here by itself.
 // Only the public place names are shown. Entries marked "hidden": true in that file stay off the site.
@@ -31,7 +31,9 @@ let last = Math.max(0, ...(portfolio as { items: Item[] }).items.map((i) => i.no
 const sheet = items.map((i) => ({ ...i, no: i.no ?? ++last })).sort((a, b) => a.no - b.no);
 const pad = (n: number) => String(n).padStart(3, '0');
 const placeName = (p: string) => placeNames[p]?.[lang] ?? p;
-const themes = ['nature', 'people', 'places', 'climate'].filter((k) => items.filter((i) => i.category === k).length > 1);
+const themes = ['nature', 'people', 'places'];
+const themeOf = (i: Item) => (themes.includes(i.category) ? i.category : 'places');
+const groups = themes.map((k) => ({ k, label: t[`cat_${k}`] ?? k, list: sheet.filter((i) => themeOf(i) === k) }));
 const cover = sized(sheet.find((i) => i.type === 'image')!.src, 1400);
 ---
 <Base lang={lang} page="archive" title={`${c.archive} · Lorenzo Macovei`} description={words.description} image={cover}>
@@ -43,23 +45,29 @@ const cover = sized(sheet.find((i) => i.type === 'image')!.src, 1400);
 
     <div class="ar-filters">
       <button type="button" data-key="" class="on">{words.all}</button>
-      {themes.map((k) => <button type="button" data-key={`theme-${k}`}>{t[`cat_${k}`] ?? k}</button>)}
+      {groups.map((g) => <button type="button" data-key={`theme-${g.k}`}>{g.label}</button>)}
     </div>
 
-    <div class="ar-sheet">
-      {sheet.map((i) => (
-        <button type="button" class="ar-cell" data-theme={`theme-${i.category}`} data-type={i.type} data-full={i.type === 'video' ? i.src : sized(i.src, 2000)}
-          data-no={pad(i.no)} data-name={i.name} data-where={placeName(i.location)} data-series={i.series}
-          aria-label={`${pad(i.no)}, ${i.name}`}>
-          <span class="ar-ph">
-            {i.type === 'video'
-              ? <video src={i.src} muted loop playsinline autoplay preload="metadata"></video>
-              : <img src={sized(i.src, 700)} alt={i.name} loading="lazy" />}
-          </span>
-          <span class="ar-no">{pad(i.no)}</span>
-        </button>
-      ))}
-    </div>
+    {groups.map((g) => (
+      <section class="ar-group" data-theme={`theme-${g.k}`}>
+        <h2>{g.label}</h2>
+        <div class="ar-sheet">
+          {g.list.map((i) => (
+            <button type="button" class="ar-cell" data-theme={`theme-${g.k}`} data-ar={(i.h / i.w).toFixed(4)} data-type={i.type}
+              data-full={i.type === 'video' ? i.src : sized(i.src, 2000)} data-no={pad(i.no)} data-name={i.name}
+              data-where={placeName(i.location)} data-series={i.series} aria-label={`${pad(i.no)}, ${i.name}`}>
+              <span class="ar-ph" style={`aspect-ratio:${i.w} / ${i.h};background-color:${i.color ?? '#111'}`}>
+                {i.type === 'video'
+                  ? <video src={i.src} muted loop playsinline autoplay preload="metadata"></video>
+                  : <img src={sized(i.src, 1100)} alt={i.name} loading="lazy" />}
+                <span class="ar-over"><span>{i.name}</span><small>{placeName(i.location)}</small></span>
+              </span>
+              <span class="ar-no">{pad(i.no)}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+    ))}
 
     <div id="ar-view" role="dialog" aria-modal="true" aria-label={c.archive} data-series-base={`/${lang}/portfolio/series/`}>
       <button type="button" class="ar-x" aria-label="Close">✕</button>
@@ -77,18 +85,37 @@ const cover = sized(sheet.find((i) => i.type === 'image')!.src, 1400);
 <script is:inline>
   (function () {
     var cells = [].slice.call(document.querySelectorAll('.ar-cell'));
+    var groups = [].slice.call(document.querySelectorAll('.ar-group')), columns = 0;
     var buttons = [].slice.call(document.querySelectorAll('.ar-filters button'));
     var count = document.getElementById('ar-count'), view = document.getElementById('ar-view');
     var img = view.querySelector('img'), video = view.querySelector('video'), cardNo = view.querySelector('.ar-cardno'), title = view.querySelector('.ar-title'), where = view.querySelector('.ar-where'), series = view.querySelector('.ar-series');
     var shown = cells, at = 0, opener = null, startX = null;
 
+    // each picture goes into the shortest column, so tall and wide ones fit together
+    function layout() {
+      var n = innerWidth <= 900 ? 2 : 3;
+      if (n === columns) return;
+      columns = n;
+      groups.forEach(function (g) {
+        var box = g.querySelector('.ar-sheet'), cols = [], h = [];
+        for (var i = 0; i < n; i++) { cols.push(document.createElement('div')); cols[i].className = 'ar-col'; h.push(0); }
+        cells.forEach(function (el) {
+          if (el.dataset.theme !== g.dataset.theme) return;
+          var k = h.indexOf(Math.min.apply(null, h));
+          cols[k].appendChild(el); h[k] += parseFloat(el.dataset.ar) + 0.12;
+        });
+        box.textContent = '';
+        cols.forEach(function (c) { box.appendChild(c); });
+        box.classList.add('cols');
+      });
+    }
+    layout();
+    addEventListener('resize', layout);
+
     function filter(key) {
       if (!buttons.some(function (b) { return b.dataset.key === key; })) key = '';
-      shown = cells.filter(function (el) {
-        var ok = !key || el.dataset.theme === key;
-        el.hidden = !ok;
-        return ok;
-      });
+      groups.forEach(function (g) { g.hidden = !!key && g.dataset.theme !== key; });
+      shown = cells.filter(function (el) { return !key || el.dataset.theme === key; });
       buttons.forEach(function (b) { var on = b.dataset.key === key; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
       count.textContent = shown.length;
     }
