@@ -16,6 +16,7 @@ const byline: Record<string, string> = {
   es: 'Texto y fotografía de Lorenzo Macovei',
 };
 const heroSrc = article.hero || article.cover;
+const allNotes: Record<string, string> = { en: 'All Notes', it: 'Tutte le Notes', es: 'Todas las Notes' };
 ---
 <Base
   lang={lang}
@@ -30,6 +31,7 @@ const heroSrc = article.hero || article.cover;
     <header class="sa-hero">
       <div class="sa-hero-media"><img src={heroSrc} alt={t[article.titleKey]} /></div>
       <div class="sa-hero-scrim"></div>
+      <a class="sa-all" href={`/${lang}/journal/stories`}>← {allNotes[lang] ?? allNotes.en}</a>
       <div class="sa-hero-lockup">
         <span class="sa-kicker">{article.meta}</span>
         <h1 class="sa-title">{t[article.titleKey]}</h1>
@@ -70,7 +72,7 @@ const heroSrc = article.hero || article.cover;
         )}
 
         <div class="sa-foot">
-          <a class="sa-back" href={`/${lang}/journal/stories`}>← {t.nav_journal}</a>
+          <a class="sa-back" href={`/${lang}/journal/stories`}>← {allNotes[lang] ?? allNotes.en}</a>
         </div>
       </div>
     </div>
@@ -83,6 +85,9 @@ const heroSrc = article.hero || article.cover;
 
   /* HERO — full-screen photo, title over it */
   .sa-hero { --spill: clamp(70px, 14vh, 140px); position: relative; height: calc(100dvh + var(--spill)); min-height: calc(560px + var(--spill)); overflow: hidden; background: var(--bg); }
+  /* way back to the list, level with the Menu button */
+  .sa-all { position: absolute; z-index: 3; top: 16px; right: clamp(16px, 3vw, 40px); padding: 9px 0; font-family: var(--display); font-weight: 600; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #fbf9f4; text-decoration: none; text-shadow: 0 1px 12px rgba(0,0,0,0.55); }
+  .sa-all:hover { opacity: 0.72; }
   .sa-hero-media { position: absolute; inset: 0; }
   .sa-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; }
   /* light at top so the face stays clear; strong at the bottom where the title sits */
