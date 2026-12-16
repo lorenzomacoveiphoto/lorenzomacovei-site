@@ -40,7 +40,7 @@ export const copy = {
     text: 'Stations and carriages are made to be passed through. People sleep there, eat there, look at each other. An ongoing project on how a commute becomes a place.',
     whole: 'The whole project', all: 'See all of it', readManifesto: 'Read the manifesto',
     pictures: 'Pictures', manifesto: 'Manifesto',
-    archive: 'Archive', places: 'places', about: 'About', more: 'Read more', contact: 'Contact',
+    archive: 'Archive', openArchive: 'Open the archive', about: 'About', more: 'Read more', contact: 'Contact',
     line: 'I travel for the stories that don’t make it to the feed.',
   },
   it: {
@@ -48,7 +48,7 @@ export const copy = {
     text: 'Stazioni e carrozze sono fatte per essere attraversate. Le persone ci dormono, ci mangiano, si guardano. Un progetto in corso su come un tragitto diventa un luogo.',
     whole: 'Tutto il progetto', all: 'Guarda tutto', readManifesto: 'Leggi il manifesto',
     pictures: 'Foto', manifesto: 'Manifesto',
-    archive: 'Archivio', places: 'luoghi', about: 'Chi sono', more: 'Leggi tutto', contact: 'Contatti',
+    archive: 'Archivio', openArchive: 'Apri l’archivio', about: 'Chi sono', more: 'Leggi tutto', contact: 'Contatti',
     line: 'Viaggio per le storie che non arrivano al feed.',
   },
   es: {
@@ -56,7 +56,7 @@ export const copy = {
     text: 'Las estaciones y los vagones están hechos para pasar de largo. La gente duerme en ellos, come, se mira. Un proyecto en curso sobre cómo un trayecto se convierte en un lugar.',
     whole: 'El proyecto completo', all: 'Verlo todo', readManifesto: 'Leer el manifiesto',
     pictures: 'Fotos', manifesto: 'Manifiesto',
-    archive: 'Archivo', places: 'lugares', about: 'Sobre mí', more: 'Leer más', contact: 'Contacto',
+    archive: 'Archivo', openArchive: 'Abrir el archivo', about: 'Sobre mí', more: 'Leer más', contact: 'Contacto',
     line: 'Viajo por las historias que no llegan al feed.',
   },
 };

@@ -54,22 +54,15 @@ body.lc-open #top-nav .top-nav-left { visibility: hidden; }
 .lc-fr1 { left: 0; top: 5%; width: 27%; } .lc-fr2 { left: 7%; bottom: 3%; width: 17%; } .lc-fr3 { left: 73%; top: 2%; width: 19%; } .lc-fr4 { right: 0; bottom: 7%; width: 27%; }
 @media (max-width: 860px) { .lc-float-in { padding: 62vw 24px 70vw; } .lc-fr1 { top: 30px; width: 60%; } .lc-fr3 { left: auto; right: 0; top: 40px; width: 30%; } .lc-fr2 { left: 0; bottom: 40px; width: 34%; } .lc-fr4 { bottom: 24px; width: 56%; } }
 
-/* the archive as an index of places */
-.lc-arch { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,6fr); grid-template-areas: "head frame" "places frame"; grid-template-rows: 1fr auto; gap: 28px clamp(28px, 5vw, 72px); min-height: 100svh; align-content: center; padding: clamp(50px, 8vh, 90px) clamp(16px, 4vw, 40px); border-top: 1px solid rgba(246,241,230,.14); }
-.lc-arch-head { grid-area: head; align-self: end; }
-.lc-arch h2 { margin-top: 8px; }
-.lc-places { grid-area: places; display: flex; flex-wrap: wrap; gap: 4px 22px; align-content: start; min-height: 52svh; }
-.lc-places button { background: none; border: 0; padding: 3px 0; cursor: pointer; color: rgba(240,236,228,.46); font: 700 clamp(19px, 2.3vw, 30px)/1.25 'Oswald', sans-serif; text-transform: uppercase; transition: color .3s; }
-.lc-places button.on { color: #f0ece4; }
-.lc-shot { grid-area: frame; margin: 0; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
-.lc-page .lc-shot img { width: 100%; height: min(76svh, 760px); object-fit: contain; }
-.lc-shot figcaption { font-weight: 300; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; text-align: center; opacity: .6; margin-top: 14px; min-height: 1.4em; }
-@media (max-width: 760px) {
-  .lc-arch { grid-template-columns: minmax(0,1fr); grid-template-areas: "head" "frame" "places"; grid-template-rows: none; gap: 18px; min-height: 0; }
-  .lc-arch-head { text-align: center; }
-  .lc-page .lc-shot img { height: 46svh; }
-  .lc-places { justify-content: center; min-height: 0; gap: 2px 18px; }
-}
+/* the archive on the homepage: one picture, then the way in */
+.lc-arch { display: flex; flex-direction: column; align-items: center; padding: clamp(60px, 10vh, 110px) clamp(16px, 4vw, 40px) 0; border-top: 1px solid rgba(246,241,230,.14); }
+.lc-shot { margin: 34px 0 0; width: 100%; }
+.lc-shot a { display: block; }
+.lc-page .lc-shot img { width: 100%; height: min(70svh, 700px); object-fit: contain; }
+.lc-shot figcaption { font-weight: 300; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; text-align: center; opacity: .65; margin-top: 16px; min-height: 1.4em; }
+.lc-shot figcaption span { color: #c56a45; margin-right: 8px; }
+.lc-arch .lc-go { padding-top: 34px; }
+@media (max-width: 760px) { .lc-page .lc-shot img { height: min(70svh, 92vw); } }
 
 /* about, on the homepage */
 .lc-me { max-width: 760px; margin: 0 auto; padding: clamp(70px, 12vh, 140px) 24px; display: grid; grid-template-columns: 200px 1fr; gap: 36px; align-items: center; border-top: 1px solid rgba(246,241,230,.14); }

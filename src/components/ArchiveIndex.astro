@@ -1,58 +1,43 @@
 ---
-// The archive as an index of places: every place by name, one picture at a time.
+// The archive on the homepage: one picture at a time, changing slowly, and the way in.
 import portfolio from '../data/portfolio.json';
-import { copy, placeNames, type L } from '../data/luogo-comune';
+import { copy, type L } from '../data/luogo-comune';
 const { lang } = Astro.props as { lang: L };
 const c = copy[lang];
-const byPlace = new Map<string, [string, string][]>();
-for (const i of (portfolio as { items: { type: string; location: string; src: string; name: string; hidden?: boolean }[] }).items) {
-  if (i.type !== 'image' || i.hidden) continue;
-  if (!byPlace.has(i.location)) byPlace.set(i.location, []);
-  byPlace.get(i.location)!.push([i.src.replace('/q_auto/f_auto/', '/c_limit,w_1400,q_auto,f_auto/'), i.name]);
-}
-const places = [...byPlace.entries()]
-  .sort((a, b) => b[1].length - a[1].length)
-  .map(([p, list]) => [placeNames[p]?.[lang] ?? p, list] as const);
-const [firstPlace, firstList] = places[0];
+const pictures = (portfolio as { items: { type: string; src: string; name: string; hidden?: boolean; no?: number }[] }).items
+  .filter((i) => i.type === 'image' && !i.hidden)
+  .sort((a, b) => (a.no ?? 0) - (b.no ?? 0))
+  .map((i) => [i.src.replace('/q_auto/f_auto/', '/c_limit,w_1400,h_1400,q_auto,f_auto/'), i.name, i.no ? String(i.no).padStart(3, '0') : '']);
+const [first] = pictures;
 ---
 <section class="lc-arch">
-  <div class="lc-arch-head">
-    <div class="lc-lbl">{places.length} {c.places}</div>
-    <h2>{c.archive}</h2>
-  </div>
-  <div class="lc-places">
-    {places.map(([p, list]) => <button type="button">{p}</button>)}
-  </div>
+  <h2>{c.archive}</h2>
   <figure class="lc-shot">
-    <img src={firstList[0][0]} alt={firstList[0][1]} loading="lazy" />
-    <figcaption>{firstList[0][1]}, {firstPlace}</figcaption>
+    <a href={`/${lang}/portfolio/`}><img src={first[0]} alt={first[1]} loading="lazy" /></a>
+    <figcaption><span>{first[2]}</span> {first[1]}</figcaption>
   </figure>
+  <a class="lc-go" href={`/${lang}/portfolio/`}><span>{c.openArchive}</span></a>
 </section>
-<script type="application/json" id="lc-arch-data" set:html={JSON.stringify(places).replace(/</g, '\\u003c')} />
+<script type="application/json" id="lc-arch-data" set:html={JSON.stringify(pictures).replace(/</g, '\\u003c')} />
 
 <script is:inline>
   (function () {
     var box = document.querySelector('.lc-arch'), source = document.getElementById('lc-arch-data');
-    if (!box || !source) return;
-    var data = JSON.parse(source.textContent);
-    var btns = [].slice.call(box.querySelectorAll('.lc-places button')), img = box.querySelector('.lc-shot img'), cap = box.querySelector('figcaption');
-    var at = 0, turn = data.map(function () { return 0; }), seen = false, hold = 0, token = 0;
-    function show(k) {
-      at = k;
-      var list = data[k][1], p = list[turn[k]++ % list.length], me = ++token;
-      btns.forEach(function (b, i) { b.classList.toggle('on', i === k); });
-      var pre = new Image();
-      pre.onload = function () { if (me !== token) return; img.src = p[0]; img.alt = p[1]; cap.textContent = p[1] + ', ' + data[k][0]; img.animate([{ opacity: 0 }, { opacity: 1 }], 500); };
-      pre.src = p[0];
-    }
-    btns.forEach(function (b, k) {
-      b.addEventListener('click', function () { hold = Date.now() + 7000; show(k); });
-      b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hold = Infinity; show(k); } });
-    });
-    box.querySelector('.lc-places').addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hold = Date.now() + 1500; });
-    btns[0].classList.add('on'); turn[0] = 1;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!box || !source || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var data = JSON.parse(source.textContent), img = box.querySelector('img'), cap = box.querySelector('figcaption');
+    var at = 0, seen = false, loading = false;
     new IntersectionObserver(function (en) { seen = en[0].isIntersecting; }, { threshold: 0.2 }).observe(box);
-    setInterval(function () { if (seen && !document.hidden && Date.now() > hold) show((at + 1) % data.length); }, 2600);
+    setInterval(function () {
+      if (!seen || document.hidden || loading) return;
+      var p = data[(at + 1) % data.length], pre = new Image();
+      loading = true;
+      pre.onload = function () {
+        loading = false; at = (at + 1) % data.length;
+        img.src = p[0]; img.alt = p[1]; cap.firstElementChild.textContent = p[2]; cap.lastChild.textContent = ' ' + p[1];
+        img.animate([{ opacity: 0 }, { opacity: 1 }], 700);
+      };
+      pre.onerror = function () { loading = false; at = (at + 1) % data.length; };
+      pre.src = p[0];
+    }, 3600);
   })();
 </script>
