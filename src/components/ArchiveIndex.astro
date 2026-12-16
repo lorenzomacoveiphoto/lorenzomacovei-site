@@ -5,8 +5,8 @@ import { copy, placeNames, type L } from '../data/luogo-comune';
 const { lang } = Astro.props as { lang: L };
 const c = copy[lang];
 const byPlace = new Map<string, [string, string][]>();
-for (const i of (portfolio as { items: { type: string; location: string; src: string; name: string }[] }).items) {
-  if (i.type !== 'image') continue;
+for (const i of (portfolio as { items: { type: string; location: string; src: string; name: string; hidden?: boolean }[] }).items) {
+  if (i.type !== 'image' || i.hidden) continue;
   if (!byPlace.has(i.location)) byPlace.set(i.location, []);
   byPlace.get(i.location)!.push([i.src.replace('/q_auto/f_auto/', '/c_limit,w_1400,q_auto,f_auto/'), i.name]);
 }

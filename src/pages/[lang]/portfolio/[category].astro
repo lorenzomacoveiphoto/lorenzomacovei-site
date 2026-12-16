@@ -17,7 +17,7 @@ export function getStaticPaths() {
 const { lang } = Astro.params;
 const { category } = Astro.props as { category: string };
 const t = (i18n as Record<string, Record<string, string>>)[lang];
-const items = data.items.filter((i) => i.category === category);
+const items = data.items.filter((i) => i.category === category && !('hidden' in i));
 const label = t[`cat_${category}`] ?? category;
 ---
 <Base

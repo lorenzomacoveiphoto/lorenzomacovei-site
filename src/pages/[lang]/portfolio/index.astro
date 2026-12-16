@@ -1,7 +1,7 @@
 ---
 // The Archive: every work on one sheet, uncropped, filtered by place or theme.
 // Everything comes from src/data/portfolio.json, so a new entry there shows up here by itself.
-// Only the public place names are shown.
+// Only the public place names are shown. Entries marked "hidden": true in that file stay off the site.
 import Base from '../../../layouts/Base.astro';
 import portfolio from '../../../data/portfolio.json';
 import i18nData from '../../../data/i18n.json';
@@ -21,8 +21,8 @@ const words = {
   es: { works: 'obras', all: 'Todo', series: 'Ver la serie', description: 'El archivo de Lorenzo Macovei: todas las fotografías, por lugar y por tema.' },
 }[lang];
 
-type Item = { type: string; src: string; name: string; location: string; category: string; series?: string; w: number; h: number; color?: string };
-const items = (portfolio as { items: Item[] }).items;
+type Item = { type: string; src: string; name: string; location: string; category: string; series?: string; w: number; h: number; color?: string; hidden?: boolean };
+const items = (portfolio as { items: Item[] }).items.filter((i) => !i.hidden);
 const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const sized = (src: string, size: number) => src.replace('/image/upload/q_auto/f_auto/', `/image/upload/c_limit,w_${size},h_${size},q_auto,f_auto/`);
 
@@ -31,7 +31,7 @@ for (const i of items) byPlace.set(i.location, [...(byPlace.get(i.location) ?? [
 const places = [...byPlace.entries()].sort((a, b) => b[1].length - a[1].length);
 const sheet = places.flatMap(([, list]) => list);
 const placeName = (p: string) => placeNames[p]?.[lang] ?? p;
-const themes = ['nature', 'people', 'places', 'climate'].filter((k) => items.some((i) => i.category === k));
+const themes = ['nature', 'people', 'places', 'climate'].filter((k) => items.filter((i) => i.category === k).length > 1);
 const cover = sized(sheet.find((i) => i.type === 'image')!.src, 1400);
 ---
 <Base lang={lang} page="archive" title={`${c.archive} · Lorenzo Macovei`} description={words.description} image={cover}>

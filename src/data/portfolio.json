@@ -443,6 +443,7 @@
       "loc": "Climate · COP30 Belém",
       "category": "climate",
       "location": "COP30 Belém",
+      "hidden": true,
       "w": 4896,
       "h": 3264,
       "color": "#3f3f4c"
@@ -454,6 +455,7 @@
       "loc": "Climate · COP30 Belém",
       "category": "climate",
       "location": "COP30 Belém",
+      "hidden": true,
       "w": 4896,
       "h": 3264,
       "color": "#4e4636"
@@ -465,6 +467,7 @@
       "loc": "Climate · COP30 Belém",
       "category": "climate",
       "location": "COP30 Belém",
+      "hidden": true,
       "w": 3264,
       "h": 4896,
       "color": "#374751"
@@ -476,6 +479,7 @@
       "loc": "Climate · COP30 Belém",
       "category": "climate",
       "location": "COP30 Belém",
+      "hidden": true,
       "w": 3264,
       "h": 4896,
       "color": "#463a3a"
@@ -487,6 +491,7 @@
       "loc": "Climate · COP30 Belém",
       "category": "climate",
       "location": "COP30 Belém",
+      "hidden": true,
       "w": 3264,
       "h": 4896,
       "color": "#3d4a48"
@@ -498,6 +503,7 @@
       "loc": "Climate · COP30 Belém",
       "category": "climate",
       "location": "COP30 Belém",
+      "hidden": true,
       "w": 4896,
       "h": 3264,
       "color": "#45473a"
@@ -520,6 +526,7 @@
       "loc": "Climate · COP30 Belém",
       "category": "climate",
       "location": "COP30 Belém",
+      "hidden": true,
       "w": 4896,
       "h": 3264,
       "color": "#4a3d48"
