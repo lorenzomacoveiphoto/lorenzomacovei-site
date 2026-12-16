@@ -15,7 +15,7 @@ const byline: Record<string, string> = {
   it: 'Testo e fotografia di Lorenzo Macovei',
   es: 'Texto y fotografía de Lorenzo Macovei',
 };
-const heroSrc = article.hero ?? article.cover;
+const heroSrc = article.hero || article.cover;
 ---
 <Base
   lang={lang}
