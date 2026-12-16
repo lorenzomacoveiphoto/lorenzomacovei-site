@@ -2,6 +2,7 @@
 import i18n from '../../../data/i18n.json';
 import data from '../../../data/portfolio.json';
 import SiteMenu from '../../../components/SiteMenu.astro';
+import EntryGate from '../../../components/EntryGate.astro';
 
 export function getStaticPaths() {
   return ['en', 'it', 'es'].map((lang) => ({ params: { lang } }));
@@ -51,6 +52,7 @@ const ogImg = ogImage(sel[0]?.items[0]?.src ?? '');
 <!doctype html>
 <html lang={lang}>
 <head>
+  <EntryGate />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
@@ -227,7 +229,6 @@ const ogImg = ogImage(sel[0]?.items[0]?.src ?? '');
     </a>
     <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
     <nav class="site-nav" id="siteNav">
-      <a href={`/${lang}/`}>{t.nav_home ?? 'Home'}</a>
       <a class="active" href={`/${lang}/portfolio/`}>{t.nav_portfolio ?? 'Portfolio'}</a>
       <a href={`/${lang}/journal/stories`}>{t.nav_journal ?? 'Journal'}</a>
       <a class="nav-guides-link" href={`/${lang}/guides`} style="display:none;">Guides</a>

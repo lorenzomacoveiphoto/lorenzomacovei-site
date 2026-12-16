@@ -2,12 +2,14 @@
 // Borderless Guides header controls: MENU button and overlay, MAP button and
 // saved-routes map. Used by the Guides index and the plan page.
 import i18nData from '../data/i18n.json';
+import { copy } from '../data/luogo-comune';
 import { articlePath } from '../data/journal';
 import { list, posterOf, hookOf, sized, mapStrings, nation, countryNames, bookmark } from '../data/guide-map';
 
 type L = 'en' | 'it' | 'es';
 const { lang, section = 'guides', langPaths } = Astro.props as { lang: L; section?: string; langPaths?: Record<string, string> };
 const t = (i18nData as Record<string, Record<string, string>>)[lang];
+const words = copy[lang] ?? copy.en;
 const m = mapStrings[lang] ?? mapStrings.en;
 const names = countryNames(lang);
 const planLabel = { en: 'Plan a trip', it: 'Organizza un viaggio', es: 'Planifica un viaje' }[lang];
@@ -22,15 +24,15 @@ const planLabel = { en: 'Plan a trip', it: 'Organizza un viaggio', es: 'Planific
     <div id="bgx-menu" aria-hidden="true">
       <div class="bgx-menu-grid">
         <div class="bgx-menu-left">
+          <a class="bgx-menu-name" href={`/${lang}/`} aria-label="Lorenzo Macovei"></a>
           <nav class="bgx-menu-list" aria-label="Main menu">
-            <a class="bgx-menu-item" href={`/${lang}/`}
-               data-img="https://res.cloudinary.com/dligvuje7/image/upload/v1780878455/BE98473E-9543-483E-ABF5-6E8DD9C4EA1D_ttmvum.jpg">
-              <span class="bgx-menu-lbl">{t.nav_home ?? 'Home'}</span>
-            </a>
-            <a class="bgx-menu-item" href={`/${lang}/luogo-comune/`}
-               data-img="/luogo-comune/window.jpg">
-              <span class="bgx-menu-lbl">Luogo Comune</span>
-            </a>
+            <div class="bgx-menu-item bgx-menu-project" data-img="/luogo-comune/window.jpg">
+              <a class="bgx-menu-lbl" href={`/${lang}/luogo-comune/`}>Luogo Comune /<br />Common Place</a>
+              <span class="bgx-menu-sub">
+                <a href={`/${lang}/luogo-comune/`}>{words.pictures}</a>
+                <a href={`/${lang}/luogo-comune/manifesto`}>{words.manifesto}</a>
+              </span>
+            </div>
             <a class="bgx-menu-item" href={`/${lang}/portfolio`}
                data-img="https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1787080141/DSCF7689_2_v8quwj.jpg">
               <span class="bgx-menu-lbl">{t.nav_portfolio ?? 'Portfolio'}</span>
@@ -39,7 +41,7 @@ const planLabel = { en: 'Plan a trip', it: 'Organizza un viaggio', es: 'Planific
                data-img="/notes-hero.webp">
               <span class="bgx-menu-lbl">{t.nav_journal ?? 'Notes'}</span>
             </a>
-            <a class="bgx-menu-item" href={`/${lang}/guides`}
+            <a class="bgx-menu-item nav-guides-link" style="display:none;" href={`/${lang}/guides`}
                data-img="https://res.cloudinary.com/dligvuje7/image/upload/c_fill,w_2400,q_auto,f_auto/v1780872218/IMG_6343_ff4jyl.jpg">
               <span class="bgx-menu-lbl">Guides</span>
             </a>
@@ -47,7 +49,7 @@ const planLabel = { en: 'Plan a trip', it: 'Organizza un viaggio', es: 'Planific
                data-img="https://res.cloudinary.com/dligvuje7/image/upload/v1780878455/BE98473E-9543-483E-ABF5-6E8DD9C4EA1D_ttmvum.jpg">
               <span class="bgx-menu-lbl">{t.nav_about ?? 'About'}</span>
             </a>
-            <a class="bgx-menu-item bgx-menu-plan" href={`/${lang}/guides/plan`}
+            <a class="bgx-menu-item bgx-menu-plan nav-guides-link" style="display:none;" href={`/${lang}/guides/plan`}
                data-img="https://res.cloudinary.com/dligvuje7/image/upload/c_fill,w_2400,q_auto,f_auto/v1780872218/IMG_6343_ff4jyl.jpg">
               <span class="bgx-menu-lbl">{planLabel}</span>
             </a>
@@ -196,6 +198,18 @@ const planLabel = { en: 'Plan a trip', it: 'Organizza un viaggio', es: 'Planific
   .bgx-menu-lang a { color: rgba(246,241,230,0.5); text-decoration: none; }
   .bgx-menu-lang a.on, .bgx-menu-lang a:hover { color: #fbf9f4; }
 
+  .bgx-menu-name { display: block; width: fit-content; height: 19px; aspect-ratio: 3709 / 379; flex: none; background: #f6f1e6; -webkit-mask: url(/lorenzo-macovei.svg) center/contain no-repeat; mask: url(/lorenzo-macovei.svg) center/contain no-repeat; }
+  .bgx-menu-item.bgx-menu-project { display: flex; flex-direction: column; align-items: flex-start; }
+  .bgx-menu-project a { color: inherit; text-decoration: none; }
+  .bgx-menu-project a.bgx-menu-lbl { display: block; line-height: 1.02; }
+  .bgx-menu-sub { display: flex; gap: 28px; margin-top: 14px; }
+  .bgx-menu-sub a { font-family: var(--display); font-weight: 300; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; border-bottom: 1px solid rgba(246,241,230,0.35); padding-bottom: 4px; }
+  #bgx-menu-img.whole { object-fit: contain; top: 66px; height: calc(100% - 66px); transform: none; }
+  @media (max-height: 760px) {
+    .bgx-menu-item { padding: 6px 0; }
+    .bgx-menu-lbl { font-size: min(4.6vh, 44px); }
+    .bgx-menu-sub { margin-top: 6px; }
+  }
   .bgx-menu-preview { position: relative; overflow: hidden; background: #0e0c0a; }
   #bgx-menu-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.92; transition: opacity 0.35s ease, transform 6s ease; transform: scale(1.04); }
 
@@ -402,7 +416,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (src && img && img.getAttribute('src') !== src) {
           img.style.opacity = '0';
           var pre = new Image();
-          pre.onload = function () { img.src = src; img.style.opacity = '0.9'; };
+          pre.onload = function () { img.src = src; img.classList.toggle('whole', src.indexOf('window') > -1); img.style.opacity = '0.9'; };
           pre.src = src;
         }
         items.forEach(function (x) { x.classList.remove('is-active'); });

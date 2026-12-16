@@ -3,6 +3,7 @@
 import '../styles/site.css';
 import i18n from '../data/i18n.json';
 import SiteMenu from '../components/SiteMenu.astro';
+import EntryGate from '../components/EntryGate.astro';
 
 const {
   lang = 'en',
@@ -59,7 +60,7 @@ const cats = [
   { slug: 'climate', label: t.cat_climate ?? 'Climate' },
 ];
 const pages = [
-  { key: 'home', href: `/${lang}/`, label: t.nav_home ?? 'Home' },
+  { key: 'project', href: `/${lang}/luogo-comune/`, label: 'Luogo Comune' },
   { key: 'portfolio', href: `/${lang}/portfolio/`, label: t.nav_portfolio ?? 'Portfolio' },
   { key: 'journal', href: `/${lang}/journal/stories`, label: t.nav_journal ?? 'Journal' },
   { key: 'about', href: `/${lang}/about`, label: t.nav_about ?? 'About' },
@@ -68,6 +69,7 @@ const pages = [
 <!doctype html>
 <html lang={htmlLang}>
   <head>
+    <EntryGate />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
@@ -176,7 +178,6 @@ const pages = [
         </ul>
         <div class="sidebar-divider"></div>
         <ul class="sidebar-page-links">
-          <li><a href={`/${lang}/`} style="color:inherit;text-decoration:none;display:block;">{t.nav_home}</a></li>
           <li><a href={`/${lang}/journal/stories`} style="color:inherit;text-decoration:none;display:block;">{t.nav_journal}</a></li>
           <li><a href={`/${lang}/about`} style="color:inherit;text-decoration:none;display:block;">{t.nav_about}</a></li>
         </ul>
@@ -241,7 +242,6 @@ const pages = [
          (e.g. Portfolio) without ever opening Guides keeps it hidden. */
       (function () {
         try {
-          if (/\/guides(\/|$)/.test(location.pathname)) sessionStorage.setItem('bgxSeenGuides', '1');
           if (sessionStorage.getItem('bgxSeenGuides') === '1') {
             var els = document.querySelectorAll('.nav-guides-link');
             for (var i = 0; i < els.length; i++) els[i].style.display = '';

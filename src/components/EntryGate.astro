@@ -1,0 +1,15 @@
+---
+// Guides and "Plan a trip" show in the menus only when the visit came in through Guides.
+// Decided on arrival from outside the site (typed address, search, a shared link) and kept
+// while the visitor moves around; arriving through any other page keeps them hidden.
+// Goes in the <head> of every page, before the menus read it.
+---
+<script is:inline>
+  (function () {
+    try {
+      if (document.referrer.indexOf(location.origin + '/') === 0) return;
+      if (/^\/(en|it|es)\/guides(\/|$)/.test(location.pathname)) sessionStorage.setItem('bgxSeenGuides', '1');
+      else sessionStorage.removeItem('bgxSeenGuides');
+    } catch (e) {}
+  })();
+</script>

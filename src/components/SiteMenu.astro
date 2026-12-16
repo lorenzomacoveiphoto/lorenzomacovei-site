@@ -14,7 +14,7 @@ interface Props {
 const { lang, langPaths } = Astro.props as Props;
 const t = (i18n as Record<string, Record<string, string>>)[lang] ?? {};
 
-const HOME_IMG = 'https://res.cloudinary.com/dligvuje7/image/upload/v1780878455/BE98473E-9543-483E-ABF5-6E8DD9C4EA1D_ttmvum.jpg';
+const PORTRAIT_IMG = 'https://res.cloudinary.com/dligvuje7/image/upload/v1780878455/BE98473E-9543-483E-ABF5-6E8DD9C4EA1D_ttmvum.jpg';
 const PORTFOLIO_IMG = 'https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1787080141/DSCF7689_2_v8quwj.jpg';
 const NOTES_IMG = '/notes-hero.webp';
 const GUIDES_IMG = 'https://res.cloudinary.com/dligvuje7/image/upload/c_fill,w_2400,q_auto,f_auto/v1780872218/IMG_6343_ff4jyl.jpg';
@@ -32,9 +32,6 @@ const lp = langPaths ?? { en: `/en/`, it: `/it/`, es: `/es/` };
   <div class="site-menu-grid">
     <div class="site-menu-left">
       <nav class="site-menu-list" aria-label="Main menu">
-        <a class="site-menu-item" href={`/${lang}/`} data-img={HOME_IMG}>
-          <span class="site-menu-lbl">{t.nav_home ?? 'Home'}</span>
-        </a>
         <div class="site-menu-item site-menu-project" data-img="/luogo-comune/window.jpg">
           <a class="site-menu-lbl" href={`/${lang}/luogo-comune/`}>Luogo Comune /<br />Common Place</a>
           <span class="site-menu-sub">
@@ -51,7 +48,7 @@ const lp = langPaths ?? { en: `/en/`, it: `/it/`, es: `/es/` };
         <a class="site-menu-item nav-guides-link" href={`/${lang}/guides`} data-img={GUIDES_IMG} style="display:none;">
           <span class="site-menu-lbl">Guides</span>
         </a>
-        <a class="site-menu-item" href={`/${lang}/about`} data-img={HOME_IMG}>
+        <a class="site-menu-item" href={`/${lang}/about`} data-img={PORTRAIT_IMG}>
           <span class="site-menu-lbl">{t.nav_about ?? 'About'}</span>
         </a>
       </nav>
@@ -71,7 +68,7 @@ const lp = langPaths ?? { en: `/en/`, it: `/it/`, es: `/es/` };
       </div>
     </div>
     <div class="site-menu-preview" aria-hidden="true">
-      <img id="site-menu-img" alt="" src={PORTFOLIO_IMG} />
+      <img id="site-menu-img" class="whole" alt="" src="/luogo-comune/window.jpg" />
     </div>
   </div>
 </div>
@@ -145,15 +142,18 @@ const lp = langPaths ?? { en: `/en/`, it: `/it/`, es: `/es/` };
   .site-menu-lbl { font-family: var(--display, 'Oswald', sans-serif); font-weight: 700; text-transform: uppercase; font-size: clamp(30px, 4vw, 64px); line-height: 1.0; letter-spacing: 0.005em; }
 
   .site-menu-project a { color: inherit; text-decoration: none; }
-  .site-menu-project a.site-menu-lbl { display: block; font-size: clamp(24px, 2.8vw, 44px); line-height: 1.08; }
-  .site-menu-sub { display: flex; gap: 20px; margin-top: 6px; font-family: var(--display, 'Oswald', sans-serif); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
+  .site-menu-project a.site-menu-lbl { display: block; line-height: 1.02; }
+  .site-menu-sub { display: flex; gap: 28px; margin-top: 14px; }
+  .site-menu-sub a { font-family: var(--display, 'Oswald', sans-serif); font-weight: 300; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; border-bottom: 1px solid rgba(246,241,230,0.35); padding-bottom: 4px; }
   .site-menu-sub a:hover { color: #fff; }
-  body.site-menu-open .site-menu-item:nth-child(6) { transition-delay: 0.38s, 0.38s; }
-  @media (max-width: 860px) { .site-menu-project a.site-menu-lbl { font-size: clamp(24px, 6.4vw, 36px); } }
+  /* with no Home entry, the name in the header is the way home */
+  body.site-menu-open #top-nav .top-nav-left { visibility: visible !important; }
+  body.site-menu-open #top-nav .top-logo { opacity: 1 !important; transform: none !important; }
+  body.site-menu-open #lc-brand { display: none; }
   @media (max-height: 760px) {
-    .site-menu-item { padding: 7px 0; }
-    .site-menu-lbl { font-size: min(5.6vh, 48px); }
-    .site-menu-project a.site-menu-lbl { font-size: min(4vh, 34px); }
+    .site-menu-item { padding: 8px 0; }
+    .site-menu-lbl { font-size: min(5.4vh, 48px); }
+    .site-menu-sub { margin-top: 8px; }
   }
 
   .site-menu-foot { display: flex; gap: clamp(30px, 6vw, 90px); }
@@ -167,6 +167,10 @@ const lp = langPaths ?? { en: `/en/`, it: `/it/`, es: `/es/` };
 
   .site-menu-preview { position: relative; overflow: hidden; background: #0e0c0a; }
   #site-menu-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.92; transition: opacity 0.35s ease, transform 6s ease; transform: scale(1.04); }
+
+  /* the window is shown whole, on black */
+  .site-menu-preview:has(.whole) { background: #000; }
+  #site-menu-img.whole { object-fit: contain; top: 66px; height: calc(100% - 66px); transform: none; }
 
   @media (max-width: 860px) {
     .site-menu-grid { grid-template-columns: 1fr; }
@@ -200,7 +204,7 @@ const lp = langPaths ?? { en: `/en/`, it: `/it/`, es: `/es/` };
         if (src && img && img.getAttribute('src') !== src) {
           img.style.opacity = '0';
           var pre = new Image();
-          pre.onload = function () { img.src = src; img.style.opacity = '0.9'; };
+          pre.onload = function () { img.src = src; img.classList.toggle('whole', src.indexOf('window') > -1); img.style.opacity = '0.9'; };
           pre.src = src;
         }
         items.forEach(function (x) { x.classList.remove('is-active'); });
@@ -210,8 +214,7 @@ const lp = langPaths ?? { en: `/en/`, it: `/it/`, es: `/es/` };
 
     // Reveal the hidden Guides entry if the visitor has entered Guides this session.
     try {
-      if (/\/guides(\/|$)/.test(location.pathname)) sessionStorage.setItem('bgxSeenGuides', '1');
-      if (sessionStorage.getItem('bgxSeenGuides') === '1') {
+        if (sessionStorage.getItem('bgxSeenGuides') === '1') {
         var g = menu.querySelectorAll('.nav-guides-link');
         for (var i = 0; i < g.length; i++) g[i].style.display = '';
       }

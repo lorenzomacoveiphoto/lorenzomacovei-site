@@ -1,6 +1,8 @@
 ---
 import i18n from '../../../../data/i18n.json';
 import seriesData from '../../../../data/series.json';
+import SiteMenu from '../../../../components/SiteMenu.astro';
+import EntryGate from '../../../../components/EntryGate.astro';
 
 export function getStaticPaths() {
   const langs = ['en', 'it', 'es'];
@@ -37,6 +39,7 @@ const ogImg = ogImage(serie.items[0]?.src ?? '');
 <!doctype html>
 <html lang={lang}>
 <head>
+  <EntryGate />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
@@ -161,7 +164,8 @@ const ogImg = ogImage(serie.items[0]?.src ?? '');
   }
 </style>
 </head>
-<body>
+<body class="has-site-menu">
+<SiteMenu lang={lang!} langPaths={{ en: `/en/portfolio/series/${slug}/`, it: `/it/portfolio/series/${slug}/`, es: `/es/portfolio/series/${slug}/` }} />
 <header class="hd" id="hd">
   <div class="hd-main">
     <a class="brand" href={`/${lang}/`}>
@@ -170,7 +174,6 @@ const ogImg = ogImage(serie.items[0]?.src ?? '');
     </a>
     <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
     <nav class="site-nav" id="siteNav">
-      <a href={`/${lang}/`}>{t.nav_home ?? 'Home'}</a>
       <a class="active" href={`/${lang}/portfolio/`}>{t.nav_portfolio ?? 'Portfolio'}</a>
       <a href={`/${lang}/journal/stories`}>{t.nav_journal ?? 'Journal'}</a>
       <a href={`/${lang}/about`}>{t.nav_about ?? 'About'}</a>
@@ -261,5 +264,15 @@ const ogImg = ogImage(serie.items[0]?.src ?? '');
 <!-- Cloudflare Web Analytics (cookieless, per-page views) -->
 <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "40513b68fd47412baa5554a4d29bf2cb"}'></script>
 <!-- End Cloudflare Web Analytics -->
+<style is:global>
+  /* Series pages adopt the site-wide MENU: hide the inline nav + lang + burger,
+     center the brand; the fixed MENU button (SiteMenu.astro) sits at the left. */
+  body.has-site-menu .hd .burger,
+  body.has-site-menu .hd .site-nav,
+  body.has-site-menu .hd .langs { display: none !important; }
+  body.has-site-menu .hd-main { justify-content: center !important; }
+  body.has-site-menu .brand { align-items: center; text-align: center; }
+  body.has-site-menu .brand .lm > span { height: 19px; }
+</style>
 </body>
 </html>

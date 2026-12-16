@@ -26,7 +26,6 @@ body.lc-open #top-nav .top-nav-left { visibility: hidden; }
 .lc-page .lc-title h1 { font-size: clamp(24px, 3.6vw, 46px); line-height: 1.1; letter-spacing: .01em; }
 #lc-brand { position: fixed; top: 0; left: 0; z-index: 410; visibility: hidden; transform-origin: center; will-change: transform; }
 #lc-brand span { display: block; width: 100%; height: 100%; background: #f0ece4; -webkit-mask: url(/lorenzo-macovei.svg) center/contain no-repeat; mask: url(/lorenzo-macovei.svg) center/contain no-repeat; animation: lcName 2.4s ease .35s both; }
-body.lc-docked.site-menu-open #lc-brand { z-index: 1002; }
 @keyframes lcOpen { from { clip-path: inset(50% 50% 50% 50%); } to { clip-path: inset(0 0 0 0); } }
 @keyframes lcFade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lcName { 0% { opacity: 0; transform: translateY(34vh) scale(.52); } 22% { opacity: 1; transform: translateY(34vh) scale(.52); } 55% { opacity: 1; transform: translateY(34vh) scale(.52); animation-timing-function: cubic-bezier(.22,1,.36,1); } 100% { opacity: 1; transform: none; } }
