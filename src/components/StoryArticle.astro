@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import NotesSubscribe from './NotesSubscribe.astro';
 import i18nData from '../data/i18n.json';
 import type { Article } from '../data/journal';
 
@@ -16,6 +17,12 @@ const byline: Record<string, string> = {
   es: 'Texto y fotografía de Lorenzo Macovei',
 };
 const heroSrc = article.hero || article.cover;
+const long = article.long;
+const textLang = article.textLang;
+const inItalian: Record<string, string> = { en: 'Written in Italian', es: 'Escrito en italiano' };
+const pic = (path: string, w: number) => `https://res.cloudinary.com/dligvuje7/image/upload/c_limit,w_${w},q_auto,f_auto/${path}.jpg`;
+// footnote marks in the text, [^1], become links to the notes at the end
+const withNotes = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\[\^(\d+)\]/g, '<sup><a id="r$1" href="#n$1">$1</a></sup>');
 const allNotes: Record<string, string> = { en: 'All Notes', it: 'Tutte le Notes', es: 'Todas las Notes' };
 ---
 <Base
@@ -34,15 +41,31 @@ const allNotes: Record<string, string> = { en: 'All Notes', it: 'Tutte le Notes'
       <a class="sa-all" href={`/${lang}/journal/stories`}>← {allNotes[lang] ?? allNotes.en}</a>
       <div class="sa-hero-lockup">
         <span class="sa-kicker">{article.meta}</span>
-        <h1 class="sa-title">{t[article.titleKey]}</h1>
+        <h1 class={t[article.titleKey].length > 40 ? 'sa-title sa-title--long' : 'sa-title'}>{t[article.titleKey]}</h1>
         <span class="sa-byline">{byline[lang] ?? byline.en}</span>
       </div>
     </header>
 
     <div class="sa-body">
       <div class="sa-wrap sa-reveal">
-        <p class="sa-lead">{t[article.descKey]}</p>
+        {textLang && textLang !== lang && <p class="sa-inlang">{inItalian[lang]}</p>}
+        <p class="sa-lead" lang={textLang}>{t[article.descKey]}</p>
         <div class="sa-leadrule"></div>
+
+        {long && (
+          <Fragment>
+            {long.blocks.map((b: any) => (
+              b.p ? <p class="sa-p" lang={textLang} set:html={withNotes(b.p)} />
+              : b.pull ? <p class="sa-pull" lang={textLang}>{b.pull}</p>
+              : (
+                <figure class="sa-figure" lang={textLang}>
+                  <img src={pic(b.img, 1600)} alt={b.alt} width="3" height="2" loading="lazy" />
+                  <figcaption>{b.caption}</figcaption>
+                </figure>
+              )
+            ))}
+          </Fragment>
+        )}
 
         {paras.map((p, i) => (
           <>
@@ -63,6 +86,26 @@ const allNotes: Record<string, string> = { en: 'All Notes', it: 'Tutte le Notes'
           </figure>
         )}
 
+        {long && (
+          <Fragment>
+            <div class="sa-gallery" lang={textLang}>
+              <div class="sa-track" tabindex="0">
+                {long.gallery.map((g) => <img src={pic(g.img, 1600)} alt={g.alt} width="3" height="2" loading="lazy" />)}
+              </div>
+              <div class="sa-slidenav">
+                <button type="button" class="sa-prev" aria-label="Foto precedente">←</button>
+                <span class="sa-count" aria-live="polite">1 / {long.gallery.length}</span>
+                <button type="button" class="sa-next" aria-label="Foto successiva">→</button>
+              </div>
+            </div>
+            <p class="sa-pull" lang={textLang}>{long.closing}</p>
+            <p class="sa-signoff" lang={textLang}>{long.signoff}</p>
+            <ol class="sa-notes" lang={textLang}>
+              {long.footnotes.map((n, i) => <li id={`n${i + 1}`}>{n} <a href={`#r${i + 1}`} aria-label="↩">↩</a></li>)}
+            </ol>
+          </Fragment>
+        )}
+
         {article.sourceUrl && (
           <div class="sa-source">
             <a href={article.sourceUrl} target="_blank" rel="noopener">
@@ -76,7 +119,38 @@ const allNotes: Record<string, string> = { en: 'All Notes', it: 'Tutte le Notes'
         </div>
       </div>
     </div>
+    <NotesSubscribe lang={lang} />
   </main>
+  {long && (
+    <script is:inline>
+      (function () {
+        var box = document.querySelector('.sa-gallery');
+        if (!box) return;
+        var track = box.querySelector('.sa-track'), pics = track.querySelectorAll('img');
+        var prev = box.querySelector('.sa-prev'), next = box.querySelector('.sa-next'), count = box.querySelector('.sa-count');
+        var left = function (i) { return pics[i].offsetLeft - (track.clientWidth - pics[i].clientWidth) / 2; };
+        var now = function () {
+          var best = 0;
+          for (var i = 1; i < pics.length; i++) if (Math.abs(left(i) - track.scrollLeft) < Math.abs(left(best) - track.scrollLeft)) best = i;
+          return best;
+        };
+        var update = function () {
+          var i = now();
+          count.textContent = (i + 1) + ' / ' + pics.length;
+          prev.disabled = i === 0;
+          next.disabled = i === pics.length - 1;
+        };
+        var go = function (step) {
+          var i = Math.max(0, Math.min(pics.length - 1, now() + step));
+          track.scrollTo({ left: left(i), behavior: 'smooth' });
+        };
+        prev.addEventListener('click', function () { go(-1); });
+        next.addEventListener('click', function () { go(1); });
+        track.addEventListener('scroll', function () { requestAnimationFrame(update); }, { passive: true });
+        update();
+      })();
+    </script>
+  )}
 </Base>
 
 <style>
@@ -108,6 +182,27 @@ const allNotes: Record<string, string> = { en: 'All Notes', it: 'Tutte le Notes'
   .sa-figure img { display: block; width: 100%; height: auto; }
   .sa-figure figcaption { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); text-align: center; margin-top: 14px; }
 
+  .sa-title.sa-title--long { font-size: clamp(28px, 4vw, 58px); line-height: 1.08; max-width: 22ch; }
+  .sa-inlang { text-align: center; font-family: var(--display); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
+  .sa-p :global(sup) { font-size: 0.65em; line-height: 0; }
+  .sa-p :global(sup a) { color: var(--accent); text-decoration: none; padding: 0 2px; }
+  .sa-pull { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(24px, 3.4vw, 40px); line-height: 1.2; text-align: center; color: var(--ink); margin: clamp(48px, 8vh, 88px) 0; }
+  .sa-figure img[width] { aspect-ratio: 3 / 2; object-fit: cover; }
+  /* sliding gallery, wider than the text, with the next picture peeking in */
+  .sa-gallery { width: min(1200px, 100vw, max(100svh - 190px, 320px) * 1.74); margin: clamp(56px, 9vh, 104px) 0 0 50%; transform: translateX(-50%); }
+  .sa-track { position: relative; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 7%; scrollbar-width: none; }
+  .sa-track::-webkit-scrollbar { display: none; }
+  .sa-track img { flex: 0 0 100%; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; scroll-snap-align: center; }
+  .sa-slidenav { display: flex; align-items: center; justify-content: center; gap: 26px; margin-top: 16px; font-family: var(--display); }
+  .sa-slidenav button { background: none; border: 1px solid var(--line); color: var(--ink); width: 46px; height: 46px; font: 300 20px var(--display); cursor: pointer; }
+  .sa-slidenav button:disabled { opacity: 0.3; cursor: default; }
+  .sa-count { min-width: 4.5em; text-align: center; font-size: 12px; letter-spacing: 0.24em; color: var(--muted); }
+  .sa-reveal.reveal-on > .sa-gallery, .sa-reveal.reveal-on > .sa-gallery.in { transform: translateX(-50%); }
+  .sa-signoff { text-align: center; font-family: var(--display); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
+  .sa-notes { margin: clamp(48px, 8vh, 80px) 0 0; padding: 24px 0 0 18px; border-top: 1px solid var(--line); font-family: var(--serif); font-size: 14px; line-height: 1.6; color: var(--muted); }
+  .sa-notes li { margin-bottom: 10px; }
+  .sa-notes a { color: var(--accent); text-decoration: none; }
+  @media (max-width: 600px) { .sa-gallery { gap: 4px; } .sa-gallery img, .sa-gallery img:nth-child(n+5) { grid-column: span 3; } .sa-gallery img:first-child, .sa-gallery img:last-child { grid-column: 1 / -1; } }
   .sa-source { margin-top: clamp(40px, 6vh, 64px); text-align: center; }
   .sa-source a { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 4px; }
   .sa-source a:hover { color: var(--accent); }

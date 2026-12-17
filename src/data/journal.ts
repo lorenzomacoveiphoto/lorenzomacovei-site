@@ -1,5 +1,7 @@
 // Metadati degli articoli del Diario. Ogni articolo ha uno slug PER LINGUA,
 // così l'URL è localizzato (es. IT /journal/ogni-foto-e-una-finestra).
+import { luang } from './luang-prabang';
+
 export type Lang = 'en' | 'it' | 'es';
 
 export interface Article {
@@ -19,12 +21,33 @@ export interface Article {
   midCaption?: string; // didascalia opzionale per midImage
   sourceUrl?: string; // link opzionale all'originale (es. Substack)
   endImage?: string; // immagine di chiusura opzionale
+  // articoli lunghi: testo, foto e galleria in un file dati a parte
+  long?: typeof luang;
+  textLang?: Lang; // lingua del testo, se non è tradotto
   draft?: boolean; // bozza: pagina generata ma esclusa da elenchi e sitemap
 }
 
 const CDN = 'https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto';
 
 export const articles: Article[] = [
+  {
+    id: 'luang-prabang',
+    type: 'story',
+    date: '2026-11-29',
+    slugs: {
+      en: 'luang-prabang-and-the-ghosts',
+      it: 'luang-prabang-e-i-fantasmi-di-un-popolo',
+      es: 'luang-prabang-y-los-fantasmas',
+    },
+    meta: 'Laos · Luang Prabang · 2026',
+    cover: `${CDN}/v1797466327/DSCF0844_cimou5.jpg`,
+    hero: `${CDN}/c_limit,w_2400/v1797466327/DSCF0844_cimou5.jpg`,
+    titleKey: 'article_luang_title',
+    descKey: 'article_luang_desc',
+    sourceUrl: 'https://lorenzomacovei.substack.com/p/luang-prabang-e-i-fantasmi-di-un',
+    long: luang,
+    textLang: 'it',
+  },
   {
     id: 'antalya',
     type: 'story',
