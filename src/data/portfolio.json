@@ -983,7 +983,8 @@
       "w": 2668,
       "h": 2048,
       "color": "#626360",
-      "medium": "film"
+      "medium": "film",
+      "year": 2026
     },
     {
       "type": "image",
@@ -1066,7 +1067,8 @@
       "w": 2047,
       "h": 1365,
       "color": "#7d7d7d",
-      "year": 2026
+      "year": 2026,
+      "medium": "digital"
     },
     {
       "type": "image",
@@ -1080,7 +1082,8 @@
       "h": 1024,
       "color": "#8e7970",
       "pos": 2,
-      "year": 2026
+      "year": 2026,
+      "medium": "digital"
     },
     {
       "type": "image",
@@ -1094,7 +1097,8 @@
       "h": 1024,
       "color": "#825851",
       "pos": 4,
-      "year": 2026
+      "year": 2026,
+      "medium": "digital"
     },
     {
       "type": "image",
@@ -1107,7 +1111,22 @@
       "w": 1536,
       "h": 1024,
       "color": "#4d322e",
-      "year": 2026
+      "year": 2026,
+      "medium": "digital"
+    },
+    {
+      "type": "image",
+      "src": "https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1797536452/IMG_1152_fine_art_BW_j9mkjt.jpg",
+      "no": 80,
+      "name": "Under the Flags",
+      "loc": "People · COP30 Belém",
+      "category": "people",
+      "location": "COP30 Belém",
+      "w": 2048,
+      "h": 1365,
+      "color": "#3d3d3d",
+      "medium": "digital",
+      "year": 2025
     }
   ]
 }
