@@ -64,7 +64,7 @@ const c = C[(lang as L)] ?? C.en;
         {list.map((a) => (
           <a class="nx-card" href={articlePath(a, lang as L)}>
             <div class="nx-poster">
-              <span class={posterOf(a).length > 11 ? 'nx-poster-word is-long' : 'nx-poster-word'} aria-hidden="true">{posterOf(a)}</span>
+              <span class="nx-poster-word" aria-hidden="true">{posterOf(a)}</span>
               <div class="nx-card-media">
                 <img src={a.cover} alt={t[a.titleKey]} loading="lazy" />
               </div>
@@ -130,7 +130,6 @@ const c = C[(lang as L)] ?? C.en;
   /* poster scales to its own width (container query) so it works in 1–4 columns */
   .nx-poster { position: relative; overflow: hidden; background: var(--accent); container-type: inline-size; padding: clamp(18px, 5cqi, 44px) clamp(18px, 6cqi, 60px) clamp(34px, 9cqi, 72px); }
   .nx-poster-word { display: block; position: relative; z-index: 0; text-align: center; font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(34px, 20cqi, 150px); line-height: 0.82; color: #fbf9f4; white-space: nowrap; }
-  .nx-poster-word.is-long { font-size: clamp(26px, 14.5cqi, 112px); line-height: 1; }
   .nx-card-media { position: relative; z-index: 1; overflow: hidden; margin: clamp(-30px, -5cqi, -18px) auto 0; width: 100%; height: clamp(200px, 60cqi, 380px); }
   .nx-card-media > img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s cubic-bezier(0.165,0.84,0.44,1); }
   .nx-card:hover .nx-card-media > img { transform: scale(1.05); }
@@ -160,6 +159,38 @@ const c = C[(lang as L)] ?? C.en;
   #top-nav { transform: translateY(-105%); transition: transform 0.45s cubic-bezier(0.22,1,0.36,1); pointer-events: none; }
   body.nx-navshown #top-nav { transform: translateY(0); pointer-events: auto; }
 </style>
+
+<script is:inline>
+  // The big word on each card stays narrower than its photo, and the photo covers
+  // the same share of the letters on every card, whatever the name or the screen.
+  (function () {
+    var posters = [].slice.call(document.querySelectorAll('.nx-poster'));
+    var ctx = document.createElement('canvas').getContext('2d');
+    function fit() {
+      posters.forEach(function (p) {
+        var word = p.querySelector('.nx-poster-word'), media = p.querySelector('.nx-card-media');
+        word.style.fontSize = ''; media.style.marginTop = '';
+        var range = document.createRange(); range.selectNodeContents(word);
+        var width = range.getBoundingClientRect().width, room = media.clientWidth * 0.95;
+        var size = parseFloat(getComputedStyle(word).fontSize);
+        if (width > room) { size = size * room / width; word.style.fontSize = size + 'px'; }
+        var mark = document.createElement('i');
+        mark.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+        word.appendChild(mark);
+        var baseline = mark.getBoundingClientRect().top;
+        word.removeChild(mark);
+        ctx.font = '700 ' + size + 'px Oswald';
+        var cap = ctx.measureText('H').actualBoundingBoxAscent;
+        var move = baseline - cap * 0.33 - media.getBoundingClientRect().top;
+        media.style.marginTop = (parseFloat(getComputedStyle(media).marginTop) + move) + 'px';
+      });
+    }
+    fit();
+    if (document.fonts) document.fonts.load('700 40px Oswald').then(fit);
+    var timer;
+    addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(fit, 120); });
+  })();
+</script>
 
 <script is:inline>
   (function () {
