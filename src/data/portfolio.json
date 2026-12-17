@@ -76,7 +76,8 @@
       "location": "Amazon",
       "w": 4896,
       "h": 3264,
-      "color": "#6f6f6b"
+      "color": "#6f6f6b",
+      "hidden": true
     },
     {
       "type": "image",
