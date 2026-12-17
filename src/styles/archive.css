@@ -46,6 +46,7 @@
 .lc-page #ar-view img[hidden], #ar-view video[hidden] { display: none; }
 #ar-view figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; padding: 0 16px; font-weight: 300; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; text-align: center; }
 .ar-cardno { color: #c56a45; }
+.ar-cardno:empty { display: none; }
 .ar-where { opacity: .55; }
 .lc-page .ar-series { border-bottom: 1px solid rgba(246,241,230,.4); }
 .ar-series[hidden] { display: none; }
