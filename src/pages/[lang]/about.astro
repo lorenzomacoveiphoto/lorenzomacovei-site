@@ -49,6 +49,16 @@ const t = i18n[lang];
     #page-about .about-contact-footer { margin-top: 2.6vh; padding-top: 2vh; }
   }
 
+  /* a scene of its own for the clip: muted, looping, cropped; wide screens beside a line of words, phones under the bio */
+  #page-about .about-clip { display: block; width: 100%; height: auto; aspect-ratio: 360 / 461; object-fit: cover; background: #111; }
+  @media (min-width: 761px) { #page-about .about-sclip { display: flex; align-items: center; justify-content: center; padding-top: 66px; box-sizing: border-box; } }
+  @media (max-width: 760px) { #page-about .about-sclip { display: none; } }
+  #page-about .about-clipfig { margin: 0; display: flex; align-items: center; gap: clamp(32px, 6vw, 96px); }
+  #page-about .about-clipfig video { width: auto; height: min(68vh, 480px); border: 1px solid rgba(246,241,230,.28); }
+  #page-about .about-clipfig figcaption, #page-about .m-about-clip figcaption { font-family: var(--display); font-weight: 700; text-transform: uppercase; line-height: 1.1; letter-spacing: .005em; font-size: clamp(30px, 4vw, 58px); max-width: 9ch; color: #f4f0e8; }
+  #page-about .m-about-clip { margin: 44px 0 40px; }
+  #page-about .m-about-clip video { width: 72%; max-width: 300px; margin: 0 auto 16px; border: 1px solid rgba(246,241,230,.28); }
+  #page-about .m-about-clip figcaption { font-size: 22px; max-width: none; text-align: center; }
   /* one face, like the rest of the site: Oswald; reading text is light and a little larger */
   #page-about, #page-about #sceneBio { --serif: var(--display); --mono: var(--display); --body: var(--display); font-family: var(--display); }
   #page-about :is(p, input, textarea, select, button, a, span, div, label, li) { font-family: var(--display); }
@@ -93,6 +103,18 @@ const t = i18n[lang];
 </style>
 
 <script is:inline src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script is:inline>
+  (function () {
+    var vids = [].slice.call(document.querySelectorAll('.about-clip'));
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { vids.forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); }); return; }
+    // the clip plays only while it is on screen, and starts over if a browser ever stops it
+    vids.forEach(function (v) {
+      v.muted = true; v.loop = true;
+      v.addEventListener('ended', function () { v.currentTime = 0; v.play().catch(function () {}); });
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) v.play().catch(function () {}); else v.pause(); }); }, { threshold: 0.2 }).observe(v);
+    });
+  })();
+</script>
 <script is:inline>
   (function () {
     try { if (window.emailjs) emailjs.init('GSxU9XygDuEyTovjf'); } catch (e) {}
