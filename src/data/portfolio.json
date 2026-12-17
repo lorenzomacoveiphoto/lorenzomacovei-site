@@ -183,7 +183,8 @@
       "w": 1545,
       "h": 1024,
       "color": "#45473a",
-      "medium": "film"
+      "medium": "film",
+      "year": 2025
     },
     {
       "type": "image",
@@ -392,7 +393,8 @@
       "w": 2558,
       "h": 1964,
       "color": "#3c4a3e",
-      "medium": "film"
+      "medium": "film",
+      "year": 2025
     },
     {
       "type": "image",
@@ -504,7 +506,8 @@
       "w": 3089,
       "h": 2048,
       "color": "#38474e",
-      "medium": "film"
+      "medium": "film",
+      "year": 2025
     },
     {
       "type": "image",
@@ -993,7 +996,8 @@
       "w": 2668,
       "h": 2048,
       "color": "#747474",
-      "medium": "film"
+      "medium": "film",
+      "year": 2026
     },
     {
       "type": "image",
@@ -1006,7 +1010,8 @@
       "w": 2668,
       "h": 2048,
       "color": "#5b5b5b",
-      "medium": "film"
+      "medium": "film",
+      "year": 2026
     },
     {
       "type": "image",
@@ -1019,7 +1024,8 @@
       "w": 2609,
       "h": 1984,
       "color": "#8c8b84",
-      "medium": "film"
+      "medium": "film",
+      "year": 2026
     },
     {
       "type": "image",
