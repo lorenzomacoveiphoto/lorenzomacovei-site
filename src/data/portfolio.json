@@ -1070,7 +1070,8 @@
       "location": "India",
       "w": 1536,
       "h": 1024,
-      "color": "#825851"
+      "color": "#825851",
+      "pos": 4
     },
     {
       "type": "image",
