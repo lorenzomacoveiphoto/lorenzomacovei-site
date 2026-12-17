@@ -49,6 +49,10 @@ const t = i18n[lang];
     #page-about .about-contact-footer { margin-top: 2.6vh; padding-top: 2vh; }
   }
 
+  /* a small clip in the corner of the portrait: muted, looping, cropped so no street details show */
+  #page-about .about-clip { position: absolute; left: clamp(14px, 2vw, 28px); bottom: clamp(14px, 2.4vw, 32px); width: clamp(104px, 9.5vw, 168px); aspect-ratio: 360 / 461; object-fit: cover; display: block; border: 1px solid rgba(246,241,230,.5); box-shadow: 0 10px 30px rgba(0,0,0,.35); background: #111; z-index: 2; }
+  #page-about .m-about-photo-block { position: relative; }
+  @media (max-width: 760px) { #page-about .about-clip { left: 12px; bottom: 12px; width: 27%; } }
   /* one face, like the rest of the site: Oswald; reading text is light and a little larger */
   #page-about, #page-about #sceneBio { --serif: var(--display); --mono: var(--display); --body: var(--display); font-family: var(--display); }
   #page-about :is(p, input, textarea, select, button, a, span, div, label, li) { font-family: var(--display); }
@@ -93,6 +97,7 @@ const t = i18n[lang];
 </style>
 
 <script is:inline src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script is:inline>if (matchMedia('(prefers-reduced-motion: reduce)').matches) [].forEach.call(document.querySelectorAll('.about-clip'), function (v) { v.removeAttribute('autoplay'); v.pause(); });</script>
 <script is:inline>
   (function () {
     try { if (window.emailjs) emailjs.init('GSxU9XygDuEyTovjf'); } catch (e) {}
