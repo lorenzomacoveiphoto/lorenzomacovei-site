@@ -17,7 +17,8 @@
       "w": 1545,
       "h": 1024,
       "color": "#463a3a",
-      "medium": "film"
+      "medium": "film",
+      "year": 2025
     },
     {
       "type": "image",
@@ -140,7 +141,8 @@
       "w": 1545,
       "h": 1024,
       "color": "#374751",
-      "medium": "film"
+      "medium": "film",
+      "year": 2025
     },
     {
       "type": "image",
@@ -348,7 +350,8 @@
       "w": 3090,
       "h": 2048,
       "color": "#3d4a48",
-      "medium": "film"
+      "medium": "film",
+      "year": 2025
     },
     {
       "type": "image",
