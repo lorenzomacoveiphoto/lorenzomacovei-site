@@ -33,7 +33,15 @@ const pad = (n: number) => String(n).padStart(3, '0');
 const placeName = (p: string) => placeNames[p]?.[lang] ?? p;
 const themes = ['nature', 'people', 'places'];
 const themeOf = (i: Item) => (themes.includes(i.category) ? i.category : 'places');
-const groups = themes.map((k) => ({ k, label: t[`cat_${k}`] ?? k, list: sheet.filter((i) => themeOf(i) === k) }));
+// numbers stay for good, but the newest pictures are spread through each theme instead of piling up at the end
+const mixIn = <T extends { no: number }>(list: T[]) => {
+  const old = list.filter((i) => i.no <= 60), fresh = list.filter((i) => i.no > 60);
+  if (!fresh.length) return old;
+  const out = [...old], gap = (old.length + 1) / (fresh.length + 1);
+  fresh.forEach((f, n) => out.splice(Math.min(out.length, Math.round(gap * (n + 1)) + n), 0, f));
+  return out;
+};
+const groups = themes.map((k) => ({ k, label: t[`cat_${k}`] ?? k, list: mixIn(sheet.filter((i) => themeOf(i) === k)) }));
 const cover = sized(sheet.find((i) => i.type === 'image')!.src, 1400);
 ---
 <Base lang={lang} page="archive" title={`${c.archive} · Lorenzo Macovei`} description={words.description} image={cover}>
