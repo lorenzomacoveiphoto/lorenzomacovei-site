@@ -5,7 +5,7 @@ export const TITLE = 'Luogo Comune / Common Place';
 export const base = (l: string) => `/${l}/luogo-comune`;
 
 // Upright pictures; the others are landscape (3:2).
-const upright = new Set(['window', 'straps', 'berths', 'hammocks', 'dock', 'railing']);
+const upright = new Set(['window', 'straps', 'berths', 'hammocks', 'railing']);
 export const ratio = (n: string) => (upright.has(n) ? 0.67 : 1.5);
 export const big = (n: string) => `/luogo-comune/${n}.jpg`;
 export const small = (n: string) => `/luogo-comune/s/${n}.jpg`;
@@ -27,7 +27,7 @@ export const rows = [
 export const scenes: [string, number, number, number, number][][] = [
   [['platform', 4, 6, 54, 0.04], ['straps', 63, 2, 32, 0.11], ['tram', 30, 56, 58, 0.07]],
   [['berths', 6, 4, 35, 0.11], ['wrapped', 45, 28, 51, 0.04]],
-  [['hammocks', 60, 4, 35, 0.04], ['dock', 5, 14, 32, 0.11], ['meal', 20, 66, 60, 0.07]],
+  [['hammocks', 60, 4, 35, 0.04], ['dock', 5, 20, 52, 0.11], ['meal', 20, 66, 60, 0.07]],
   [['women', 4, 4, 64, 0.04], ['girl', 38, 52, 58, 0.1]],
   [['suitcases', 4, 4, 48, 0.1], ['seller', 33, 42, 63, 0.04], ['bank', 5, 90, 52, 0.09]],
   [['legs', 40, 4, 57, 0.09], ['railing', 4, 28, 33, 0.04]],
