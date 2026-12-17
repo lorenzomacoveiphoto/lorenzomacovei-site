@@ -920,15 +920,15 @@
     },
     {
       "type": "image",
-      "src": "/notes-hero.webp",
+      "src": "https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1797537481/ea880a6c-7057-4021-95a1-71f21ac06e62_reegr4.jpg",
       "no": 76,
       "name": "Misty Pillars",
       "loc": "Nature · China",
       "category": "nature",
       "location": "China",
-      "w": 1536,
-      "h": 1024,
-      "color": "#8f8e8e"
+      "w": 2047,
+      "h": 1365,
+      "color": "#7d7d7d"
     },
     {
       "type": "image",
