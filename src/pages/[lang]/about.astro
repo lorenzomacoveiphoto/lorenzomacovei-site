@@ -49,6 +49,14 @@ const t = i18n[lang];
     #page-about .about-contact-footer { margin-top: 2.6vh; padding-top: 2vh; }
   }
 
+  /* wide screens: the link to the article sits on the portrait, where it is seen as soon as the page opens */
+  #page-about .about-read-pic { display: none; }
+  @media (min-width: 761px) {
+    #page-about .about-s1-text .about-read-link { display: none; }
+    #page-about .about-s1-img::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; background: linear-gradient(to top, rgba(10,10,10,.72), rgba(10,10,10,0)); z-index: 1; pointer-events: none; }
+    #page-about .about-read-pic { display: inline-block; position: absolute; z-index: 2; left: clamp(20px, 2.6vw, 40px); bottom: clamp(22px, 4vh, 44px); font: 400 clamp(13px, 1.1vw, 16px) var(--display); letter-spacing: .22em; text-transform: uppercase; color: #f4f0e8; text-decoration: none; padding-bottom: 8px; border-bottom: 1px solid rgba(244,240,232,.6); transition: color .25s, border-color .25s; }
+    #page-about .about-read-pic:hover { color: #c56a45; border-color: #c56a45; }
+  }
   /* a scene of its own for the clip: muted, looping, cropped; wide screens beside a line of words, phones under the bio */
   #page-about .about-clip { display: block; width: 100%; height: auto; aspect-ratio: 360 / 461; object-fit: cover; background: #111; }
   @media (min-width: 761px) { #page-about .about-sclip { display: flex; align-items: center; justify-content: center; padding-top: 66px; box-sizing: border-box; } }
