@@ -734,6 +734,66 @@
       "w": 4774,
       "h": 3182,
       "color": "#7a5226"
+    },
+    {
+      "type": "image",
+      "src": "https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1797535191/DSCF1578_edit_16bit_uwgvwf.jpg",
+      "no": 61,
+      "name": "Gold on Still Water",
+      "loc": "Places · India",
+      "category": "places",
+      "location": "India",
+      "w": 4935,
+      "h": 3262,
+      "color": "#ae9f87"
+    },
+    {
+      "type": "image",
+      "src": "https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1797535169/DSCF1581_abn8sw.jpg",
+      "no": 62,
+      "name": "Morning on the Water",
+      "loc": "Places · India",
+      "category": "places",
+      "location": "India",
+      "w": 4900,
+      "h": 3210,
+      "color": "#a08f7a"
+    },
+    {
+      "type": "image",
+      "src": "https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1797535265/DSCF1582_p16iy5.jpg",
+      "no": 63,
+      "name": "The Boatman",
+      "loc": "People · India",
+      "category": "people",
+      "location": "India",
+      "w": 4850,
+      "h": 3132,
+      "color": "#9f8e75"
+    },
+    {
+      "type": "image",
+      "src": "https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1797535012/DSCF1591_rwerau.jpg",
+      "no": 64,
+      "name": "Steady Hands",
+      "loc": "People · India",
+      "category": "people",
+      "location": "India",
+      "w": 2629,
+      "h": 4348,
+      "color": "#9b8b6d"
+    },
+    {
+      "type": "image",
+      "src": "https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1797535018/DSCF1619_sweisg.jpg",
+      "no": 65,
+      "name": "Facing the Gold",
+      "loc": "Places · India",
+      "category": "places",
+      "location": "India",
+      "w": 2628,
+      "h": 3160,
+      "color": "#76665e"
     }
   ]
 }
