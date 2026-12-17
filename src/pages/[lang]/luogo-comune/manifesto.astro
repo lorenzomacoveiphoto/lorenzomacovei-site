@@ -9,6 +9,7 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as L;
 const c = copy[lang];
 const see = { en: 'See the pictures', it: 'Guarda le foto', es: 'Ver las fotos' }[lang];
+const titles = {"en": ["The non-place", "Looking closer", "Two meanings", "Who built the carriage", "So far"], "it": ["Il non luogo", "Guardare meglio", "Due significati", "Chi ha costruito la carrozza", "Finora"], "es": ["El no lugar", "Mirar de cerca", "Dos significados", "Quién construyó el vagón", "Hasta ahora"]}[lang];
 
 // The manifesto, in the author's own words (Italian and Spanish are translations).
 const paras = ({
@@ -45,15 +46,14 @@ const paras = ({
       <h1><span class="lc-nw">Luogo Comune /</span> <span class="lc-nw">Common Place</span></h1>
     </section>
     <figure class="lc-fig lc-f1" data-drift="40"><img src={big('tram')} alt={altOf('tram')} width="2200" height="1421" /></figure>
-    <section class="lc-part a"><p set:html={paras[0]} /></section>
-    <section class="lc-part b"><p set:html={paras[1]} /></section>
-    <section class="lc-part a"><p set:html={paras[2]} /></section>
+    <section class="lc-part a"><h2>{titles[0]}</h2><p set:html={paras[0]} /><p set:html={paras[1]} /></section>
+    <section class="lc-part b"><h2>{titles[1]}</h2><p set:html={paras[2]} /></section>
     <figure class="lc-fig lc-f3" data-drift="70"><img src={big('hammocks')} alt={altOf('hammocks')} width="1333" height="2000" loading="lazy" /></figure>
-    <section class="lc-part b"><p set:html={paras[3]} /></section>
+    <section class="lc-part a"><h2>{titles[2]}</h2><p set:html={paras[3]} /></section>
     <figure class="lc-fig lc-f2" data-drift="60"><img src={big('bank')} alt={altOf('bank')} width="2200" height="1466" loading="lazy" /></figure>
-    <section class="lc-part a"><p set:html={paras[4]} /></section>
+    <section class="lc-part b"><h2>{titles[3]}</h2><p set:html={paras[4]} /></section>
     <figure class="lc-fig lc-f4" data-drift="40"><img src={big('exit')} alt={altOf('exit')} width="2200" height="1466" loading="lazy" /></figure>
-    <section class="lc-part b"><p set:html={paras[5]} /></section>
+    <section class="lc-part a"><h2>{titles[4]}</h2><p set:html={paras[5]} /></section>
     <a class="lc-go lc-end" href={`${base(lang)}/`}><span>{see}</span></a>
   </div>
 </Base>
