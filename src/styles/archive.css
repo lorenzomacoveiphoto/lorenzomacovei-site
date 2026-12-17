@@ -31,6 +31,7 @@
 @media (hover: hover) {
   .ar-cell:hover .ar-ph img, .ar-cell:hover video { transform: scale(1.035); filter: brightness(.55); }
   .ar-cell:hover .ar-over { opacity: 1; }
+  .lc-js .ar-cell.in:hover .ar-ph img { transform: scale(1.035); filter: brightness(.55); }
 }
 .ar-cell:hover .ar-no, .ar-cell:focus-visible .ar-no { color: #c56a45; }
 
@@ -52,7 +53,6 @@
 @media (max-width: 760px) {
   .ar-sheet, .ar-sheet.cols { gap: 8px; }
   .ar-col { gap: 12px; }
-  .ar-over { display: none; }
   .lc-page #ar-view img, #ar-view video { max-width: 96vw; max-height: 74svh; }
   .ar-prev, .ar-next { top: auto !important; bottom: 14px; transform: none !important; }
   .ar-prev { left: 18px; } .ar-next { right: 18px; }
