@@ -1,7 +1,8 @@
 ---
 // Sign up for the Notes by email. The form opens Substack with the address filled in;
 // nothing is loaded from Substack until the reader presses the button.
-const { lang } = Astro.props as { lang: string };
+// "middle" is the slimmer version that sits halfway through a list or an article.
+const { lang, middle = false } = Astro.props as { lang: string; middle?: boolean };
 const home = 'https://lorenzomacovei.substack.com';
 const words = {
   en: { line: 'New Notes in your inbox', field: 'Your email', button: 'Subscribe', link: 'Borderless Notes on Substack' },
@@ -9,7 +10,7 @@ const words = {
   es: { line: 'Las nuevas Notes en tu correo', field: 'Tu email', button: 'Suscribirme', link: 'Borderless Notes en Substack' },
 }[lang as 'en' | 'it' | 'es'];
 ---
-<aside class="ns">
+<aside class={middle ? 'ns ns-middle' : 'ns'}>
   <p class="ns-line">{words.line}</p>
   <form action={`${home}/subscribe`} method="get" target="_blank" rel="noopener">
     <input type="email" name="email" required autocomplete="email" placeholder={words.field} aria-label={words.field} />
@@ -20,6 +21,8 @@ const words = {
 
 <style>
   .ns { max-width: 560px; margin: 0 auto; padding: clamp(48px, 9vh, 96px) 20px; text-align: center; font-family: var(--display); text-transform: uppercase; color: #f3efe6; }
+  .ns-middle { grid-column: 1 / -1; width: 100%; max-width: 620px; justify-self: center; margin: clamp(12px, 3vh, 36px) auto; padding: clamp(30px, 5vh, 52px) 0; border-top: 1px solid rgba(243,239,230,0.16); border-bottom: 1px solid rgba(243,239,230,0.16); }
+  .ns-middle .ns-line { font-size: clamp(20px, 2.4vw, 27px); margin-bottom: 18px; }
   .ns-line { margin: 0 0 22px; font-weight: 700; font-size: clamp(24px, 3.4vw, 36px); line-height: 1.2; }
   .ns form { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
   .ns input { flex: 1 1 220px; min-width: 0; padding: 14px 16px; background: transparent; border: 1px solid rgba(243,239,230,0.34); border-radius: 0; color: inherit; font: 300 16px var(--display); }

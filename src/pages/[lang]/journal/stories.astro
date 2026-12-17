@@ -61,7 +61,8 @@ const c = C[(lang as L)] ?? C.en;
       </div>
 
       <div class="nx-cards">
-        {list.map((a) => (
+        {list.map((a, i) => (
+          <>
           <a class="nx-card" href={articlePath(a, lang as L)}>
             <div class="nx-poster">
               <span class="nx-poster-word" aria-hidden="true">{posterOf(a)}</span>
@@ -77,6 +78,8 @@ const c = C[(lang as L)] ?? C.en;
               <span class="nx-card-read">{t.article_read ?? 'Read'} <span class="nx-arrow">→</span></span>
             </div>
           </a>
+          {i === 1 && <NotesSubscribe lang={lang as string} middle />}
+          </>
         ))}
       </div>
     </section>
@@ -124,7 +127,7 @@ const c = C[(lang as L)] ?? C.en;
   .nx-rule { flex: 1; height: 1px; background: var(--line); }
   .nx-rulehead-t { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(30px, 6vw, 86px); line-height: 1; color: var(--ink); margin: 0; white-space: nowrap; }
 
-  .nx-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); gap: clamp(34px, 3.4vw, 60px) clamp(22px, 2vw, 38px); align-items: start; }
+  .nx-cards { display: grid; grid-auto-flow: row dense; grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); gap: clamp(34px, 3.4vw, 60px) clamp(22px, 2vw, 38px); align-items: start; }
   .nx-card { display: block; text-decoration: none; color: inherit; }
 
   /* poster scales to its own width (container query) so it works in 1–4 columns */

@@ -22,6 +22,10 @@ const textLang = article.textLang;
 const inItalian: Record<string, string> = { en: 'Written in Italian', es: 'Escrito en italiano' };
 const pic = (path: string, w: number) => `https://res.cloudinary.com/dligvuje7/image/upload/c_limit,w_${w},q_auto,f_auto/${path}.jpg`;
 // footnote marks in the text, [^1], become links to the notes at the end
+const middlePic = long ? long.blocks.filter((b: any) => b.img)[2] : null;
+// never between a section heading (a short question) and its text: go above the heading
+const headingAt = paras.findIndex((p, i) => i > 0 && p.length < 90 && p.trim().endsWith('?') && Math.abs(i - count / 2) <= 2);
+const middlePara = headingAt > 0 ? headingAt - 1 : Math.floor(count / 2) - 1;
 const withNotes = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\[\^(\d+)\]/g, '<sup><a id="r$1" href="#n$1">$1</a></sup>');
 const allNotes: Record<string, string> = { en: 'All Notes', it: 'Tutte le Notes', es: 'Todas las Notes' };
 ---
@@ -54,16 +58,17 @@ const allNotes: Record<string, string> = { en: 'All Notes', it: 'Tutte le Notes'
 
         {long && (
           <Fragment>
-            {long.blocks.map((b: any) => (
-              b.p ? <p class="sa-p" lang={textLang} set:html={withNotes(b.p)} />
+            {long.blocks.map((b: any) => (<>
+              {b.p ? <p class="sa-p" lang={textLang} set:html={withNotes(b.p)} />
               : b.pull ? <p class="sa-pull" lang={textLang}>{b.pull}</p>
               : (
                 <figure class="sa-figure" lang={textLang}>
                   <img src={pic(b.img, 1600)} alt={b.alt} width="3" height="2" loading="lazy" />
                   <figcaption>{b.caption}</figcaption>
                 </figure>
-              )
-            ))}
+              )}
+              {b === middlePic && <NotesSubscribe lang={lang} middle />}
+            </>))}
           </Fragment>
         )}
 
@@ -76,6 +81,7 @@ const allNotes: Record<string, string> = { en: 'All Notes', it: 'Tutte le Notes'
                 {article.midCaption && <figcaption>{article.midCaption}</figcaption>}
               </figure>
             )}
+            {i === middlePara && <NotesSubscribe lang={lang} middle />}
           </>
         ))}
 
