@@ -413,7 +413,8 @@
       "location": "Japan",
       "w": 3264,
       "h": 4896,
-      "color": "#3a4a45"
+      "color": "#3a4a45",
+      "hidden": true
     },
     {
       "type": "image",
@@ -425,7 +426,8 @@
       "location": "Japan",
       "w": 4896,
       "h": 3264,
-      "color": "#4a3d48"
+      "color": "#4a3d48",
+      "hidden": true
     },
     {
       "type": "image",
@@ -794,6 +796,126 @@
       "w": 2628,
       "h": 3160,
       "color": "#76665e"
+    },
+    {
+      "type": "image",
+      "src": "https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1797536643/Hong_Kong_-_IMG_6249_2_hslgby.jpg",
+      "no": 66,
+      "name": "Harbour Haze",
+      "loc": "Places · Hong Kong",
+      "category": "places",
+      "location": "Hong Kong",
+      "w": 4896,
+      "h": 3264,
+      "color": "#626b6e"
+    },
+    {
+      "type": "image",
+      "src": "https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1797536553/India_-_Dera_Baba_-_DSCF1481-warm_tm5ryp.jpg",
+      "no": 67,
+      "name": "The Tailor",
+      "loc": "People · India",
+      "category": "people",
+      "location": "India",
+      "w": 4896,
+      "h": 3264,
+      "color": "#434341"
+    },
+    {
+      "type": "image",
+      "src": "https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1797536523/000011300031_axjbjx.jpg",
+      "no": 68,
+      "name": "The Long Colonnade",
+      "loc": "Places · Athens",
+      "category": "places",
+      "location": "Athens",
+      "w": 3089,
+      "h": 2048,
+      "color": "#6a6a6a"
+    },
+    {
+      "type": "image",
+      "src": "https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1797536426/DSCF1475_BW_final_qjdyc9.jpg",
+      "no": 69,
+      "name": "The Elder",
+      "loc": "People · India",
+      "category": "people",
+      "location": "India",
+      "w": 2048,
+      "h": 1365,
+      "color": "#666666"
+    },
+    {
+      "type": "image",
+      "src": "https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1797536286/000099920005_p3xjac.jpg",
+      "no": 70,
+      "name": "The Four Rivers",
+      "loc": "Places · Rome",
+      "category": "places",
+      "location": "Rome",
+      "w": 2668,
+      "h": 2048,
+      "color": "#626360"
+    },
+    {
+      "type": "image",
+      "src": "https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1797536285/000005050003_vgqmbg.jpg",
+      "no": 71,
+      "name": "The Granary",
+      "loc": "Places · Laos",
+      "category": "places",
+      "location": "Laos",
+      "w": 2668,
+      "h": 2048,
+      "color": "#747474"
+    },
+    {
+      "type": "image",
+      "src": "https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1797536285/000005050004_inqdsh.jpg",
+      "no": 72,
+      "name": "The Weaver",
+      "loc": "People · Laos",
+      "category": "people",
+      "location": "Laos",
+      "w": 2668,
+      "h": 2048,
+      "color": "#5b5b5b"
+    },
+    {
+      "type": "image",
+      "src": "https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1797536017/000099920006_graded_eicvzu.jpg",
+      "no": 73,
+      "name": "Baroque Sky",
+      "loc": "Places · Rome",
+      "category": "places",
+      "location": "Rome",
+      "w": 2609,
+      "h": 1984,
+      "color": "#8c8b84"
+    },
+    {
+      "type": "image",
+      "src": "https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1797535926/DSCF1428_kihiw9.jpg",
+      "no": 74,
+      "name": "Shared Window",
+      "loc": "People · India",
+      "category": "people",
+      "location": "India",
+      "w": 4896,
+      "h": 3264,
+      "color": "#1f1f1f"
+    },
+    {
+      "type": "image",
+      "src": "https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1797535913/DSCF1774-color_wrkerz.jpg",
+      "no": 75,
+      "name": "Sleeper Class",
+      "loc": "People · India",
+      "category": "people",
+      "location": "India",
+      "w": 4952,
+      "h": 3288,
+      "color": "#372623"
     }
   ]
 }

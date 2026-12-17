@@ -69,5 +69,5 @@ export const placeNames: Record<string, Partial<Record<L, string>>> = {
   'New York': { es: 'Nueva York' }, Egypt: { it: 'Egitto', es: 'Egipto' }, Iceland: { it: 'Islanda', es: 'Islandia' },
   'Asia Pacific': { it: 'Asia Pacifico', es: 'Asia Pacífico' }, Thailand: { it: 'Thailandia', es: 'Tailandia' },
   Europe: { it: 'Europa', es: 'Europa' }, Ocean: { it: 'Oceano', es: 'Océano' }, Brazil: { it: 'Brasile', es: 'Brasil' },
-  Milano: { es: 'Milán' }, Athens: { it: 'Atene', es: 'Atenas' }, Cairo: { it: 'Il Cairo', es: 'El Cairo' },
+  Milano: { es: 'Milán' }, Rome: { it: 'Roma', es: 'Roma' }, Athens: { it: 'Atene', es: 'Atenas' }, Cairo: { it: 'Il Cairo', es: 'El Cairo' },
 };
