@@ -10,88 +10,50 @@ const lang = Astro.params.lang as L;
 const c = copy[lang];
 const see = { en: 'See the pictures', it: 'Guarda le foto', es: 'Ver las fotos' }[lang];
 
-const m = {
-  en: {
-    lead: 'Public transport is made to be passed through. People keep turning it back into a place.',
-    nonPlace: ['The non-place',
-      'Marc Augé called it the non-place: stations, carriages and platforms where identity is put on hold and people deal with signs rather than with each other.',
-      'I see the opposite. In every culture people stubbornly make it a place again. They sleep, eat, pray, sell and look at each other, each in their own way.'],
-    two: ['Two meanings',
-      'In Italian a <em>luogo comune</em> is a shared place, and also a cliché. The most banal thing there is, the commute, is where a culture shows itself.',
-      'The daily commute is also the smallest and most common border crossing there is. That ties this work to what I keep returning to, borders and migration, and to my mother’s own migration.'],
-    built: ['Who built the carriage',
-      'Many of these systems arrived from somewhere else. A tram in Hong Kong from the British colonial years, now a Cantonese icon. A railway in Laos built by China, with the Bank of China on the headrests. A metro in Delhi financed by Japan.',
-      'I am looking at how long it takes a culture to make an imported machine its own.'],
-    rulesTitle: 'The rules',
-    rules: [
-      'Only inside the vehicle or on its thresholds: doors, platforms, windows. Never the city seen from the bus.',
-      'One visual language. Black and white, shallow depth of field, often through a blurred seat, shoulder or window.',
-      'Countries are mixed by gesture, not sorted by place.',
-      'The things I return to: sleep in public, shared meals, direct looks that break anonymity, the window as a border, doors and boarding.'],
-    soFar: ['So far',
-      'Hong Kong, on the tram. Laos, on the railway to China, on buses and at a songthaew station. India, on the Delhi Metro, on a railway platform and in sleeper class. Brazil, on an Amazon river boat among hammocks.',
-      'Next: Colombia, New York, and Hong Kong again. The project is ongoing since 2025.'],
-  },
-  it: {
-    lead: 'Il trasporto pubblico è fatto per essere attraversato. Le persone continuano a farlo tornare un luogo.',
-    nonPlace: ['Il non luogo',
-      'Marc Augé lo ha chiamato non luogo: stazioni, carrozze e banchine dove l’identità resta in sospeso e si ha a che fare con i segnali più che con le persone.',
-      'Io vedo il contrario. In ogni cultura le persone si ostinano a farne di nuovo un luogo. Dormono, mangiano, pregano, vendono e si guardano, ognuna a modo suo.'],
-    two: ['Due significati',
-      'In italiano un <em>luogo comune</em> è un posto condiviso, e anche un cliché. La cosa più banale che ci sia, il tragitto, è dove una cultura si mostra.',
-      'Il tragitto quotidiano è anche il più piccolo e comune attraversamento di confine che esista. Questo lega il lavoro a ciò a cui continuo a tornare, i confini e la migrazione, e alla migrazione di mia madre.'],
-    built: ['Chi ha costruito la carrozza',
-      'Molti di questi sistemi sono arrivati da altrove. Un tram a Hong Kong degli anni coloniali britannici, oggi un’icona cantonese. Una ferrovia in Laos costruita dalla Cina, con la Bank of China sui poggiatesta. Una metropolitana a Delhi finanziata dal Giappone.',
-      'Guardo quanto tempo impiega una cultura a fare propria una macchina importata.'],
-    rulesTitle: 'Le regole',
-    rules: [
-      'Solo dentro il veicolo o sulle sue soglie: porte, banchine, finestrini. Mai la città vista dall’autobus.',
-      'Un solo linguaggio visivo. Bianco e nero, poca profondità di campo, spesso attraverso un sedile, una spalla o un finestrino sfocati.',
-      'I paesi si mescolano per gesto, non si ordinano per luogo.',
-      'Le cose a cui torno: il sonno in pubblico, i pasti condivisi, gli sguardi diretti che rompono l’anonimato, il finestrino come confine, le porte e la salita a bordo.'],
-    soFar: ['Finora',
-      'Hong Kong, sul tram. Laos, sulla ferrovia verso la Cina, sugli autobus e in una stazione di songthaew. India, sulla metropolitana di Delhi, su una banchina ferroviaria e in sleeper class. Brasile, su un battello in Amazzonia tra le amache.',
-      'Prossime tappe: Colombia, New York e di nuovo Hong Kong. Il progetto è in corso dal 2025.'],
-  },
-  es: {
-    lead: 'El transporte público está hecho para pasar de largo. La gente lo vuelve a convertir en un lugar.',
-    nonPlace: ['El no lugar',
-      'Marc Augé lo llamó no lugar: estaciones, vagones y andenes donde la identidad queda en suspenso y se trata con señales más que con personas.',
-      'Yo veo lo contrario. En todas las culturas la gente se empeña en convertirlo otra vez en un lugar. Duermen, comen, rezan, venden y se miran, cada cual a su manera.'],
-    two: ['Dos significados',
-      'En italiano un <em>luogo comune</em> es un lugar compartido, y también un tópico. Lo más banal que existe, el trayecto, es donde una cultura se muestra.',
-      'El trayecto diario es además el cruce de frontera más pequeño y más común que existe. Eso une este trabajo con aquello a lo que siempre vuelvo, las fronteras y la migración, y con la migración de mi madre.'],
-    built: ['Quién construyó el vagón',
-      'Muchos de estos sistemas llegaron de otra parte. Un tranvía en Hong Kong de los años coloniales británicos, hoy un icono cantonés. Un ferrocarril en Laos construido por China, con el Bank of China en los reposacabezas. Un metro en Delhi financiado por Japón.',
-      'Miro cuánto tarda una cultura en hacer suya una máquina importada.'],
-    rulesTitle: 'Las reglas',
-    rules: [
-      'Solo dentro del vehículo o en sus umbrales: puertas, andenes, ventanillas. Nunca la ciudad vista desde el autobús.',
-      'Un solo lenguaje visual. Blanco y negro, poca profundidad de campo, a menudo a través de un asiento, un hombro o una ventanilla desenfocados.',
-      'Los países se mezclan por el gesto, no se ordenan por lugar.',
-      'Aquello a lo que vuelvo: el sueño en público, las comidas compartidas, las miradas directas que rompen el anonimato, la ventanilla como frontera, las puertas y el subir a bordo.'],
-    soFar: ['Hasta ahora',
-      'Hong Kong, en el tranvía. Laos, en el ferrocarril hacia China, en autobuses y en una estación de songthaew. India, en el metro de Delhi, en un andén de tren y en sleeper class. Brasil, en un barco por el Amazonas entre hamacas.',
-      'Lo siguiente: Colombia, Nueva York y otra vez Hong Kong. El proyecto está en curso desde 2025.'],
-  },
-}[lang];
+// The manifesto, in the author's own words (Italian and Spanish are translations).
+const paras = ({
+  en: [
+      "Traveling full-time means spending much of your life in between. In between airports and planes, in between train stations and carriages, in between bus stations and uncomfortable, crowded buses, until the in between starts to feel like the only place you have, and a place that does not want you to stay.",
+      "Marc Augé called these spaces non-places: stations, carriages and platforms built for transit, where identity is suspended and the space, as he wrote, “creates neither singular identity nor relations, only solitude and similitude.”",
+      "For a long time I saw them that way too, a blur of faces too fast to focus on, and then I stopped moving and started looking. A woman and her husband on a sleeper train in India, sharing a meal on berth number 8 and turning it into their own nest. A woman asleep halfway through a tram ride in Hong Kong. A sea of hammocks strung so close that strangers slept touching as the boat made its way down the Amazon, and a girl in a canoe holding on to the side of the moving boat, so that the village came to the vehicle instead of the other way round.",
+      "In Italian a <em>luogo comune</em> is a shared place, and it is also a cliché, a stereotype, the thing everyone already thinks they know. Every place I have travelled through comes with its own: India as colour and chaos, the Amazon as untouched wilderness, Hong Kong as neon and skyline, Laos as a postcard of temples and rivers. This project goes looking for the opposite, in the one place every culture shares and almost no one looks at, the vehicle that takes people to work, to school, home. There, India is a man stretched out with his feet against the window of a moving train, as if the carriage were his living room, and Laos is a passenger asleep on a seat covered in lace. The commute is the most banal thing there is, and it is where a culture shows itself without performing for anyone.",
+      "And many of these vehicles came from elsewhere: a tram the British left in Hong Kong, a railway China built through Laos to its own border, with the name of a Chinese bank embroidered on its headrests. People ride them every day without asking who laid the tracks, and slowly make them their own.",
+      "Hong Kong, on the tram. Laos, on the railway to China, on buses and at a songthaew station. India, on the Delhi Metro, on a railway platform and in sleeper class. Brazil, on an Amazon river boat among hammocks. Next: Colombia, New York, and Hong Kong again. Ongoing since 2025."
+  ],
+  it: [
+      "Viaggiare a tempo pieno significa passare gran parte della vita nel mezzo. In mezzo tra aeroporti e aerei, in mezzo tra stazioni ferroviarie e carrozze, in mezzo tra stazioni dei bus e autobus scomodi e affollati, finché lo stare in mezzo comincia a sembrare l’unico luogo che hai, e un luogo che non vuole che tu rimanga.",
+      "Marc Augé chiamava questi spazi non luoghi: stazioni, carrozze e banchine costruite per il transito, dove l’identità è sospesa e lo spazio, come scriveva, «non crea né identità singolare né relazione, ma solitudine e similitudine».",
+      "Per molto tempo li ho visti così anch’io, una sfocatura di volti troppo veloci per metterli a fuoco, e poi ho smesso di muovermi e ho cominciato a guardare. Una donna e suo marito su un treno notturno in India, che dividono un pasto sulla cuccetta numero 8 e la trasformano nel loro nido. Una donna addormentata a metà di un viaggio in tram a Hong Kong. Un mare di amache appese così vicine che gli sconosciuti dormivano a contatto mentre la barca scendeva lungo il Rio delle Amazzoni, e una bambina in una canoa aggrappata al fianco della barca in movimento, così che era il villaggio a venire verso il veicolo e non il contrario.",
+      "In italiano un <em>luogo comune</em> è un luogo condiviso, ed è anche un cliché, uno stereotipo, ciò che tutti pensano di sapere già. Ogni posto che ho attraversato porta il suo: l’India come colore e caos, l’Amazzonia come natura incontaminata, Hong Kong come neon e skyline, il Laos come cartolina di templi e fiumi. Questo progetto cerca l’opposto, nell’unico luogo che ogni cultura condivide e quasi nessuno guarda, il veicolo che porta le persone al lavoro, a scuola, a casa. Lì l’India è un uomo disteso con i piedi contro il finestrino di un treno in corsa, come se la carrozza fosse il suo salotto, e il Laos è un passeggero addormentato su un sedile coperto di pizzo. Il tragitto è la cosa più banale che esista, ed è dove una cultura si mostra senza recitare per nessuno.",
+      "E molti di questi veicoli sono arrivati da altrove: un tram lasciato dagli inglesi a Hong Kong, una ferrovia costruita dalla Cina attraverso il Laos fino al proprio confine, con il nome di una banca cinese ricamato sui poggiatesta. Le persone li prendono ogni giorno senza chiedersi chi abbia posato i binari, e piano piano li fanno propri.",
+      "Hong Kong, sul tram. Laos, sulla ferrovia verso la Cina, sugli autobus e in una stazione di songthaew. India, sulla metropolitana di Delhi, su una banchina ferroviaria e in sleeper class. Brasile, su un battello fluviale in Amazzonia tra le amache. Prossime tappe: Colombia, New York e di nuovo Hong Kong. In corso dal 2025."
+  ],
+  es: [
+      "Viajar a tiempo completo significa pasar buena parte de la vida en medio. En medio de aeropuertos y aviones, de estaciones de tren y vagones, de estaciones de autobús y autobuses incómodos y abarrotados, hasta que estar en medio empieza a parecer el único lugar que tienes, y un lugar que no quiere que te quedes.",
+      "Marc Augé llamó a estos espacios no lugares: estaciones, vagones y andenes construidos para el tránsito, donde la identidad queda suspendida y el espacio, como escribió, «no crea ni identidad singular ni relación, sino soledad y similitud».",
+      "Durante mucho tiempo yo también los vi así, un borrón de rostros demasiado rápidos para enfocarlos, y entonces dejé de moverme y empecé a mirar. Una mujer y su marido en un tren nocturno en la India, compartiendo una comida en la litera número 8 y convirtiéndola en su propio nido. Una mujer dormida a mitad de un viaje en tranvía en Hong Kong. Un mar de hamacas colgadas tan juntas que los desconocidos dormían tocándose mientras el barco descendía por el Amazonas, y una niña en una canoa agarrada al costado del barco en marcha, de modo que el pueblo iba hacia el vehículo y no al revés.",
+      "En italiano un <em>luogo comune</em> es un lugar compartido, y también un tópico, un estereotipo, lo que todo el mundo cree ya saber. Cada lugar que he recorrido trae el suyo: la India como color y caos, el Amazonas como naturaleza virgen, Hong Kong como neón y rascacielos, Laos como una postal de templos y ríos. Este proyecto busca lo contrario, en el único lugar que todas las culturas comparten y casi nadie mira, el vehículo que lleva a la gente al trabajo, a la escuela, a casa. Allí la India es un hombre tumbado con los pies contra la ventanilla de un tren en marcha, como si el vagón fuera su salón, y Laos es un pasajero dormido en un asiento cubierto de encaje. El trayecto es lo más banal que existe, y es donde una cultura se muestra sin actuar para nadie.",
+      "Y muchos de estos vehículos vinieron de otra parte: un tranvía que los británicos dejaron en Hong Kong, un ferrocarril que China construyó a través de Laos hasta su propia frontera, con el nombre de un banco chino bordado en los reposacabezas. La gente los usa cada día sin preguntarse quién tendió las vías, y poco a poco los hace suyos.",
+      "Hong Kong, en el tranvía. Laos, en el ferrocarril hacia China, en autobuses y en una estación de songthaew. India, en el metro de Delhi, en un andén de tren y en sleeper class. Brasil, en un barco por el Amazonas entre hamacas. Lo siguiente: Colombia, Nueva York y otra vez Hong Kong. En curso desde 2025."
+  ]
+} as Record<L, string[]>)[lang];
 ---
-<Base lang={lang} page="manifesto" title={`${c.manifesto} · ${TITLE} · Lorenzo Macovei`} description={m.lead} image="https://lorenzomacovei.com/luogo-comune/tram.jpg">
+<Base lang={lang} page="manifesto" title={`${c.manifesto} · ${TITLE} · Lorenzo Macovei`} description={paras[0].split('. ')[0] + '.'} image="https://lorenzomacovei.com/luogo-comune/tram.jpg">
   <div class="lc-page">
     <section class="lc-mopen">
       <div class="lc-lbl">{c.label.split(' · ')[0]} · {c.manifesto}</div>
       <h1><span class="lc-nw">Luogo Comune /</span> <span class="lc-nw">Common Place</span></h1>
-      <p class="lc-lead">{m.lead}</p>
     </section>
     <figure class="lc-fig lc-f1" data-drift="40"><img src={big('tram')} alt={altOf('tram')} width="2200" height="1421" /></figure>
-    <section class="lc-part a"><h2>{m.nonPlace[0]}</h2><p>{m.nonPlace[1]}</p><p>{m.nonPlace[2]}</p></section>
-    <section class="lc-part b"><h2>{m.two[0]}</h2><p set:html={m.two[1]} /><p>{m.two[2]}</p></section>
-    <figure class="lc-fig lc-f2" data-drift="60"><img src={big('bank')} alt={altOf('bank')} width="2200" height="1466" loading="lazy" /></figure>
-    <section class="lc-part a"><h2>{m.built[0]}</h2><p>{m.built[1]}</p><p>{m.built[2]}</p></section>
+    <section class="lc-part a"><p set:html={paras[0]} /></section>
+    <section class="lc-part b"><p set:html={paras[1]} /></section>
+    <section class="lc-part a"><p set:html={paras[2]} /></section>
     <figure class="lc-fig lc-f3" data-drift="70"><img src={big('hammocks')} alt={altOf('hammocks')} width="1333" height="2000" loading="lazy" /></figure>
-    <section class="lc-part b"><h2>{m.rulesTitle}</h2><ol>{m.rules.map((r) => <li>{r}</li>)}</ol></section>
+    <section class="lc-part b"><p set:html={paras[3]} /></section>
+    <figure class="lc-fig lc-f2" data-drift="60"><img src={big('bank')} alt={altOf('bank')} width="2200" height="1466" loading="lazy" /></figure>
+    <section class="lc-part a"><p set:html={paras[4]} /></section>
     <figure class="lc-fig lc-f4" data-drift="40"><img src={big('exit')} alt={altOf('exit')} width="2200" height="1466" loading="lazy" /></figure>
-    <section class="lc-part a"><h2>{m.soFar[0]}</h2><p>{m.soFar[1]}</p><p>{m.soFar[2]}</p></section>
+    <section class="lc-part b"><p set:html={paras[5]} /></section>
     <a class="lc-go lc-end" href={`${base(lang)}/`}><span>{see}</span></a>
   </div>
 </Base>
