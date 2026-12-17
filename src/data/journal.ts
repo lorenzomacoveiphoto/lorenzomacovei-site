@@ -16,6 +16,8 @@ export interface Article {
   descKey: string;
   bodyPrefix?: string; // storie: prefisso dei paragrafi, es. "article_confini_p_"
   bodyCount?: number;
+  footnotePrefix?: string; // note a piè di pagina: prefisso delle chiavi, es. "article_antalya_fn_"
+  footnoteCount?: number;
   subheads?: number[]; // indici dei paragrafi che sono sottotitoli
   midImage?: string; // immagine opzionale a metà articolo
   midAfter?: number; // inserita DOPO il paragrafo con questo indice (0-based)
@@ -64,10 +66,12 @@ export const articles: Article[] = [
     titleKey: 'article_antalya_title',
     descKey: 'article_antalya_desc',
     bodyPrefix: 'article_antalya_p_',
-    bodyCount: 19,
+    bodyCount: 20,
     subheads: [8],
+    footnotePrefix: 'article_antalya_fn_',
+    footnoteCount: 2,
     midImage: `${CDN}/v1795443776/IMG_1345_zmwysb.jpg`,
-    midAfter: 11,
+    midAfter: 12,
     midCaption: 'Fill the Gap — Antalya',
     sourceUrl: 'https://lorenzomacovei.substack.com/p/why-wasnt-i-in-antalya',
     endImage: `${CDN}/v1795443835/Capture_d_e%CC%81cran_2026-11-23_a%CC%80_19.23.33_t0og4g.jpg`,
