@@ -148,6 +148,7 @@ export const articles: Article[] = [
     titleKey: 'article_confini_title',
     descKey: 'article_confini_desc',
     bodyPrefix: 'article_confini_p_',
+    sourceUrl: 'https://lorenzomacovei.substack.com/p/every-photo-is-a-window',
     bodyCount: 13,
     endImage: `${CDN}/v1780878455/BE98473E-9543-483E-ABF5-6E8DD9C4EA1D_ttmvum.jpg`,
   },
@@ -166,6 +167,7 @@ export const articles: Article[] = [
     titleKey: 'article_consuelo_title',
     descKey: 'article_consuelo_desc',
     bodyPrefix: 'article_consuelo_p_',
+    sourceUrl: 'https://lorenzomacovei.substack.com/p/the-silent-witness-of-the-acatenango',
     bodyCount: 9,
   },
 ];
