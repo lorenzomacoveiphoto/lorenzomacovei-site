@@ -1,14 +1,14 @@
 ---
 // The opening shared by the homepage and the project page: the name docks into the header,
 // a train window opens, then the title and the short text.
-import { copy, big, altOf, base, type L } from '../data/luogo-comune';
+import { copy, small, srcset, altOf, base, type L } from '../data/luogo-comune';
 const { lang, manifestoLink = false, startAtTop = false } = Astro.props as { lang: L; manifestoLink?: boolean; startAtTop?: boolean };
 const c = copy[lang];
 ---
 <a id="lc-brand" href={`/${lang}/`} aria-label="Lorenzo Macovei"><span></span></a>
 <section class="lc-hero">
   <span class="lc-anchor"></span>
-  <div class="lc-media"><img src={big('window')} alt={altOf('window')} width="1333" height="2000" fetchpriority="high" /></div>
+  <div class="lc-media"><img src={small('window')} srcset={srcset('window')} sizes="(max-width: 760px) 70vw, 40vw" alt={altOf('window')} width="1333" height="2000" fetchpriority="high" /></div>
   <div class="lc-title"><h1><span class="lc-nw">Luogo Comune /</span> <span class="lc-nw">Common Place</span></h1></div>
 </section>
 <section class="lc-ethos">

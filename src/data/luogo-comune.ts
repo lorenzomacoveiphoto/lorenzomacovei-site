@@ -9,6 +9,8 @@ const upright = new Set(['window', 'straps', 'berths', 'hammocks', 'railing', 'b
 export const ratio = (n: string) => (upright.has(n) ? 0.67 : 1.5);
 export const big = (n: string) => `/luogo-comune/${n}.jpg`;
 export const small = (n: string) => `/luogo-comune/s/${n}.jpg`;
+// the small file for phones and the big one for large screens, so a phone does not download the big one
+export const srcset = (n: string) => (ratio(n) < 1 ? `${small(n)} 733w, ${big(n)} 1333w` : `${small(n)} 1100w, ${big(n)} 2000w`);
 
 export const alt: Record<string, string> = {
   window: 'A man seen through a train window', tram: 'A woman asleep on a tram',

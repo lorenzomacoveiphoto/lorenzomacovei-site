@@ -7,7 +7,7 @@ import { rows, small, big, altOf, ratio } from '../data/luogo-comune';
     {rows.map((row) => (
       <div class="lc-row">
         {row.map((n) => (
-          <img src={small(n)} data-full={big(n)} alt={altOf(n)} width={ratio(n) < 1 ? 737 : 1100} height={ratio(n) < 1 ? 1100 : 733} />
+          <img src={small(n)} data-full={big(n)} loading="lazy" decoding="async" alt={altOf(n)} width={ratio(n) < 1 ? 737 : 1100} height={ratio(n) < 1 ? 1100 : 733} />
         ))}
       </div>
     ))}

@@ -7,7 +7,7 @@ const c = copy[lang];
 const pictures = (portfolio as { items: { type: string; src: string; name: string; hidden?: boolean; no?: number }[] }).items
   .filter((i) => i.type === 'image' && !i.hidden)
   .sort((a, b) => (a.no ?? 0) - (b.no ?? 0))
-  .map((i) => [i.src.replace('/q_auto/f_auto/', '/c_limit,w_1400,h_1400,q_auto,f_auto/'), i.name, (i as { year?: number }).year ? String((i as { year?: number }).year) : '']);
+  .map((i) => [i.src.replace('/q_auto/f_auto/', '/c_limit,w_1000,h_1000,q_auto,f_auto/'), i.name, (i as { year?: number }).year ? String((i as { year?: number }).year) : '']);
 const [first] = pictures;
 ---
 <section class="lc-arch">

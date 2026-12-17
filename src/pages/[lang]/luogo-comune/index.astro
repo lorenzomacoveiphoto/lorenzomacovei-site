@@ -2,7 +2,7 @@
 // Project page: the opening, then every picture in changing compositions, then contact.
 import Base from '../../../layouts/Base.astro';
 import ProjectOpening from '../../../components/ProjectOpening.astro';
-import { TITLE, copy, scenes, big, altOf, ratio, type L } from '../../../data/luogo-comune';
+import { TITLE, copy, scenes, big, small, srcset, altOf, ratio, type L } from '../../../data/luogo-comune';
 import '../../../styles/project.css';
 
 export function getStaticPaths() {
@@ -22,7 +22,7 @@ const blocks = scenes.map((scene) => {
     {blocks.map((b) => (
       <section class="lc-scene" style={`aspect-ratio:100/${b.tall}`}>
         {b.pics.map((p) => (
-          <img src={big(p.n)} alt={altOf(p.n)} tabindex="0" width={ratio(p.n) < 1 ? 1333 : 2000} height={ratio(p.n) < 1 ? 2000 : 1333}
+          <img src={small(p.n)} srcset={srcset(p.n)} sizes="(max-width: 760px) 92vw, 55vw" data-full={big(p.n)} loading="lazy" decoding="async" alt={altOf(p.n)} tabindex="0" width={ratio(p.n) < 1 ? 1333 : 2000} height={ratio(p.n) < 1 ? 2000 : 1333}
             style={`--x:${p.x}%;--y:${p.y}%;--w:${p.w}%;--ar:${ratio(p.n)}`} data-speed={p.speed} />
         ))}
       </section>
@@ -54,7 +54,7 @@ const blocks = scenes.map((scene) => {
     }
     function ask() { if (!waiting) { waiting = true; requestAnimationFrame(frame); } }
     if (!reduce) { addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('load', ask); ask(); }
-    function show(im) { var v = view.firstElementChild; v.src = im.src; v.alt = im.alt; view.classList.add('on'); }
+    function show(im) { var v = view.firstElementChild; v.src = im.dataset.full || im.src; v.alt = im.alt; view.classList.add('on'); }
     pics.forEach(function (im) {
       im.addEventListener('click', function () { show(im); });
       im.addEventListener('keydown', function (e) { if (e.key === 'Enter') show(im); });
