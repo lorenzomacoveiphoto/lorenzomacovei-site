@@ -13,7 +13,7 @@ export const small = (n: string) => `/luogo-comune/s/${n}.jpg`;
 export const alt: Record<string, string> = {
   window: 'A man seen through a train window', tram: 'A woman asleep on a tram',
   bank: 'Bank of China headrests on a train in Laos', hammocks: 'Hammocks on an Amazon river boat',
-  exit: 'Two people stepping off a train', boxes: 'A man carrying boxes at the top of a boat stairway',
+  exit: 'Two people stepping off a train', boxes: 'A man carrying boxes on an Amazon river boat',
 };
 export const altOf = (n: string) => alt[n] ?? 'Luogo Comune / Common Place';
 
