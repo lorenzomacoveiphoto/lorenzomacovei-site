@@ -916,6 +916,54 @@
       "w": 4952,
       "h": 3288,
       "color": "#372623"
+    },
+    {
+      "type": "image",
+      "src": "https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1797535969/Misty_Monochrome_Zhangjiajie_Pillars_2_xvb6zk.png",
+      "no": 76,
+      "name": "Misty Pillars",
+      "loc": "Nature · China",
+      "category": "nature",
+      "location": "China",
+      "w": 1536,
+      "h": 1024,
+      "color": "#8f8e8e"
+    },
+    {
+      "type": "image",
+      "src": "https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1797535898/Warmly_Lit_Mother_and_Child_Portrait_guuckb.png",
+      "no": 77,
+      "name": "Mother and Child",
+      "loc": "People · India",
+      "category": "people",
+      "location": "India",
+      "w": 1536,
+      "h": 1024,
+      "color": "#8e7970"
+    },
+    {
+      "type": "image",
+      "src": "https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1797535898/Warm_Market_Portrait_of_an_Elderly_Woman_1_ueiqpe.png",
+      "no": 78,
+      "name": "The Red Cardigan",
+      "loc": "People · India",
+      "category": "people",
+      "location": "India",
+      "w": 1536,
+      "h": 1024,
+      "color": "#825851"
+    },
+    {
+      "type": "image",
+      "src": "https://res.cloudinary.com/dligvuje7/image/upload/q_auto/f_auto/v1797535898/Wise_Smile_by_the_Fire_Valve_vjnfct.png",
+      "no": 79,
+      "name": "Navy and Rust",
+      "loc": "People · India",
+      "category": "people",
+      "location": "India",
+      "w": 1536,
+      "h": 1024,
+      "color": "#4d322e"
     }
   ]
 }
