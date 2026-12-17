@@ -16,7 +16,7 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as L;
 const t = i18n[lang];
 const c = copy[lang];
-const frames: [string, number][] = [['women', 0.14], ['straps', 0.34], ['hammocks', 0.22], ['door', 0.46]];
+const frames: [string, number][] = [['women', 0.14], ['straps', 0.34], ['hammocks', 0.22], ['legs', 0.46]];
 const portrait = 'https://res.cloudinary.com/dligvuje7/image/upload/c_limit,w_500,q_auto,f_auto/v1780878455/BE98473E-9543-483E-ABF5-6E8DD9C4EA1D_ttmvum.jpg';
 const titles: Record<string, string> = {
   en: 'Lorenzo Macovei — Borderless Photographer',

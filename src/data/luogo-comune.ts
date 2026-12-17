@@ -19,8 +19,8 @@ export const altOf = (n: string) => alt[n] ?? 'Luogo Comune / Common Place';
 
 export const rows = [
   ['window', 'platform', 'straps', 'tram', 'berths', 'wrapped'],
-  ['hammocks', 'dock', 'boxes', 'meal', 'women', 'girl', 'suitcases'],
-  ['seller', 'bank', 'legs', 'railing', 'door', 'exit'],
+  ['hammocks', 'dock', 'boxes', 'meal', 'women', 'girl'],
+  ['seller', 'bank', 'legs', 'railing', 'exit'],
 ];
 
 // Project page compositions: [picture, left, top, width, speed], in % of the page width.
@@ -30,10 +30,10 @@ export const scenes: [string, number, number, number, number][][] = [
   [['berths', 6, 4, 35, 0.11], ['wrapped', 45, 28, 51, 0.04]],
   [['hammocks', 59, 3, 36, 0.04], ['women', 4, 12, 50, 0.11], ['meal', 16, 62, 60, 0.07]],
   [['girl', 38, 4, 58, 0.04], ['legs', 4, 52, 56, 0.1]],
-  [['bank', 4, 4, 46, 0.1], ['suitcases', 52, 32, 44, 0.04], ['seller', 10, 64, 62, 0.09]],
+  [['bank', 4, 4, 50, 0.1], ['seller', 36, 46, 60, 0.07]],
   [['dock', 4, 8, 56, 0.04], ['boxes', 66, 6, 28, 0.1]],
   [['window', 5, 4, 28, 0.04], ['railing', 66, 16, 26, 0.1]],
-  [['door', 4, 4, 56, 0.07], ['exit', 32, 52, 64, 0.05]],
+  [['exit', 20, 8, 62, 0.05]],
 ];
 
 export const copy = {
