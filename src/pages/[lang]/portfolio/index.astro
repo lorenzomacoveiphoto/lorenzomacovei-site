@@ -22,7 +22,7 @@ const words = {
   es: { works: 'obras', all: 'Todo', digital: 'Digital', film: 'Película', year: 'Año', series: 'Ver la serie', description: 'El archivo de Lorenzo Macovei: todas las fotografías, numeradas.' },
 }[lang];
 
-type Item = { type: string; src: string; name: string; location: string; category: string; series?: string; w: number; h: number; color?: string; hidden?: boolean; no?: number; medium?: string; year?: number };
+type Item = { type: string; src: string; name: string; location: string; category: string; series?: string; w: number; h: number; color?: string; hidden?: boolean; no?: number; pos?: number; medium?: string; year?: number };
 const items = (portfolio as { items: Item[] }).items.filter((i) => !i.hidden);
 const sized = (src: string, size: number) => src.replace('/image/upload/q_auto/f_auto/', `/image/upload/c_limit,w_${size},h_${size},q_auto,f_auto/`);
 
@@ -39,6 +39,8 @@ const mixIn = <T extends { no: number }>(list: T[]) => {
   if (!fresh.length) return old;
   const out = [...old], gap = (old.length + 1) / (fresh.length + 1);
   fresh.forEach((f, n) => out.splice(Math.min(out.length, Math.round(gap * (n + 1)) + n), 0, f));
+  // a picture with "pos" in portfolio.json is placed at that spot (0 is first)
+  (list as unknown as { pos?: number }[]).filter((i) => i.pos != null).forEach((i) => { out.splice(out.indexOf(i as unknown as T), 1); out.splice(i.pos!, 0, i as unknown as T); });
   return out;
 };
 const groups = themes.map((k) => ({ k, label: t[`cat_${k}`] ?? k, list: mixIn(sheet.filter((i) => themeOf(i) === k)) }));
