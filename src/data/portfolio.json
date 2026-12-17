@@ -16,7 +16,8 @@
       "location": "Iceland",
       "w": 1545,
       "h": 1024,
-      "color": "#463a3a"
+      "color": "#463a3a",
+      "medium": "film"
     },
     {
       "type": "image",
@@ -28,7 +29,9 @@
       "location": "Hong Kong",
       "w": 4896,
       "h": 3264,
-      "color": "#333333"
+      "color": "#333333",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -40,7 +43,9 @@
       "location": "Patagonia",
       "w": 4896,
       "h": 3264,
-      "color": "#38474e"
+      "color": "#38474e",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -52,7 +57,9 @@
       "location": "Patagonia",
       "w": 4896,
       "h": 3264,
-      "color": "#4a4038"
+      "color": "#4a4038",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -64,7 +71,9 @@
       "location": "Patagonia",
       "w": 3264,
       "h": 4896,
-      "color": "#3c4a3e"
+      "color": "#3c4a3e",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -77,7 +86,8 @@
       "w": 4896,
       "h": 3264,
       "color": "#6f6f6b",
-      "hidden": true
+      "hidden": true,
+      "medium": "digital"
     },
     {
       "type": "image",
@@ -89,7 +99,9 @@
       "location": "Himalaya",
       "w": 4896,
       "h": 3264,
-      "color": "#48383f"
+      "color": "#48383f",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -101,7 +113,8 @@
       "location": "Europe",
       "w": 3637,
       "h": 2433,
-      "color": "#3f3f4c"
+      "color": "#3f3f4c",
+      "medium": "film"
     },
     {
       "type": "video",
@@ -125,7 +138,8 @@
       "location": "Asia Pacific",
       "w": 1545,
       "h": 1024,
-      "color": "#374751"
+      "color": "#374751",
+      "medium": "film"
     },
     {
       "type": "image",
@@ -137,7 +151,9 @@
       "location": "Brazil",
       "w": 3264,
       "h": 4896,
-      "color": "#463a3a"
+      "color": "#463a3a",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -149,7 +165,9 @@
       "location": "Patagonia",
       "w": 3264,
       "h": 4896,
-      "color": "#3d4a48"
+      "color": "#3d4a48",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -161,7 +179,8 @@
       "location": "Iceland",
       "w": 1545,
       "h": 1024,
-      "color": "#45473a"
+      "color": "#45473a",
+      "medium": "film"
     },
     {
       "type": "image",
@@ -173,7 +192,9 @@
       "location": "Asia Pacific",
       "w": 1290,
       "h": 2293,
-      "color": "#3a4a45"
+      "color": "#3a4a45",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -185,7 +206,9 @@
       "location": "Japan",
       "w": 1280,
       "h": 1920,
-      "color": "#2b2b2b"
+      "color": "#2b2b2b",
+      "medium": "digital",
+      "year": 2025
     },
     {
       "type": "image",
@@ -197,7 +220,9 @@
       "location": "Japan",
       "w": 3264,
       "h": 4896,
-      "color": "#38474e"
+      "color": "#38474e",
+      "medium": "digital",
+      "year": 2025
     },
     {
       "type": "image",
@@ -209,7 +234,9 @@
       "location": "Laos",
       "w": 4896,
       "h": 3264,
-      "color": "#8a8884"
+      "color": "#8a8884",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -221,7 +248,8 @@
       "location": "Sri Lanka",
       "w": 2267,
       "h": 1698,
-      "color": "#3c4a3e"
+      "color": "#3c4a3e",
+      "medium": "film"
     },
     {
       "type": "image",
@@ -234,7 +262,8 @@
       "w": 4896,
       "h": 3264,
       "color": "#45433f",
-      "hidden": true
+      "hidden": true,
+      "medium": "digital"
     },
     {
       "type": "image",
@@ -246,7 +275,9 @@
       "location": "Laos",
       "w": 4896,
       "h": 3264,
-      "color": "#3b3936"
+      "color": "#3b3936",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -258,7 +289,9 @@
       "location": "Vietnam",
       "w": 4896,
       "h": 3264,
-      "color": "#48383f"
+      "color": "#48383f",
+      "medium": "digital",
+      "year": 2025
     },
     {
       "type": "image",
@@ -270,7 +303,8 @@
       "location": "Thailand",
       "w": 1628,
       "h": 2433,
-      "color": "#463a3a"
+      "color": "#463a3a",
+      "medium": "film"
     },
     {
       "type": "image",
@@ -282,7 +316,8 @@
       "location": "Thailand",
       "w": 3637,
       "h": 2433,
-      "color": "#374751"
+      "color": "#374751",
+      "medium": "film"
     },
     {
       "type": "image",
@@ -294,7 +329,9 @@
       "location": "Japan",
       "w": 3264,
       "h": 4896,
-      "color": "#3f3f4c"
+      "color": "#3f3f4c",
+      "medium": "digital",
+      "year": 2025
     },
     {
       "type": "image",
@@ -306,7 +343,8 @@
       "location": "India",
       "w": 3090,
       "h": 2048,
-      "color": "#3d4a48"
+      "color": "#3d4a48",
+      "medium": "film"
     },
     {
       "type": "image",
@@ -318,7 +356,8 @@
       "location": "Sri Lanka",
       "w": 1219,
       "h": 1699,
-      "color": "#3a4a45"
+      "color": "#3a4a45",
+      "medium": "film"
     },
     {
       "type": "image",
@@ -330,7 +369,8 @@
       "location": "Sri Lanka",
       "w": 1693,
       "h": 1693,
-      "color": "#4a4038"
+      "color": "#4a4038",
+      "medium": "film"
     },
     {
       "type": "image",
@@ -342,7 +382,8 @@
       "location": "New York",
       "w": 2558,
       "h": 1964,
-      "color": "#3c4a3e"
+      "color": "#3c4a3e",
+      "medium": "film"
     },
     {
       "type": "image",
@@ -354,7 +395,9 @@
       "location": "Buenos Aires",
       "w": 3264,
       "h": 4896,
-      "color": "#48383f"
+      "color": "#48383f",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -366,7 +409,8 @@
       "location": "Milano",
       "w": 2283,
       "h": 1770,
-      "color": "#3f3f4c"
+      "color": "#3f3f4c",
+      "medium": "digital"
     },
     {
       "type": "image",
@@ -378,7 +422,8 @@
       "location": "Guatemala",
       "w": 1149,
       "h": 887,
-      "color": "#4e4636"
+      "color": "#4e4636",
+      "medium": "digital"
     },
     {
       "type": "image",
@@ -390,7 +435,8 @@
       "location": "New York",
       "w": 3016,
       "h": 2000,
-      "color": "#3d4a48"
+      "color": "#3d4a48",
+      "medium": "digital"
     },
     {
       "type": "image",
@@ -403,7 +449,9 @@
       "w": 2333,
       "h": 3880,
       "color": "#4f3b2f",
-      "series": "abu-simbel"
+      "series": "abu-simbel",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -416,7 +464,8 @@
       "w": 3264,
       "h": 4896,
       "color": "#3a4a45",
-      "hidden": true
+      "hidden": true,
+      "medium": "digital"
     },
     {
       "type": "image",
@@ -429,7 +478,8 @@
       "w": 4896,
       "h": 3264,
       "color": "#4a3d48",
-      "hidden": true
+      "hidden": true,
+      "medium": "digital"
     },
     {
       "type": "image",
@@ -441,7 +491,8 @@
       "location": "Athens",
       "w": 3089,
       "h": 2048,
-      "color": "#38474e"
+      "color": "#38474e",
+      "medium": "film"
     },
     {
       "type": "image",
@@ -453,7 +504,9 @@
       "location": "Buenos Aires",
       "w": 3264,
       "h": 4896,
-      "color": "#4a4038"
+      "color": "#4a4038",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -465,7 +518,8 @@
       "location": "Cairo",
       "w": 1071,
       "h": 847,
-      "color": "#3c4a3e"
+      "color": "#3c4a3e",
+      "medium": "film"
     },
     {
       "type": "image",
@@ -477,7 +531,9 @@
       "location": "Amazon",
       "w": 3264,
       "h": 4896,
-      "color": "#48383f"
+      "color": "#48383f",
+      "medium": "digital",
+      "year": 2025
     },
     {
       "type": "image",
@@ -490,7 +546,8 @@
       "hidden": true,
       "w": 4896,
       "h": 3264,
-      "color": "#3f3f4c"
+      "color": "#3f3f4c",
+      "medium": "digital"
     },
     {
       "type": "image",
@@ -503,7 +560,8 @@
       "hidden": true,
       "w": 4896,
       "h": 3264,
-      "color": "#4e4636"
+      "color": "#4e4636",
+      "medium": "digital"
     },
     {
       "type": "image",
@@ -516,7 +574,8 @@
       "hidden": true,
       "w": 3264,
       "h": 4896,
-      "color": "#374751"
+      "color": "#374751",
+      "medium": "digital"
     },
     {
       "type": "image",
@@ -529,7 +588,8 @@
       "hidden": true,
       "w": 3264,
       "h": 4896,
-      "color": "#463a3a"
+      "color": "#463a3a",
+      "medium": "digital"
     },
     {
       "type": "image",
@@ -542,7 +602,8 @@
       "hidden": true,
       "w": 3264,
       "h": 4896,
-      "color": "#3d4a48"
+      "color": "#3d4a48",
+      "medium": "digital"
     },
     {
       "type": "image",
@@ -555,7 +616,8 @@
       "hidden": true,
       "w": 4896,
       "h": 3264,
-      "color": "#45473a"
+      "color": "#45473a",
+      "medium": "digital"
     },
     {
       "type": "image",
@@ -567,7 +629,9 @@
       "location": "Amazon",
       "w": 3264,
       "h": 4896,
-      "color": "#3a4a45"
+      "color": "#3a4a45",
+      "medium": "digital",
+      "year": 2025
     },
     {
       "type": "image",
@@ -580,7 +644,8 @@
       "hidden": true,
       "w": 4896,
       "h": 3264,
-      "color": "#4a3d48"
+      "color": "#4a3d48",
+      "medium": "digital"
     },
     {
       "type": "image",
@@ -592,7 +657,9 @@
       "location": "China",
       "w": 3174,
       "h": 2488,
-      "color": "#4d4d4d"
+      "color": "#4d4d4d",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -604,7 +671,9 @@
       "location": "China",
       "w": 4896,
       "h": 3264,
-      "color": "#2b2b2b"
+      "color": "#2b2b2b",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -616,7 +685,9 @@
       "location": "Vietnam",
       "w": 4896,
       "h": 3264,
-      "color": "#424242"
+      "color": "#424242",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -628,7 +699,9 @@
       "location": "Hong Kong",
       "w": 4896,
       "h": 3264,
-      "color": "#404040"
+      "color": "#404040",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -640,7 +713,9 @@
       "location": "China",
       "w": 3499,
       "h": 2332,
-      "color": "#594c46"
+      "color": "#594c46",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -652,7 +727,9 @@
       "location": "China",
       "w": 4896,
       "h": 3264,
-      "color": "#2a2a2a"
+      "color": "#2a2a2a",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -664,7 +741,9 @@
       "location": "China",
       "w": 3264,
       "h": 4896,
-      "color": "#1d1d1d"
+      "color": "#1d1d1d",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -676,7 +755,9 @@
       "location": "Guatemala",
       "w": 2619,
       "h": 3492,
-      "color": "#9a9894"
+      "color": "#9a9894",
+      "medium": "digital",
+      "year": 2024
     },
     {
       "type": "image",
@@ -688,7 +769,9 @@
       "location": "Hong Kong",
       "w": 4896,
       "h": 3264,
-      "color": "#2d2d2d"
+      "color": "#2d2d2d",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -700,7 +783,9 @@
       "location": "New York",
       "w": 3264,
       "h": 4896,
-      "color": "#45473a"
+      "color": "#45473a",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -713,7 +798,9 @@
       "w": 4896,
       "h": 3264,
       "color": "#b08860",
-      "series": "balloons"
+      "series": "balloons",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -725,7 +812,9 @@
       "location": "Egypt",
       "w": 4896,
       "h": 3264,
-      "color": "#332821"
+      "color": "#332821",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -737,7 +826,9 @@
       "location": "Laos",
       "w": 4774,
       "h": 3182,
-      "color": "#7a5226"
+      "color": "#7a5226",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -749,7 +840,9 @@
       "location": "India",
       "w": 4935,
       "h": 3262,
-      "color": "#ae9f87"
+      "color": "#ae9f87",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -762,7 +855,8 @@
       "w": 4900,
       "h": 3210,
       "color": "#a08f7a",
-      "hidden": true
+      "hidden": true,
+      "medium": "digital"
     },
     {
       "type": "image",
@@ -774,7 +868,9 @@
       "location": "India",
       "w": 4850,
       "h": 3132,
-      "color": "#9f8e75"
+      "color": "#9f8e75",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -787,7 +883,8 @@
       "w": 2629,
       "h": 4348,
       "color": "#9b8b6d",
-      "hidden": true
+      "hidden": true,
+      "medium": "digital"
     },
     {
       "type": "image",
@@ -800,7 +897,8 @@
       "w": 2628,
       "h": 3160,
       "color": "#76665e",
-      "hidden": true
+      "hidden": true,
+      "medium": "digital"
     },
     {
       "type": "image",
@@ -812,7 +910,9 @@
       "location": "Hong Kong",
       "w": 4896,
       "h": 3264,
-      "color": "#626b6e"
+      "color": "#626b6e",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -824,7 +924,9 @@
       "location": "India",
       "w": 4896,
       "h": 3264,
-      "color": "#434341"
+      "color": "#434341",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -836,7 +938,8 @@
       "location": "Athens",
       "w": 3089,
       "h": 2048,
-      "color": "#6a6a6a"
+      "color": "#6a6a6a",
+      "medium": "film"
     },
     {
       "type": "image",
@@ -848,7 +951,9 @@
       "location": "India",
       "w": 2048,
       "h": 1365,
-      "color": "#666666"
+      "color": "#666666",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -860,7 +965,8 @@
       "location": "Rome",
       "w": 2668,
       "h": 2048,
-      "color": "#626360"
+      "color": "#626360",
+      "medium": "film"
     },
     {
       "type": "image",
@@ -872,7 +978,8 @@
       "location": "Laos",
       "w": 2668,
       "h": 2048,
-      "color": "#747474"
+      "color": "#747474",
+      "medium": "film"
     },
     {
       "type": "image",
@@ -884,7 +991,8 @@
       "location": "Laos",
       "w": 2668,
       "h": 2048,
-      "color": "#5b5b5b"
+      "color": "#5b5b5b",
+      "medium": "film"
     },
     {
       "type": "image",
@@ -896,7 +1004,8 @@
       "location": "Rome",
       "w": 2609,
       "h": 1984,
-      "color": "#8c8b84"
+      "color": "#8c8b84",
+      "medium": "film"
     },
     {
       "type": "image",
@@ -908,7 +1017,9 @@
       "location": "India",
       "w": 4896,
       "h": 3264,
-      "color": "#1f1f1f"
+      "color": "#1f1f1f",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",
@@ -920,7 +1031,9 @@
       "location": "India",
       "w": 4952,
       "h": 3288,
-      "color": "#372623"
+      "color": "#372623",
+      "medium": "digital",
+      "year": 2026
     },
     {
       "type": "image",

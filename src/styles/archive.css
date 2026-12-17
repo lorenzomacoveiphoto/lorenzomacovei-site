@@ -4,6 +4,10 @@
 .lc-page .ar-head h1 { font-size: clamp(44px, 8vw, 104px); line-height: 1.04; }
 .ar-filters { display: flex; flex-wrap: wrap; gap: 4px 30px; margin-top: 26px; border-top: 1px solid rgba(246,241,230,.14); border-bottom: 1px solid rgba(246,241,230,.14); padding: 12px 0; }
 .ar-filters button { background: none; border: 0; padding: 4px 0; cursor: pointer; font: 400 13px 'Oswald', sans-serif; letter-spacing: .24em; text-transform: uppercase; color: rgba(240,236,228,.5); transition: color .2s; }
+.ar-filters2 { margin-top: 0; border-top: 0; padding-top: 4px; gap: 4px 34px; }
+.ar-filters2 .ar-fl { display: flex; gap: 4px 26px; }
+.ar-cell[hidden] { display: none; }
+#ar-none { margin-top: 40px; }
 .ar-filters button:hover { color: #f0ece4; }
 .ar-filters button.on { color: #c56a45; }
 

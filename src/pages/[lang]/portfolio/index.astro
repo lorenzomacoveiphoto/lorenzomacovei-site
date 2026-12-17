@@ -17,12 +17,12 @@ const lang = Astro.params.lang as L;
 const c = copy[lang];
 const t = (i18nData as Record<string, Record<string, string>>)[lang];
 const words = {
-  en: { works: 'works', all: 'All', series: 'See the series', description: 'The archive of Lorenzo Macovei: every photograph, numbered.' },
-  it: { works: 'opere', all: 'Tutto', series: 'Guarda la serie', description: 'L’archivio di Lorenzo Macovei: tutte le fotografie, numerate.' },
-  es: { works: 'obras', all: 'Todo', series: 'Ver la serie', description: 'El archivo de Lorenzo Macovei: todas las fotografías, numeradas.' },
+  en: { works: 'works', all: 'All', digital: 'Digital', film: 'Film', year: 'Year', series: 'See the series', description: 'The archive of Lorenzo Macovei: every photograph, numbered.' },
+  it: { works: 'opere', all: 'Tutto', digital: 'Digitale', film: 'Pellicola', year: 'Anno', series: 'Guarda la serie', description: 'L’archivio di Lorenzo Macovei: tutte le fotografie, numerate.' },
+  es: { works: 'obras', all: 'Todo', digital: 'Digital', film: 'Película', year: 'Año', series: 'Ver la serie', description: 'El archivo de Lorenzo Macovei: todas las fotografías, numeradas.' },
 }[lang];
 
-type Item = { type: string; src: string; name: string; location: string; category: string; series?: string; w: number; h: number; color?: string; hidden?: boolean; no?: number };
+type Item = { type: string; src: string; name: string; location: string; category: string; series?: string; w: number; h: number; color?: string; hidden?: boolean; no?: number; medium?: string; year?: number };
 const items = (portfolio as { items: Item[] }).items.filter((i) => !i.hidden);
 const sized = (src: string, size: number) => src.replace('/image/upload/q_auto/f_auto/', `/image/upload/c_limit,w_${size},h_${size},q_auto,f_auto/`);
 
@@ -42,6 +42,8 @@ const mixIn = <T extends { no: number }>(list: T[]) => {
   return out;
 };
 const groups = themes.map((k) => ({ k, label: t[`cat_${k}`] ?? k, list: mixIn(sheet.filter((i) => themeOf(i) === k)) }));
+const years = [...new Set(sheet.map((i) => i.year).filter(Boolean))].sort() as number[];
+const hasMedium = sheet.some((i) => i.medium);
 const cover = sized(sheet.find((i) => i.type === 'image')!.src, 1400);
 ---
 <Base lang={lang} page="archive" title={`${c.archive} · Lorenzo Macovei`} description={words.description} image={cover}>
@@ -57,12 +59,22 @@ const cover = sized(sheet.find((i) => i.type === 'image')!.src, 1400);
       {groups.map((g) => <button type="button" data-key={`theme-${g.k}`}>{g.label}</button>)}
     </div>
 
+    <div class="ar-filters ar-filters2">
+      {hasMedium && <span class="ar-fl">
+        <button type="button" data-kind="medium" data-val="digital">{words.digital}</button>
+        <button type="button" data-kind="medium" data-val="film">{words.film}</button>
+      </span>}
+      <span class="ar-fl">
+        {years.map((y) => <button type="button" data-kind="year" data-val={String(y)}>{y}</button>)}
+      </span>
+    </div>
+
     {groups.map((g) => (
       <section class="ar-group" data-theme={`theme-${g.k}`}>
         <h2>{g.label}</h2>
         <div class="ar-sheet">
           {g.list.map((i) => (
-            <button type="button" class="ar-cell" data-theme={`theme-${g.k}`} data-ar={(i.h / i.w).toFixed(4)} data-type={i.type}
+            <button type="button" class="ar-cell" data-theme={`theme-${g.k}`} data-ar={(i.h / i.w).toFixed(4)} data-type={i.type} data-medium={i.medium} data-year={i.year}
               data-full={i.type === 'video' ? i.src : sized(i.src, 2000)} data-no={pad(i.no)} data-name={i.name}
               data-where={placeName(i.location)} data-series={i.series} aria-label={`${pad(i.no)}, ${i.name}`}>
               <span class="ar-ph" style={`aspect-ratio:${i.w} / ${i.h};background-color:${i.color ?? '#111'}`}>
@@ -77,6 +89,8 @@ const cover = sized(sheet.find((i) => i.type === 'image')!.src, 1400);
         </div>
       </section>
     ))}
+
+    <p id="ar-none" class="lc-lbl" hidden>—</p>
 
     <div id="ar-view" role="dialog" aria-modal="true" aria-label={c.archive} data-series-base={`/${lang}/portfolio/series/`}>
       <button type="button" class="ar-x" aria-label="Close">✕</button>
@@ -95,9 +109,10 @@ const cover = sized(sheet.find((i) => i.type === 'image')!.src, 1400);
   (function () {
     var cells = [].slice.call(document.querySelectorAll('.ar-cell'));
     var groups = [].slice.call(document.querySelectorAll('.ar-group')), columns = 0;
-    var buttons = [].slice.call(document.querySelectorAll('.ar-filters button'));
+    var buttons = [].slice.call(document.querySelectorAll('.ar-filters:not(.ar-filters2) button'));
     var count = document.getElementById('ar-count'), view = document.getElementById('ar-view');
     var img = view.querySelector('img'), video = view.querySelector('video'), cardNo = view.querySelector('.ar-cardno'), title = view.querySelector('.ar-title'), where = view.querySelector('.ar-where'), series = view.querySelector('.ar-series');
+    var theme = '', pick = { medium: '', year: '' };
     var shown = cells, at = 0, opener = null, startX = null;
 
     // each picture goes into the shortest column, so tall and wide ones fit together
@@ -109,7 +124,7 @@ const cover = sized(sheet.find((i) => i.type === 'image')!.src, 1400);
         var box = g.querySelector('.ar-sheet'), cols = [], h = [];
         for (var i = 0; i < n; i++) { cols.push(document.createElement('div')); cols[i].className = 'ar-col'; h.push(0); }
         cells.forEach(function (el) {
-          if (el.dataset.theme !== g.dataset.theme) return;
+          if (el.dataset.theme !== g.dataset.theme || el.hidden) return;
           var k = h.indexOf(Math.min.apply(null, h));
           cols[k].appendChild(el); h[k] += parseFloat(el.dataset.ar) + 0.12;
         });
@@ -149,8 +164,15 @@ const cover = sized(sheet.find((i) => i.type === 'image')!.src, 1400);
 
     function filter(key) {
       if (!buttons.some(function (b) { return b.dataset.key === key; })) key = '';
-      groups.forEach(function (g) { g.hidden = !!key && g.dataset.theme !== key; });
-      shown = cells.filter(function (el) { return !key || el.dataset.theme === key; });
+      theme = key;
+      var fits = function (el) {
+        return (!theme || el.dataset.theme === theme) && (!pick.medium || el.dataset.medium === pick.medium) && (!pick.year || el.dataset.year === pick.year);
+      };
+      cells.forEach(function (el) { el.hidden = !fits(el); });
+      columns = 0; layout();
+      groups.forEach(function (g) { g.hidden = !cells.some(function (el) { return el.dataset.theme === g.dataset.theme && !el.hidden; }); });
+      shown = cells.filter(function (el) { return !el.hidden; });
+      var none = document.getElementById('ar-none'); if (none) none.hidden = shown.length > 0;
       buttons.forEach(function (b) { var on = b.dataset.key === key; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
       count.textContent = shown.length;
     }
@@ -159,6 +181,14 @@ const cover = sized(sheet.find((i) => i.type === 'image')!.src, 1400);
         var key = b.dataset.key;
         history.replaceState(null, '', key ? '#' + key : location.pathname);
         filter(key);
+      });
+    });
+    [].forEach.call(document.querySelectorAll('.ar-filters2 button'), function (b) {
+      b.addEventListener('click', function () {
+        var k = b.dataset.kind, on = pick[k] !== b.dataset.val;
+        pick[k] = on ? b.dataset.val : '';
+        [].forEach.call(document.querySelectorAll('.ar-filters2 button[data-kind="' + k + '"]'), function (o) { var a = pick[k] === o.dataset.val; o.classList.toggle('on', a); o.setAttribute('aria-pressed', a); });
+        filter(theme);
       });
     });
     addEventListener('hashchange', function () { filter(location.hash.slice(1)); });
