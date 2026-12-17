@@ -186,7 +186,8 @@ const frameShots = [
     --ent-delay: 0.35s; --ent-dur: 2.4s;   /* wordmark entrance (tunable via ?tune) */
     --img-delay: 1.2s;  --img-dur: 1.3s;   /* photo reveal */
   }
-  .bgx-hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: var(--accent); }
+  /* the photo runs a little past the bottom edge, so no cream strip shows under it on the first screen */
+  .bgx-hero { --spill: clamp(70px, 14vh, 140px); position: relative; height: calc(100dvh + var(--spill)); min-height: calc(560px + var(--spill)); overflow: hidden; background: var(--accent); }
   .bgx-hero-media { position: absolute; inset: 0; }
 
   /* the photo opens from the centre out to full-bleed */
@@ -361,6 +362,8 @@ const frameShots = [
 
   /* OVER THE HERO: transparent bar */
   #top-nav, #top-nav.scrolled {
+    /* same height as the header on the rest of the site */
+    height: 66px; box-sizing: border-box; padding-top: 0 !important; padding-bottom: 0 !important;
     transform: none !important; opacity: 1 !important; pointer-events: auto !important;
     background: transparent !important; backdrop-filter: none !important;
     border-bottom: 1px solid rgba(246,241,230,0.22) !important;
