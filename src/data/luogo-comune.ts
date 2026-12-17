@@ -5,7 +5,7 @@ export const TITLE = 'Luogo Comune / Common Place';
 export const base = (l: string) => `/${l}/luogo-comune`;
 
 // Upright pictures; the others are landscape (3:2).
-const upright = new Set(['window', 'straps', 'berths', 'hammocks', 'railing']);
+const upright = new Set(['window', 'straps', 'berths', 'hammocks', 'railing', 'boxes']);
 export const ratio = (n: string) => (upright.has(n) ? 0.67 : 1.5);
 export const big = (n: string) => `/luogo-comune/${n}.jpg`;
 export const small = (n: string) => `/luogo-comune/s/${n}.jpg`;
@@ -13,13 +13,13 @@ export const small = (n: string) => `/luogo-comune/s/${n}.jpg`;
 export const alt: Record<string, string> = {
   window: 'A man seen through a train window', tram: 'A woman asleep on a tram',
   bank: 'Bank of China headrests on a train in Laos', hammocks: 'Hammocks on an Amazon river boat',
-  exit: 'Two people stepping off a train',
+  exit: 'Two people stepping off a train', boxes: 'A man carrying boxes at the top of a boat stairway',
 };
 export const altOf = (n: string) => alt[n] ?? 'Luogo Comune / Common Place';
 
 export const rows = [
   ['window', 'platform', 'straps', 'tram', 'berths', 'wrapped'],
-  ['hammocks', 'dock', 'meal', 'women', 'girl', 'suitcases'],
+  ['hammocks', 'dock', 'boxes', 'meal', 'women', 'girl', 'suitcases'],
   ['seller', 'bank', 'legs', 'railing', 'door', 'exit'],
 ];
 
@@ -31,8 +31,9 @@ export const scenes: [string, number, number, number, number][][] = [
   [['hammocks', 59, 3, 36, 0.04], ['women', 4, 12, 50, 0.11], ['meal', 16, 62, 60, 0.07]],
   [['girl', 38, 4, 58, 0.04], ['legs', 4, 52, 56, 0.1]],
   [['bank', 4, 4, 46, 0.1], ['suitcases', 52, 32, 44, 0.04], ['seller', 10, 64, 62, 0.09]],
-  [['dock', 4, 16, 54, 0.04], ['window', 62, 4, 32, 0.1]],
-  [['railing', 6, 4, 32, 0.04], ['door', 43, 20, 53, 0.09], ['exit', 22, 60, 62, 0.05]],
+  [['dock', 4, 8, 56, 0.04], ['boxes', 66, 6, 28, 0.1]],
+  [['window', 5, 4, 28, 0.04], ['railing', 66, 16, 26, 0.1]],
+  [['door', 4, 4, 56, 0.07], ['exit', 32, 52, 64, 0.05]],
 ];
 
 export const copy = {

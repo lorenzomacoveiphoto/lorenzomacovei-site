@@ -103,11 +103,13 @@ body.lc-open #top-nav .top-nav-left { visibility: hidden; }
 .lc-f2 { width: min(900px, 74%); margin-left: 6%; }
 .lc-f3 { width: min(520px, 62%, 57svh); margin-left: auto; margin-right: 12%; }
 .lc-f4 { width: min(1100px, 88%); margin-left: auto; margin-right: auto; }
+.lc-f5 { width: min(440px, 56%, 62svh); margin-left: 12%; }
+.lc-page .lc-fig video { display: block; width: 100%; height: auto; }
 .lc-part ol { list-style: none; counter-reset: r; }
 .lc-part li { counter-increment: r; display: grid; grid-template-columns: 52px 1fr; font-size: clamp(16px, 1.35vw, 18px); line-height: 1.8; padding: 18px 0; }
 .lc-part li::before { content: "0" counter(r); font-weight: 300; font-size: 22px; color: #a9502e; }
 .lc-end { padding-top: 0; padding-bottom: clamp(90px, 15vh, 160px); }
-@media (max-width: 760px) { .lc-part.a, .lc-part.b { margin-left: auto; margin-right: auto; } .lc-f1, .lc-f2, .lc-f4 { width: 94%; } .lc-f2 { margin-left: 0; } .lc-f3 { width: min(80%, 57svh); margin-right: 0; } }
+@media (max-width: 760px) { .lc-part.a, .lc-part.b { margin-left: auto; margin-right: auto; } .lc-f1, .lc-f2, .lc-f4 { width: 94%; } .lc-f2 { margin-left: 0; } .lc-f3 { width: min(80%, 57svh); margin-right: 0; } .lc-f5 { width: min(74%, 57svh); margin-left: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   .lc-media, .lc-title, #lc-brand span { animation: none; }
