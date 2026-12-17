@@ -24,14 +24,15 @@ export const rows = [
 ];
 
 // Project page compositions: [picture, left, top, width, speed], in % of the page width.
+// The order reads as a journey: departure, the crowd, sleep, meals, faces, luggage, the window, the way out.
 export const scenes: [string, number, number, number, number][][] = [
   [['platform', 4, 6, 54, 0.04], ['straps', 63, 2, 32, 0.11], ['tram', 30, 56, 58, 0.07]],
   [['berths', 6, 4, 35, 0.11], ['wrapped', 45, 28, 51, 0.04]],
-  [['hammocks', 60, 4, 35, 0.04], ['dock', 5, 20, 52, 0.11], ['meal', 20, 66, 60, 0.07]],
-  [['women', 4, 4, 64, 0.04], ['girl', 38, 52, 58, 0.1]],
-  [['suitcases', 4, 4, 48, 0.1], ['seller', 33, 42, 63, 0.04], ['bank', 5, 90, 52, 0.09]],
-  [['legs', 40, 4, 57, 0.09], ['railing', 4, 28, 33, 0.04]],
-  [['door', 4, 4, 56, 0.04], ['exit', 32, 48, 64, 0.09]],
+  [['hammocks', 59, 3, 36, 0.04], ['women', 4, 12, 50, 0.11], ['meal', 16, 62, 60, 0.07]],
+  [['girl', 38, 4, 58, 0.04], ['legs', 4, 52, 56, 0.1]],
+  [['bank', 4, 4, 46, 0.1], ['suitcases', 52, 32, 44, 0.04], ['seller', 10, 64, 62, 0.09]],
+  [['dock', 4, 16, 54, 0.04], ['window', 62, 4, 32, 0.1]],
+  [['railing', 6, 4, 32, 0.04], ['door', 43, 20, 53, 0.09], ['exit', 22, 60, 62, 0.05]],
 ];
 
 export const copy = {
