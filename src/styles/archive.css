@@ -4,8 +4,22 @@
 .lc-page .ar-head h1 { font-size: clamp(44px, 8vw, 104px); line-height: 1.04; }
 .ar-filters { display: flex; flex-wrap: wrap; gap: 4px 30px; margin-top: 26px; border-top: 1px solid rgba(246,241,230,.14); border-bottom: 1px solid rgba(246,241,230,.14); padding: 12px 0; }
 .ar-filters button { background: none; border: 0; padding: 4px 0; cursor: pointer; font: 400 13px 'Oswald', sans-serif; letter-spacing: .24em; text-transform: uppercase; color: rgba(240,236,228,.5); transition: color .2s; }
-.ar-filters2 { margin-top: 0; border-top: 0; padding-top: 4px; gap: 4px 34px; }
-.ar-filters2 .ar-fl { display: flex; gap: 4px 26px; }
+/* the Filter button, its panel and the tags that show what is on */
+.ar-fbtn { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; }
+.ar-fbtn i { width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .3s; }
+.ar-fbtn.open i { transform: rotate(225deg) translateY(-2px); }
+.ar-fbtn.has { color: #c56a45 !important; }
+.ar-panel { display: flex; flex-wrap: wrap; gap: 14px 56px; padding: 22px 0 6px; border-bottom: 1px solid rgba(246,241,230,.14); }
+.ar-panel[hidden] { display: none; }
+.ar-panel .ar-fl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 26px; margin-bottom: 16px; }
+.ar-panel .ar-fl b { font: 300 11px 'Oswald', sans-serif; letter-spacing: .24em; text-transform: uppercase; color: rgba(240,236,228,.38); min-width: 64px; }
+.ar-panel button { background: none; border: 0; padding: 4px 0; cursor: pointer; font: 400 13px 'Oswald', sans-serif; letter-spacing: .24em; text-transform: uppercase; color: rgba(240,236,228,.6); }
+.ar-panel button:hover { color: #f0ece4; }
+.ar-panel button.on { color: #c56a45; }
+.ar-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.ar-tags:not(:empty) { padding-top: 16px; }
+.ar-tag { background: none; border: 1px solid rgba(197,106,69,.7); color: #c56a45; padding: 6px 12px; cursor: pointer; font: 400 12px 'Oswald', sans-serif; letter-spacing: .2em; text-transform: uppercase; white-space: pre; }
+.ar-tag:hover { background: rgba(197,106,69,.12); }
 .ar-cell[hidden] { display: none; }
 #ar-none { margin-top: 40px; }
 .ar-filters button:hover { color: #f0ece4; }

@@ -17,9 +17,9 @@ const lang = Astro.params.lang as L;
 const c = copy[lang];
 const t = (i18nData as Record<string, Record<string, string>>)[lang];
 const words = {
-  en: { works: 'works', all: 'All', digital: 'Digital', film: 'Film', year: 'Year', series: 'See the series', description: 'The archive of Lorenzo Macovei: every photograph, numbered.' },
-  it: { works: 'opere', all: 'Tutto', digital: 'Digitale', film: 'Pellicola', year: 'Anno', series: 'Guarda la serie', description: 'L’archivio di Lorenzo Macovei: tutte le fotografie, numerate.' },
-  es: { works: 'obras', all: 'Todo', digital: 'Digital', film: 'Película', year: 'Año', series: 'Ver la serie', description: 'El archivo de Lorenzo Macovei: todas las fotografías, numeradas.' },
+  en: { works: 'works', all: 'All', digital: 'Digital', film: 'Film', year: 'Year', medium: 'Medium', filter: 'Filter', clear: 'Clear', series: 'See the series', description: 'The archive of Lorenzo Macovei: every photograph, numbered.' },
+  it: { works: 'opere', all: 'Tutto', digital: 'Digitale', film: 'Pellicola', year: 'Anno', medium: 'Supporto', filter: 'Filtra', clear: 'Azzera', series: 'Guarda la serie', description: 'L’archivio di Lorenzo Macovei: tutte le fotografie, numerate.' },
+  es: { works: 'obras', all: 'Todo', digital: 'Digital', film: 'Película', year: 'Año', medium: 'Soporte', filter: 'Filtrar', clear: 'Borrar', series: 'Ver la serie', description: 'El archivo de Lorenzo Macovei: todas las fotografías, numeradas.' },
 }[lang];
 
 type Item = { type: string; src: string; name: string; location: string; category: string; series?: string; w: number; h: number; color?: string; hidden?: boolean; no?: number; pos?: number; medium?: string; year?: number };
@@ -59,17 +59,19 @@ const cover = sized(sheet.find((i) => i.type === 'image')!.src, 1400);
     <div class="ar-filters">
       <button type="button" data-key="" class="on">{words.all}</button>
       {groups.map((g) => <button type="button" data-key={`theme-${g.k}`}>{g.label}</button>)}
+      <button type="button" class="ar-fbtn" aria-expanded="false" aria-controls="ar-panel">{words.filter}<i aria-hidden="true"></i></button>
     </div>
 
-    <div class="ar-filters ar-filters2">
-      {hasMedium && <span class="ar-fl">
+    <div id="ar-panel" class="ar-panel" hidden data-digital={words.digital} data-film={words.film} data-clear={words.clear}>
+      {hasMedium && <div class="ar-fl"><b>{words.medium}</b>
         <button type="button" data-kind="medium" data-val="digital">{words.digital}</button>
         <button type="button" data-kind="medium" data-val="film">{words.film}</button>
-      </span>}
-      <span class="ar-fl">
+      </div>}
+      <div class="ar-fl"><b>{words.year}</b>
         {years.map((y) => <button type="button" data-kind="year" data-val={String(y)}>{y}</button>)}
-      </span>
+      </div>
     </div>
+    <div class="ar-tags" id="ar-tags"></div>
 
     {groups.map((g) => (
       <section class="ar-group" data-theme={`theme-${g.k}`}>
@@ -111,7 +113,7 @@ const cover = sized(sheet.find((i) => i.type === 'image')!.src, 1400);
   (function () {
     var cells = [].slice.call(document.querySelectorAll('.ar-cell'));
     var groups = [].slice.call(document.querySelectorAll('.ar-group')), columns = 0;
-    var buttons = [].slice.call(document.querySelectorAll('.ar-filters:not(.ar-filters2) button'));
+    var buttons = [].slice.call(document.querySelectorAll('.ar-filters button[data-key]'));
     var count = document.getElementById('ar-count'), view = document.getElementById('ar-view');
     var img = view.querySelector('img'), video = view.querySelector('video'), cardNo = view.querySelector('.ar-cardno'), title = view.querySelector('.ar-title'), where = view.querySelector('.ar-where'), series = view.querySelector('.ar-series');
     var theme = '', pick = { medium: '', year: '' };
@@ -185,11 +187,28 @@ const cover = sized(sheet.find((i) => i.type === 'image')!.src, 1400);
         filter(key);
       });
     });
-    [].forEach.call(document.querySelectorAll('.ar-filters2 button'), function (b) {
+    // the Filter button opens a small panel (digital or film, and the year); what is on shows as tags that clear with a click
+    var fbtn = document.querySelector('.ar-fbtn'), panel = document.getElementById('ar-panel'), tags = document.getElementById('ar-tags');
+    var label = { digital: panel.dataset.digital, film: panel.dataset.film };
+    function setPick(k, v) {
+      pick[k] = v;
+      [].forEach.call(panel.querySelectorAll('button[data-kind="' + k + '"]'), function (o) { var a = pick[k] === o.dataset.val; o.classList.toggle('on', a); o.setAttribute('aria-pressed', a); });
+      tags.textContent = '';
+      ['medium', 'year'].forEach(function (kk) {
+        if (!pick[kk]) return;
+        var t = document.createElement('button'); t.type = 'button'; t.className = 'ar-tag';
+        t.textContent = (kk === 'medium' ? label[pick[kk]] : pick[kk]) + '  ✕';
+        t.setAttribute('aria-label', panel.dataset.clear + ' ' + (kk === 'medium' ? label[pick[kk]] : pick[kk]));
+        t.addEventListener('click', function () { setPick(kk, ''); filter(theme); });
+        tags.appendChild(t);
+      });
+      fbtn.classList.toggle('has', !!(pick.medium || pick.year));
+    }
+    fbtn.addEventListener('click', function () { var open = panel.hidden; panel.hidden = !open; fbtn.setAttribute('aria-expanded', open); fbtn.classList.toggle('open', open); });
+    [].forEach.call(panel.querySelectorAll('button'), function (b) {
       b.addEventListener('click', function () {
-        var k = b.dataset.kind, on = pick[k] !== b.dataset.val;
-        pick[k] = on ? b.dataset.val : '';
-        [].forEach.call(document.querySelectorAll('.ar-filters2 button[data-kind="' + k + '"]'), function (o) { var a = pick[k] === o.dataset.val; o.classList.toggle('on', a); o.setAttribute('aria-pressed', a); });
+        var k = b.dataset.kind;
+        setPick(k, pick[k] === b.dataset.val ? '' : b.dataset.val);
         filter(theme);
       });
     });
