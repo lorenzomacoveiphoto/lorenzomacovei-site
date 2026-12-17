@@ -233,7 +233,8 @@
       "location": "Laos",
       "w": 4896,
       "h": 3264,
-      "color": "#45433f"
+      "color": "#45433f",
+      "hidden": true
     },
     {
       "type": "image",
@@ -760,7 +761,8 @@
       "location": "India",
       "w": 4900,
       "h": 3210,
-      "color": "#a08f7a"
+      "color": "#a08f7a",
+      "hidden": true
     },
     {
       "type": "image",
@@ -784,7 +786,8 @@
       "location": "India",
       "w": 2629,
       "h": 4348,
-      "color": "#9b8b6d"
+      "color": "#9b8b6d",
+      "hidden": true
     },
     {
       "type": "image",
@@ -796,7 +799,8 @@
       "location": "India",
       "w": 2628,
       "h": 3160,
-      "color": "#76665e"
+      "color": "#76665e",
+      "hidden": true
     },
     {
       "type": "image",

@@ -38,6 +38,7 @@ const cover = sized(sheet.find((i) => i.type === 'image')!.src, 1400);
 ---
 <Base lang={lang} page="archive" title={`${c.archive} · Lorenzo Macovei`} description={words.description} image={cover}>
   <div class="lc-page lc-sheet-page">
+    <script is:inline>if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('lc-js');</script>
     <header class="ar-head">
       <h1>{c.archive}</h1>
       <p class="lc-lbl"><span id="ar-count">{sheet.length}</span> {words.works}</p>
@@ -111,6 +112,32 @@ const cover = sized(sheet.find((i) => i.type === 'image')!.src, 1400);
     }
     layout();
     addEventListener('resize', layout);
+
+    // motion: each picture rises into place as it arrives, and the columns drift a little against each other
+    if (document.documentElement.classList.contains('lc-js')) {
+      var seen = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } });
+      }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+      cells.forEach(function (el) {
+        var col = el.parentNode, k = col && col.children ? [].indexOf.call(col.parentNode.children, col) : 0;
+        el.style.transitionDelay = (k * 0.09) + 's';
+        seen.observe(el);
+      });
+      var waiting = false;
+      var drift = function () {
+        waiting = false;
+        var vh = innerHeight;
+        [].forEach.call(document.querySelectorAll('.ar-col'), function (c) {
+          var k = [].indexOf.call(c.parentNode.children, c);
+          if (k % 2 === 0 || c.closest('[hidden]')) { c.style.transform = ''; return; }
+          var r = c.parentNode.getBoundingClientRect(), mid = r.top + Math.min(r.height, vh) / 2;
+          var f = Math.max(-1.5, Math.min(1.5, (mid - vh / 2) / vh));
+          c.style.transform = 'translate3d(0,' + (f * (innerWidth <= 900 ? 26 : 56)).toFixed(1) + 'px,0)';
+        });
+      };
+      var ask = function () { if (!waiting) { waiting = true; requestAnimationFrame(drift); } };
+      addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); ask();
+    }
 
     function filter(key) {
       if (!buttons.some(function (b) { return b.dataset.key === key; })) key = '';
