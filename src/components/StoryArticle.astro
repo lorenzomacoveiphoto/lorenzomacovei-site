@@ -23,9 +23,10 @@ const inItalian: Record<string, string> = { en: 'Written in Italian', es: 'Escri
 const pic = (path: string, w: number) => `https://res.cloudinary.com/dligvuje7/image/upload/c_limit,w_${w},q_auto,f_auto/${path}.jpg`;
 // footnote marks in the text, [^1], become links to the notes at the end
 const middlePic = long ? long.blocks.filter((b: any) => b.img)[2] : null;
-// never between a section heading (a short question) and its text: go above the heading
-const headingAt = paras.findIndex((p, i) => i > 0 && p.length < 90 && p.trim().endsWith('?') && Math.abs(i - count / 2) <= 2);
-const middlePara = headingAt > 0 ? headingAt - 1 : Math.floor(count / 2) - 1;
+// the halfway box goes above a subtitle near the middle, never between it and its text
+const subheads = article.subheads ?? [];
+const middleSub = subheads.find((i) => i > 0 && Math.abs(i - count / 2) <= 2);
+const middlePara = middleSub !== undefined ? middleSub - 1 : Math.floor(count / 2) - 1;
 const withNotes = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\[\^(\d+)\]/g, '<sup><a id="r$1" href="#n$1">$1</a></sup>');
 const allNotes: Record<string, string> = { en: 'All Notes', it: 'Tutte le Notes', es: 'Todas las Notes' };
 ---
@@ -74,7 +75,7 @@ const allNotes: Record<string, string> = { en: 'All Notes', it: 'Tutte le Notes'
 
         {paras.map((p, i) => (
           <>
-            <p class="sa-p">{p}</p>
+            {subheads.includes(i) ? <h2 class="sa-sub">{p}</h2> : <p class="sa-p">{p}</p>}
             {article.midImage && article.midAfter === i && (
               <figure class="sa-figure">
                 <img src={article.midImage} alt={article.midCaption ?? t[article.titleKey]} loading="lazy" />
@@ -189,6 +190,7 @@ const allNotes: Record<string, string> = { en: 'All Notes', it: 'Tutte le Notes'
   .sa-figure figcaption { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); text-align: center; margin-top: 14px; }
 
   .sa-title.sa-title--long { font-size: clamp(28px, 4vw, 58px); line-height: 1.08; max-width: 22ch; }
+  .sa-sub { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(24px, 3vw, 34px); line-height: 1.2; color: var(--ink); margin: clamp(36px, 6vh, 60px) 0 0.9em; }
   .sa-inlang { text-align: center; font-family: var(--display); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
   .sa-p :global(sup) { font-size: 0.65em; line-height: 0; }
   .sa-p :global(sup a) { color: var(--accent); text-decoration: none; padding: 0 2px; }

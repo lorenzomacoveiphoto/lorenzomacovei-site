@@ -16,6 +16,7 @@ export interface Article {
   descKey: string;
   bodyPrefix?: string; // storie: prefisso dei paragrafi, es. "article_confini_p_"
   bodyCount?: number;
+  subheads?: number[]; // indici dei paragrafi che sono sottotitoli
   midImage?: string; // immagine opzionale a metà articolo
   midAfter?: number; // inserita DOPO il paragrafo con questo indice (0-based)
   midCaption?: string; // didascalia opzionale per midImage
@@ -64,6 +65,7 @@ export const articles: Article[] = [
     descKey: 'article_antalya_desc',
     bodyPrefix: 'article_antalya_p_',
     bodyCount: 19,
+    subheads: [8],
     midImage: `${CDN}/v1795443776/IMG_1345_zmwysb.jpg`,
     midAfter: 11,
     midCaption: 'Fill the Gap — Antalya',
